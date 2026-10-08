@@ -7728,7 +7728,105 @@ async def root_health_check():
         # Gracefully degrade: still return 200 so the LB keeps the app up
         return {"status": "healthy", "database": "unreachable"}
 
+
+# ============ TEMPORARY DB-MIGRATION DOWNLOAD ENDPOINT ============
+# Serves the database migration bundle so it can be downloaded from another
+# account during a one-off migration. REMOVE THIS ENDPOINT after the migration
+# is complete (it exposes a database dump publicly).
+@app.get("/api/db-migration-bundle")
+async def download_db_migration_bundle():
+
+    """Download the DB migration bundle (temporary, for migration only)."""
+    from fastapi.responses import FileResponse
+    bundle_path = Path("/app/db_migration/db_migration_bundle.tar.gz")
+    if not bundle_path.exists():
+        raise HTTPException(status_code=404, detail="Migration bundle not found")
+    return FileResponse(
+        path=str(bundle_path),
+        media_type="application/gzip",
+        filename="db_migration_bundle.tar.gz",
+    )
+
+
+# ============ TEMPORARY LIVE-DB DUMP ENDPOINT ============
+# Dumps the database the app is CURRENTLY connected to (on the published app
+# this is the production Atlas DB) and serves it as a downloadable archive.
+# This runs on Emergent's infrastructure, whose egress IPs ARE allowlisted on
+# the managed Atlas cluster, so it can read the real production data.
+# REMOVE THIS ENDPOINT after the migration is complete.
+@app.get("/api/db-dump")
+async def download_live_db_dump():
+    """Dump the live DB (the one this app is connected to) and return it.
+
+    Uses the app's existing async Mongo connection (pymongo/motor) so it does
+    NOT depend on the `mongodump` binary being installed on the host. Produces
+    a gzipped JSON archive: { "<collection>": [ {doc}, ... ], ... }.
+    """
+    import gzip
+    import json
+    import tempfile
+    from bson import json_util
+    from fastapi.responses import FileResponse
+
+    live_db_name = os.environ.get("DB_NAME", "iheza_db")
+
+    try:
+        collection_names = await db.list_collection_names()
+    except Exception as e:  # noqa: BLE001
+        raise HTTPException(
+            status_code=500,
+            detail=f"Could not list collections: {type(e).__name__}: {e}",
+        )
+
+    tmp_dir = tempfile.mkdtemp(prefix="dbdump_")
+    archive_path = os.path.join(tmp_dir, f"{live_db_name}.json.gz")
+
+    counts = {}
+    try:
+        with gzip.open(archive_path, "wt", encoding="utf-8") as f:
+            f.write("{")
+            first = True
+            for name in sorted(collection_names):
+                if not first:
+                    f.write(",")
+                first = False
+                f.write(json.dumps(name) + ":[")
+                n = 0
+                async for doc in db[name].find({}):
+                    if n:
+                        f.write(",")
+                    # json_util handles ObjectId / datetime / Decimal128 etc.
+                    f.write(json_util.dumps(doc))
+                    n += 1
+                f.write("]")
+                counts[name] = n
+            f.write("}")
+    except Exception as e:  # noqa: BLE001
+        raise HTTPException(
+            status_code=500,
+            detail=f"Dump failed: {type(e).__name__}: {e}",
+        )
+
+    # Read the gzipped bytes and return them directly. Using Response (instead
+    # of FileResponse) avoids any temp-file/streaming dependency that could
+    # fail on the host and produce a bare "Internal Server Error".
+    with open(archive_path, "rb") as fh:
+        gz_bytes = fh.read()
+
+    return Response(
+        content=gz_bytes,
+        media_type="application/gzip",
+        headers={
+            "Content-Disposition": f'attachment; filename="{live_db_name}.json.gz"',
+            "X-Collection-Counts": json.dumps(counts),
+        },
+    )
+
+
+
+
 # ============ ADMISSION MODELS & ENDPOINTS ============
+
 
 class AdmissionRecord(BaseModel):
     """Student admission application record"""
