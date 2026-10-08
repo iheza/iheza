@@ -7865,7 +7865,14 @@ async def db_dump_collection_page(
 
     # Build the query filter (optionally scoped to a single chain).
     query: dict = {}
-    if chain:
+    if chain == "__NONE__":
+        # Special sentinel: docs with null or empty/missing chain.
+        query["$or"] = [
+            {"chain": None},
+            {"chain": ""},
+            {"chain": {"$exists": False}},
+        ]
+    elif chain:
         query["chain"] = chain
 
     # Fields to strip (e.g. giant base64 images that blow up the response).
