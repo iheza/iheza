@@ -8,7 +8,7 @@ avoid proxy 520 errors. Fees can be exported per chain.
 Usage:
     python export_live_db.py                 # export all collections (no receipts)
     python export_live_db.py --chain DLP     # fee collections for one chain
-    python export_live_db.py --all-chains    # fee collections for DLP, DUP, IHEZA, LALE, TCD
+    python export_live_db.py --all-chains    # fee collections for DLP, DUP, IHEZA, LALE
 
 Outputs:
     db_migration/export/<collection>.json          (all collections)
@@ -35,8 +35,9 @@ EXCLUDE_FIELDS = "receipt_image,receipt_images,photo,image,images,avatar,logo,si
 # Collections that should be exported per-chain (fees).
 CHAIN_COLLECTIONS = ["student_fees", "payments", "fee_reminders", "special_fees"]
 
-# All chain codes present in the live data (from the users collection).
-ALL_CHAINS = ["DLP", "DUP", "IHEZA", "LALE", "TCD"]
+# Real chain codes present in the live data (from the users collection).
+# NOTE: "TCD" is a leftover test chain ("Test Chain To Delete") and is excluded.
+ALL_CHAINS = ["DLP", "DUP", "IHEZA", "LALE"]
 
 
 class TooLarge(Exception):
