@@ -7748,27 +7748,51 @@ async def download_db_migration_bundle():
     )
 
 
-# ============ TEMPORARY LIVE-DB DUMP ENDPOINT ============
+# ============ TEMPORARY PAGED LIVE-DB EXPORT ENDPOINTS ============
 # Dumps the database the app is CURRENTLY connected to (on the published app
-# this is the production Atlas DB) and serves it as a downloadable archive.
-# This runs on Emergent's infrastructure, whose egress IPs ARE allowlisted on
-# the managed Atlas cluster, so it can read the real production data.
-# REMOVE THIS ENDPOINT after the migration is complete.
-@app.get("/api/db-dump")
-async def download_live_db_dump():
-    """Dump the live DB (the one this app is connected to) and return it.
+# this is the production Atlas DB). This runs on Emergent's infrastructure,
+# whose egress IPs ARE allowlisted on the managed Atlas cluster, so it can read
+# the real production data.
+#
+# The export is PAGED so that no single request runs long enough to hit the
+# Cloudflare ~100s timeout (HTTP 524). Each page returns a small batch of raw
+# documents as MongoDB Extended JSON (bson.json_util.dumps), preserving every
+# field (including password_hash, _id and images).
+#
+# Both endpoints require the header:  X-Migration-Token: <MIGRATION_TOKEN>
+# The token is read from the MIGRATION_TOKEN env var (Secrets -> System keys).
+# If MIGRATION_TOKEN is unset, the endpoints are DISABLED (404) so they can
+# never be left open to the public by accident.
+#
+# REMOVE THESE ENDPOINTS after the migration is complete.
+MIGRATION_TOKEN = os.environ.get("MIGRATION_TOKEN", "")
 
-    Uses the app's existing async Mongo connection (pymongo/motor) so it does
-    NOT depend on the `mongodump` binary being installed on the host. Produces
-    a gzipped JSON archive: { "<collection>": [ {doc}, ... ], ... }.
+# Hard cap on page size so a single request always finishes well under 30s.
+MAX_PAGE_LIMIT = 500
+
+
+def _require_migration_token(request: Request) -> None:
+    """Reject the request unless it carries the correct X-Migration-Token.
+
+    If MIGRATION_TOKEN is not configured, the endpoints behave as if they do
+    not exist (404) so they are never publicly accessible.
     """
-    import gzip
-    import json
-    import tempfile
-    from bson import json_util
-    from fastapi.responses import FileResponse
+    if not MIGRATION_TOKEN:
+        raise HTTPException(status_code=404, detail="Not found")
+    provided = request.headers.get("X-Migration-Token", "")
+    # Constant-time comparison to avoid trivial token guessing.
+    import hmac
+    if not hmac.compare_digest(provided, MIGRATION_TOKEN):
+        raise HTTPException(status_code=401, detail="Invalid migration token")
 
-    live_db_name = os.environ.get("DB_NAME", "iheza_db")
+
+@app.get("/api/db-dump/collections")
+async def db_dump_collections(request: Request):
+    """Return [{name, count}] for every collection in the live DB.
+
+    Requires header: X-Migration-Token: <MIGRATION_TOKEN>
+    """
+    _require_migration_token(request)
 
     try:
         collection_names = await db.list_collection_names()
@@ -7778,49 +7802,85 @@ async def download_live_db_dump():
             detail=f"Could not list collections: {type(e).__name__}: {e}",
         )
 
-    tmp_dir = tempfile.mkdtemp(prefix="dbdump_")
-    archive_path = os.path.join(tmp_dir, f"{live_db_name}.json.gz")
+    result = []
+    for name in sorted(collection_names):
+        try:
+            count = await db[name].estimated_document_count()
+        except Exception:  # noqa: BLE001
+            count = await db[name].count_documents({})
+        result.append({"name": name, "count": count})
 
-    counts = {}
+    return Response(
+        content=json.dumps(result),
+        media_type="application/json",
+    )
+
+
+@app.get("/api/db-dump/{collection}")
+async def db_dump_collection_page(
+    collection: str,
+    request: Request,
+    skip: int = 0,
+    limit: int = 200,
+):
+    """Return ONE page of raw documents from `collection` as Extended JSON.
+
+    Query params:
+      skip  - number of documents to skip (default 0)
+      limit - page size (default 200, hard-capped at MAX_PAGE_LIMIT)
+
+    Response body: a JSON array of documents, each serialized with
+    bson.json_util.dumps (so ObjectId/datetime/Decimal128 are preserved).
+    Every field is kept (no projection), including password_hash, _id, images.
+
+    Requires header: X-Migration-Token: <MIGRATION_TOKEN>
+    """
+    _require_migration_token(request)
+
+    from bson import json_util
+
+    # Clamp pagination so a single request always finishes quickly.
+    if skip < 0:
+        skip = 0
+    if limit < 1:
+        limit = 1
+    if limit > MAX_PAGE_LIMIT:
+        limit = MAX_PAGE_LIMIT
+
+    # Guard against a collection name that does not exist.
     try:
-        with gzip.open(archive_path, "wt", encoding="utf-8") as f:
-            f.write("{")
-            first = True
-            for name in sorted(collection_names):
-                if not first:
-                    f.write(",")
-                first = False
-                f.write(json.dumps(name) + ":[")
-                n = 0
-                async for doc in db[name].find({}):
-                    if n:
-                        f.write(",")
-                    # json_util handles ObjectId / datetime / Decimal128 etc.
-                    f.write(json_util.dumps(doc))
-                    n += 1
-                f.write("]")
-                counts[name] = n
-            f.write("}")
+        existing = await db.list_collection_names()
     except Exception as e:  # noqa: BLE001
         raise HTTPException(
             status_code=500,
-            detail=f"Dump failed: {type(e).__name__}: {e}",
+            detail=f"Could not list collections: {type(e).__name__}: {e}",
+        )
+    if collection not in existing:
+        raise HTTPException(status_code=404, detail=f"Collection not found: {collection}")
+
+    try:
+        cursor = db[collection].find({}).skip(skip).limit(limit)
+        docs = await cursor.to_list(length=limit)
+    except Exception as e:  # noqa: BLE001
+        raise HTTPException(
+            status_code=500,
+            detail=f"Page fetch failed: {type(e).__name__}: {e}",
         )
 
-    # Read the gzipped bytes and return them directly. Using Response (instead
-    # of FileResponse) avoids any temp-file/streaming dependency that could
-    # fail on the host and produce a bare "Internal Server Error".
-    with open(archive_path, "rb") as fh:
-        gz_bytes = fh.read()
+    # Serialize each doc with json_util (Extended JSON) and join into an array.
+    body = "[" + ",".join(json_util.dumps(d) for d in docs) + "]"
 
     return Response(
-        content=gz_bytes,
-        media_type="application/gzip",
+        content=body,
+        media_type="application/json",
         headers={
-            "Content-Disposition": f'attachment; filename="{live_db_name}.json.gz"',
-            "X-Collection-Counts": json.dumps(counts),
+            "X-Collection": collection,
+            "X-Skip": str(skip),
+            "X-Limit": str(limit),
+            "X-Returned": str(len(docs)),
         },
     )
+
 
 
 
