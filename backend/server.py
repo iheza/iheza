@@ -7822,16 +7822,21 @@ async def db_dump_collection_page(
     request: Request,
     skip: int = 0,
     limit: int = 200,
+    chain: Optional[str] = None,
+    exclude: Optional[str] = None,
 ):
     """Return ONE page of raw documents from `collection` as Extended JSON.
 
     Query params:
-      skip  - number of documents to skip (default 0)
-      limit - page size (default 200, hard-capped at MAX_PAGE_LIMIT)
+      skip    - number of documents to skip (default 0)
+      limit   - page size (default 200, hard-capped at MAX_PAGE_LIMIT)
+      chain   - optional: only return docs where chain == this value
+      exclude - optional: comma-separated field names to strip from each doc
+                (e.g. "receipt_image,receipt_images" to skip huge base64 blobs)
 
     Response body: a JSON array of documents, each serialized with
     bson.json_util.dumps (so ObjectId/datetime/Decimal128 are preserved).
-    Every field is kept (no projection), including password_hash, _id, images.
+    Every field is kept (no projection) unless `exclude` is given.
 
     Requires header: X-Migration-Token: <MIGRATION_TOKEN>
     """
@@ -7858,8 +7863,17 @@ async def db_dump_collection_page(
     if collection not in existing:
         raise HTTPException(status_code=404, detail=f"Collection not found: {collection}")
 
+    # Build the query filter (optionally scoped to a single chain).
+    query: dict = {}
+    if chain:
+        query["chain"] = chain
+
+    # Fields to strip (e.g. giant base64 images that blow up the response).
+    exclude_fields = [f.strip() for f in exclude.split(",") if f.strip()] if exclude else []
+    projection = {f: 0 for f in exclude_fields} if exclude_fields else None
+
     try:
-        cursor = db[collection].find({}).skip(skip).limit(limit)
+        cursor = db[collection].find(query, projection).skip(skip).limit(limit)
         docs = await cursor.to_list(length=limit)
     except Exception as e:  # noqa: BLE001
         raise HTTPException(
@@ -7878,6 +7892,7 @@ async def db_dump_collection_page(
             "X-Skip": str(skip),
             "X-Limit": str(limit),
             "X-Returned": str(len(docs)),
+            "X-Chain": chain or "",
         },
     )
 
