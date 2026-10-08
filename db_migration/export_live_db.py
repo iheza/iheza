@@ -116,6 +116,8 @@ def main():
     parser.add_argument("--chain", help="Only export fee collections for this chain")
     parser.add_argument("--all-chains", action="store_true",
                         help="Export fee collections for every chain in ALL_CHAINS")
+    parser.add_argument("--no-chain", action="store_true",
+                        help="Export fee docs with null/empty chain (unassigned)")
     args = parser.parse_args()
 
     os.makedirs(OUT_DIR, exist_ok=True)
@@ -125,7 +127,16 @@ def main():
     manifest = {}
     total_docs = 0
 
-    if args.chain or args.all_chains:
+    if args.no_chain:
+        # Export fee docs with null/empty chain (unassigned). Uses the
+        # __NONE__ sentinel understood by the /api/db-dump endpoint.
+        for name in CHAIN_COLLECTIONS:
+            print(f"[{name} :: (no chain)]")
+            docs, pages = fetch_collection(name, chain="__NONE__")
+            key = f"{name}__NOCHAIN"
+            manifest[key] = save(key, docs, pages)
+            total_docs += len(docs)
+    elif args.chain or args.all_chains:
         chains = ALL_CHAINS if args.all_chains else [args.chain]
         for chain in chains:
             for name in CHAIN_COLLECTIONS:
