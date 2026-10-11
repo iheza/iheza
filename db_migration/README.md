@@ -5,13 +5,37 @@ account** to a **new account** after the new app is deployed.
 
 ## Current setup (source)
 
+> **IMPORTANT:** The REAL data lives in the **production Atlas cluster**, not in
+> the local sandbox MongoDB. The local `test_database` is only a sandbox copy.
+
 | Setting    | Value                        |
 |------------|------------------------------|
-| MONGO_URL  | `mongodb://localhost:27017`  |
-| DB_NAME    | `test_database`              |
-| Collections| 28 (students, users, payments, attendance, fees, ebooks, etc.) |
+| Cluster    | `customer-apps.hfcqut.mongodb.net` (MongoDB Atlas) |
+| DB_NAME    | `build-app-now-34-test_database` |
+| Collections| 29 (students, users, payments, attendance, fees, ebooks, chains, etc.) |
+
+
+### ⚠️ IP allowlist requirement (read this first)
+
+The production Atlas cluster only accepts connections from **allowlisted IPs**.
+If you try to dump/restore from a machine whose IP is not allowlisted you get:
+
+```
+MongoServerSelectionError: Server selection timed out ... ensure your
+Network Access List allows connections from your IP.
+```
+
+To fix, in **Atlas → Network Access → Add IP Address**, add:
+- the egress IP of the machine running the dump/restore, and
+- **Emergent's egress IPs** from **app.emergent.sh/ip-addresses** (needed so the
+  new account's app can connect).
+
+> This sandbox's egress IP is `35.193.209.116` (verify with
+> `curl -s https://api.ipify.org`). The new account's sandbox will have a
+> **different** IP, so it must be allowlisted separately.
 
 ---
+
 
 ## Overview of the process
 
@@ -28,22 +52,34 @@ CURRENT ACCOUNT                         NEW ACCOUNT
 
 ## Step 1 — Dump the current database
 
-From the current account's terminal:
+### 1a. Dump the REAL production data (recommended)
 
 ```bash
 cd /app/db_migration
 chmod +x *.sh
+./0_dump_production.sh
+```
+
+This connects to the production Atlas cluster and produces:
+
+- `dump/build-app-now-34-test_database/` — BSON dump (directory form)
+- `dump/build-app-now-34-test_database.archive.gz` — **compressed archive (recommended)**
+- `dump/json/<collection>.json` — per-collection JSON (human readable)
+
+> Requires the machine's IP to be allowlisted in Atlas (see the warning above).
+> Equivalent to **Manage Publishes → Database → Go to database → Dump DB**.
+
+### 1b. (Optional) Dump the local sandbox copy
+
+If you only want the local sandbox data (NOT the real production data):
+
+```bash
 ./1_dump_database.sh
 ```
 
-This produces:
+This produces `dump/test_database.archive.gz` etc. The restore script falls back
+to this automatically if the production archive is missing.
 
-- `dump/test_database/` — BSON dump (directory form)
-- `dump/test_database.archive.gz` — **single compressed archive (recommended for transfer)**
-- `dump/json/<collection>.json` — per-collection JSON (human readable)
-
-> Equivalent to **Manage Publishes → Database → Go to database → Dump DB**.
-> The per-collection JSON files mirror the "export per collection" option.
 
 ---
 
@@ -112,6 +148,46 @@ Atlas cluster:
 
 ---
 
+## Troubleshooting — "chains missing" / "financial report different"
+
+If after restoring, the **chain landing page is empty** or the **financial
+report differs** from the old account, the app is almost certainly reading a
+**different database** than the one you restored into. Run the diagnostic:
+
+```bash
+cd /app/db_migration
+./4_diagnose.sh
+```
+
+It prints:
+- the app's configured `MONGO_URL` / `DB_NAME` (from `backend/.env`),
+- the collections + counts in that DB,
+- every database on the server.
+
+**Fix:** re-run the restore using the EXACT `DB_NAME` the app uses, then
+republish:
+
+```bash
+NEW_MONGO_URL="<app MONGO_URL>" NEW_DB_NAME="<app DB_NAME>" ./2_restore_database.sh
+```
+
+Common causes:
+- The restore used `iheza_db` but the app's `DB_NAME` secret is different
+  (e.g. a managed name like `emergent_xxxx`).
+- The app was **republished after** the restore and got a fresh managed DB.
+- Two databases exist and the restore landed in the wrong one.
+
+The restore script (`2_restore_database.sh`) now prints an **OK / DIFF**
+table for all 29 collections so you can confirm the data landed. Expected key
+counts (from the REAL production DB, captured from the Atlas viewer):
+`students`: 313, `attendance`: 31413, `payments`: 788, `student_fees`: 320,
+`grades`: 2868, `student_task_completions`: 6826, `documents`: 253,
+`push_subscriptions`: 508, `report_cards`: 289, `chains`: 2,
+`fee_structures`: 4, `school_settings`: 1.
+
+
+---
+
 ## Notes & gotchas
 
 - **`--drop`** is used on restore so collections are replaced, not merged. Remove
@@ -132,7 +208,14 @@ Atlas cluster:
 
 | File | Purpose |
 |------|---------|
-| `1_dump_database.sh` | Dump current DB (BSON + archive + JSON) |
-| `2_restore_database.sh` | Restore archive/BSON into new DB |
+| `0_dump_production.sh` | **Dump the REAL production Atlas DB** (needs IP allowlist) |
+| `1_dump_database.sh` | Dump the local sandbox DB (BSON + archive + JSON) |
+| `2_restore_database.sh` | Restore archive/BSON into new DB (self-verifies counts) |
 | `3_import_json_collections.sh` | Import per-collection JSON into new DB |
+| `4_diagnose.sh` | Diagnose "missing data" (checks which DB the app reads) |
+| `5_package_bundle.sh` | Build `db_migration_bundle.tar.gz` from the production dump |
+| `MESSAGE_TO_NEW_ACCOUNT_AGENT.md` | Ready-to-paste instructions for the new account |
+| `NEW_ACCOUNT_CHECKLIST.md` | Checklist of everything to copy |
+| `db_migration_bundle.tar.gz` | Everything above + the data, for one-shot download |
 | `README.md` | This guide |
+

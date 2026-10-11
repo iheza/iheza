@@ -18,16 +18,35 @@ Outputs:
 import argparse
 import json
 import os
+import ssl
 import sys
 import time
 import urllib.request
 import urllib.error
 
 BASE_URL = os.environ.get("BASE_URL", "https://iheza.online")
-TOKEN = os.environ.get("MIGRATION_TOKEN", "5sZnBxD1iTNennZwuBhGqXkBHjL9t801E6eAUpn3GiA")
+# The token is NEVER hardcoded here (this file is committed to git). Pass it via
+# the MIGRATION_TOKEN environment variable, e.g.:
+#   MIGRATION_TOKEN="<token>" python export_live_db.py
+TOKEN = os.environ.get("MIGRATION_TOKEN", "")
+if not TOKEN:
+    sys.stderr.write(
+        "ERROR: MIGRATION_TOKEN is not set. Export the token from the app's "
+        "backend/.env and pass it via the MIGRATION_TOKEN env var.\n"
+    )
+    sys.exit(2)
 PAGE_SIZE = int(os.environ.get("PAGE_SIZE", "100"))
+
 MIN_PAGE_SIZE = 1
 OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "export")
+
+# Cloudflare (fronting iheza.online) sometimes fails the TLS 1.3 handshake
+# from this sandbox (curl exit 35). Forcing TLS 1.2 works reliably.
+SSL_CTX = ssl.create_default_context()
+try:
+    SSL_CTX.maximum_version = ssl.TLSVersion.TLSv1_2
+except Exception:  # noqa: BLE001
+    pass
 
 # Fields to strip from every document (giant base64 blobs we don't need).
 EXCLUDE_FIELDS = "receipt_image,receipt_images,photo,image,images,avatar,logo,signature"
@@ -50,7 +69,7 @@ def get(path, retries=3):
     last_err = None
     for attempt in range(1, retries + 1):
         try:
-            with urllib.request.urlopen(req, timeout=90) as resp:
+            with urllib.request.urlopen(req, timeout=90, context=SSL_CTX) as resp:
                 return json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
             body = e.read().decode("utf-8", "replace")[:300]
