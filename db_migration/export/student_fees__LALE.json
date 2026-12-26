@@ -1,0 +1,1532 @@
+[
+  {
+    "_id": {
+      "$oid": "69fd8df6cc88937a95f14570"
+    },
+    "id": "fee54e2d-169c-4346-ad32-9c5656b53321",
+    "student_id": "7347687e-e02f-4e9a-9b0b-824aedb76218",
+    "chain": "LALE",
+    "amount": 2000000.0,
+    "paid_amount": 1975000.0,
+    "balance": 2000000.0,
+    "status": "pending",
+    "created_at": "2026-05-08T07:17:10.081117+00:00",
+    "updated_at": "2026-05-08T07:17:10.081152+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a0439457ff5ad1ef2edd5c1"
+    },
+    "id": "ebbcfe85-a46a-4273-8932-98d74d945095",
+    "student_id": "1b1fff71-a92f-4abd-a634-91e21c4c9735",
+    "chain": "LALE",
+    "amount": 1905000.0,
+    "paid_amount": 120000.0,
+    "created_at": "2026-05-13T08:41:41.563971+00:00",
+    "balance": 0.0,
+    "status": "paid",
+    "updated_at": "2026-05-13T09:09:06.628926+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a056c7a7ff5ad1ef2edd680"
+    },
+    "id": "c156a851-ad9c-4ad3-8fbb-83ef5572575e",
+    "student_id": "19fff574-c41b-4cd3-87d2-0998e4628ce3",
+    "chain": "LALE",
+    "amount": 1525000.0,
+    "paid_amount": 1525000.0,
+    "balance": 1525000.0,
+    "status": "pending",
+    "created_at": "2026-05-14T06:32:26.564960+00:00",
+    "updated_at": "2026-05-14T06:32:52.206686+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a05754c7ff5ad1ef2edd683"
+    },
+    "id": "fc0f9567-8136-4411-8660-e0f0e99dc9bd",
+    "student_id": "ef6ede18-ace0-4de7-9bc7-46cd57a84b6c",
+    "chain": "LALE",
+    "amount": 2065000.0,
+    "paid_amount": 1785000.0,
+    "balance": 2065000.0,
+    "status": "pending",
+    "created_at": "2026-05-14T07:10:04.483115+00:00",
+    "updated_at": "2026-05-14T07:10:04.483131+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a0578967ff5ad1ef2edd686"
+    },
+    "id": "38bdc583-015c-4b95-9f31-8aa88418be65",
+    "student_id": "f8e9c02e-b48a-4716-a0fb-4921e31e03fe",
+    "chain": "LALE",
+    "amount": 2065000.0,
+    "paid_amount": 2065000.0,
+    "balance": 2065000.0,
+    "status": "pending",
+    "created_at": "2026-05-14T07:24:06.437288+00:00",
+    "updated_at": "2026-05-14T07:24:19.386330+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a05791a7ff5ad1ef2edd689"
+    },
+    "id": "a93a71e0-d871-4454-9429-31cf498cd557",
+    "student_id": "48447607-ece4-4d77-b53f-a11d7eefbf63",
+    "chain": "LALE",
+    "amount": 1995000.0,
+    "paid_amount": 1995000.0,
+    "balance": 685000.0,
+    "status": "partial",
+    "created_at": "2026-05-14T07:26:18.119799+00:00",
+    "updated_at": "2026-05-18T07:04:00.706858+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a057bc27ff5ad1ef2edd68c"
+    },
+    "id": "ab9f0db3-47e3-44ea-b846-8440ed30c734",
+    "student_id": "570fc38b-d9a4-45d1-91f8-f06b12be9bdf",
+    "chain": "LALE",
+    "amount": 1985000.0,
+    "paid_amount": 1985000.0,
+    "balance": 675000.0,
+    "status": "partial",
+    "created_at": "2026-05-14T07:37:38.227613+00:00",
+    "updated_at": "2026-05-18T07:01:53.111212+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a057ca17ff5ad1ef2edd6a0"
+    },
+    "id": "69489e04-7534-4858-91e6-3338a9f91108",
+    "student_id": "b53e65d1-b3fb-45d1-8a25-b8286989a660",
+    "chain": "LALE",
+    "amount": 2065000.0,
+    "paid_amount": 2065000.0,
+    "balance": 2065000.0,
+    "status": "pending",
+    "created_at": "2026-05-14T07:41:21.622153+00:00",
+    "updated_at": "2026-05-14T07:42:04.402184+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a057d1d7ff5ad1ef2edd6a3"
+    },
+    "id": "c994ff04-42e6-4952-88e3-33765c9f2bcd",
+    "student_id": "d2812c7a-04fa-458f-b941-24aeee529526",
+    "chain": "LALE",
+    "amount": 2065000.0,
+    "paid_amount": 2065000.0,
+    "balance": 2065000.0,
+    "status": "pending",
+    "created_at": "2026-05-14T07:43:25.619541+00:00",
+    "updated_at": "2026-05-14T07:43:25.619557+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a057ed67ff5ad1ef2edd6a6"
+    },
+    "id": "2bf91102-07f5-4e16-831b-83c145c5bab8",
+    "student_id": "9164fe0f-465c-445e-ab54-64472cf9db17",
+    "chain": "LALE",
+    "amount": 2065000.0,
+    "paid_amount": 2065000.0,
+    "balance": 2065000.0,
+    "status": "pending",
+    "created_at": "2026-05-14T07:50:46.654547+00:00",
+    "updated_at": "2026-05-14T07:50:56.287758+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a0581727ff5ad1ef2edd6bd"
+    },
+    "id": "f519efb3-52ae-4d31-95f0-686810186e65",
+    "student_id": "06cde5c0-7bb5-4ed2-984a-ddd1d620ed45",
+    "chain": "LALE",
+    "amount": 2065000.0,
+    "paid_amount": 2065000.0,
+    "balance": 2065000.0,
+    "status": "pending",
+    "created_at": "2026-05-14T08:01:54.237570+00:00",
+    "updated_at": "2026-05-14T08:01:54.237585+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a0581b37ff5ad1ef2edd6bf"
+    },
+    "id": "fd48b6bd-f133-489b-9564-8eda8269d906",
+    "student_id": "81617389-c9c7-4bf7-80db-0c0c72f5c0e3",
+    "chain": "LALE",
+    "amount": 2065000.0,
+    "paid_amount": 2065000.0,
+    "balance": 2065000.0,
+    "status": "pending",
+    "created_at": "2026-05-14T08:02:59.603407+00:00",
+    "updated_at": "2026-05-14T08:02:59.603421+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a0581ee7ff5ad1ef2edd6c1"
+    },
+    "id": "361e905e-edb1-42f1-8d12-b64508bd4f38",
+    "student_id": "41916025-ffb9-4b95-86f3-8fd69daf5260",
+    "chain": "LALE",
+    "amount": 1995000.0,
+    "paid_amount": 2055000.0,
+    "balance": 810000.0,
+    "status": "partial",
+    "created_at": "2026-05-14T08:03:58.137130+00:00",
+    "updated_at": "2026-05-18T07:11:38.604231+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a0582267ff5ad1ef2edd6c3"
+    },
+    "id": "b563de20-e3f7-4d43-9970-3987a3fefa68",
+    "student_id": "d5f1f9d8-0cd0-4b18-a302-229ff58de763",
+    "chain": "LALE",
+    "amount": 2015000.0,
+    "paid_amount": 2015000.0,
+    "balance": 2015000.0,
+    "status": "pending",
+    "created_at": "2026-05-14T08:04:54.823685+00:00",
+    "updated_at": "2026-05-14T08:04:54.823706+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a0582677ff5ad1ef2edd6c5"
+    },
+    "id": "72e8c76e-5cd1-45db-8d09-84e78dacc8de",
+    "student_id": "035d178a-b239-4914-bc72-a42c41add16b",
+    "chain": "LALE",
+    "amount": 1995000.0,
+    "paid_amount": 1995000.0,
+    "balance": 1995000.0,
+    "status": "pending",
+    "created_at": "2026-05-14T08:05:59.464590+00:00",
+    "updated_at": "2026-05-14T08:06:00.696840+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a0583277ff5ad1ef2edd6c9"
+    },
+    "id": "a0aac748-7d71-4850-94c0-666c53709e51",
+    "student_id": "498432b6-4ed8-4fab-8805-65530bfb38a8",
+    "chain": "LALE",
+    "amount": 2015000.0,
+    "paid_amount": 2015000.0,
+    "balance": 2015000.0,
+    "status": "pending",
+    "created_at": "2026-05-14T08:09:11.701992+00:00",
+    "updated_at": "2026-05-14T08:09:11.702007+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a0583a07ff5ad1ef2edd6cc"
+    },
+    "id": "a14c3089-e332-4d1a-9047-ef3c8b3503ac",
+    "student_id": "cf66c8fa-e829-4759-b08e-c6623e5ac3ab",
+    "chain": "LALE",
+    "amount": 2015000.0,
+    "paid_amount": 2015000.0,
+    "balance": 580000.0,
+    "status": "partial",
+    "created_at": "2026-05-14T08:11:12.227442+00:00",
+    "updated_at": "2026-05-18T07:29:34.194105+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a0584b87ff5ad1ef2edd6cf"
+    },
+    "id": "3f185e7b-75e2-4cbd-b8e4-6725023f29b6",
+    "student_id": "be357175-76cf-41fd-a8bc-3805d4496c68",
+    "chain": "LALE",
+    "amount": 1032500.0,
+    "paid_amount": 700000.0,
+    "balance": 332500.0,
+    "status": "partial",
+    "created_at": "2026-05-14T08:15:52.788504+00:00",
+    "updated_at": "2026-05-18T07:33:43.709213+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a0585177ff5ad1ef2edd6d1"
+    },
+    "id": "cd319440-dfaf-4100-ad33-652982e33914",
+    "student_id": "11a1b8f2-0055-457a-a0a1-216dd38244e6",
+    "chain": "LALE",
+    "amount": 2015000.0,
+    "paid_amount": 2015000.0,
+    "balance": 730000.0,
+    "status": "partial",
+    "created_at": "2026-05-14T08:17:27.496690+00:00",
+    "updated_at": "2026-05-18T08:18:48.499766+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a0585567ff5ad1ef2edd6d3"
+    },
+    "id": "c51ebb74-2381-4500-8914-a9370fa05750",
+    "student_id": "dfbd1385-9ecf-4f45-8534-28052236d3e2",
+    "chain": "LALE",
+    "amount": 2065000.0,
+    "paid_amount": 2065000.0,
+    "balance": 2065000.0,
+    "status": "pending",
+    "created_at": "2026-05-14T08:18:30.500705+00:00",
+    "updated_at": "2026-05-14T08:18:30.677910+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a0585817ff5ad1ef2edd6d5"
+    },
+    "id": "5e2edab7-a745-42bb-a045-8bb94f379405",
+    "student_id": "2042a73a-cce9-44f6-8836-23b2e377029a",
+    "chain": "LALE",
+    "amount": 2065000.0,
+    "paid_amount": 1550000.0,
+    "balance": 2065000.0,
+    "status": "pending",
+    "created_at": "2026-05-14T08:19:13.072943+00:00",
+    "updated_at": "2026-05-14T08:19:18.953786+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a0585ea7ff5ad1ef2edd6d8"
+    },
+    "id": "4964793b-f92f-42ba-b01e-fa57889151b8",
+    "student_id": "5d16bbef-4d3e-470e-9e11-ee832a72d67f",
+    "chain": "LALE",
+    "amount": 1935000.0,
+    "paid_amount": 1935000.0,
+    "balance": 1935000.0,
+    "status": "pending",
+    "created_at": "2026-05-14T08:20:58.627520+00:00",
+    "updated_at": "2026-05-14T08:20:58.627535+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a0586157ff5ad1ef2edd6da"
+    },
+    "id": "d27e0c58-c80b-499a-9022-76ba95891d61",
+    "student_id": "e2b6f119-ce1f-4a73-90ec-2a47bb84686d",
+    "chain": "LALE",
+    "amount": 2065000.0,
+    "paid_amount": 2075000.0,
+    "balance": 2065000.0,
+    "status": "pending",
+    "created_at": "2026-05-14T08:21:41.170800+00:00",
+    "updated_at": "2026-05-14T08:21:50.249402+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a05867a7ff5ad1ef2edd6dc"
+    },
+    "id": "2c161234-7a63-49f0-8b9b-ba9189d360bc",
+    "student_id": "aaf66d37-dcc2-4cdd-99f0-073985dee523",
+    "chain": "LALE",
+    "amount": 1815000.0,
+    "paid_amount": 1815000.0,
+    "balance": 780000.0,
+    "status": "partial",
+    "created_at": "2026-05-14T08:23:22.936404+00:00",
+    "updated_at": "2026-05-18T08:12:41.877001+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a0588be7ff5ad1ef2edd6de"
+    },
+    "id": "8ff80b9b-8877-4604-8518-55c64cc0c790",
+    "student_id": "0c24e287-674d-4c63-bf8c-4d4eceb96f3c",
+    "chain": "LALE",
+    "amount": 1815000.0,
+    "paid_amount": 1815000.0,
+    "balance": 780000.0,
+    "status": "partial",
+    "created_at": "2026-05-14T08:33:02.432147+00:00",
+    "updated_at": "2026-05-18T08:14:04.124994+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a058c9e7ff5ad1ef2edd6e0"
+    },
+    "id": "f5f37810-5fb0-4c38-9ce9-68aeac573053",
+    "student_id": "d0a7cdf1-8f5e-4d01-ab25-c548afeb43d1",
+    "chain": "LALE",
+    "amount": 1815000.0,
+    "paid_amount": 1100000.0,
+    "balance": 1215000.0,
+    "status": "partial",
+    "created_at": "2026-05-14T08:49:34.493594+00:00",
+    "updated_at": "2026-05-18T08:14:29.628310+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06cc4bf8ba667a1147218b"
+    },
+    "id": "3b893179-4566-4a23-9416-09824af8da98",
+    "student_id": "70137c5d-e56e-4012-b880-e3fc75733b09",
+    "chain": "LALE",
+    "amount": 2095000.0,
+    "paid_amount": 2095000.0,
+    "balance": 2095000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T07:33:31.272942+00:00",
+    "updated_at": "2026-05-15T07:33:38.792093+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06d072f8ba667a1147218e"
+    },
+    "id": "b2bcdaa5-c883-4801-8c2c-cfe67a7ac735",
+    "student_id": "84425e1d-b2b4-4cd2-8405-386d31ddb4cb",
+    "chain": "LALE",
+    "amount": 2095000.0,
+    "paid_amount": 2095000.0,
+    "balance": 2095000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T07:51:14.693537+00:00",
+    "updated_at": "2026-05-15T07:51:25.808213+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06d2a5f8ba667a11472190"
+    },
+    "id": "5ddeb287-838d-4e7e-81bc-9c021d276126",
+    "student_id": "3d470061-2173-416f-a07a-5345e8c24ef3",
+    "chain": "LALE",
+    "amount": 2095000.0,
+    "paid_amount": 2095000.0,
+    "balance": 2095000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T08:00:37.871899+00:00",
+    "updated_at": "2026-05-15T08:00:37.871918+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06d349f8ba667a11472193"
+    },
+    "id": "b2f73ab9-af77-44f8-bf3e-67996642732a",
+    "student_id": "7c804590-446b-466e-b76a-c79361a9663a",
+    "chain": "LALE",
+    "amount": 2155000.0,
+    "paid_amount": 2155000.0,
+    "balance": 0.0,
+    "status": "paid",
+    "created_at": "2026-05-15T08:03:21.785393+00:00",
+    "updated_at": "2026-05-15T08:08:59.083290+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06d61ef8ba667a11472196"
+    },
+    "id": "a1ded67b-4049-409f-83f4-782c0cc6c433",
+    "student_id": "18d546e8-09f5-4c2a-b6b7-103c7cd754fe",
+    "chain": "LALE",
+    "amount": 2095000.0,
+    "paid_amount": 2300000.0,
+    "balance": 795000.0,
+    "status": "partial",
+    "created_at": "2026-05-15T08:15:26.585988+00:00",
+    "updated_at": "2026-06-01T11:25:16.446341+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06d6bef8ba667a11472199"
+    },
+    "id": "f65210f1-e4dd-43d5-9957-f05d80599dc3",
+    "student_id": "21345082-75ad-45c5-813b-d00eccbfbfbb",
+    "chain": "LALE",
+    "amount": 2065000.0,
+    "paid_amount": 2065000.0,
+    "balance": 2065000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T08:18:06.517108+00:00",
+    "updated_at": "2026-05-15T08:18:14.649653+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06d6edf8ba667a1147219b"
+    },
+    "id": "486dc384-6d01-4b0b-87e5-fee50f5145eb",
+    "student_id": "19281faa-5640-4379-b00f-c71b43e0e352",
+    "chain": "LALE",
+    "amount": 1945000.0,
+    "paid_amount": 1945000.0,
+    "balance": 720000.0,
+    "status": "partial",
+    "created_at": "2026-05-15T08:18:53.524035+00:00",
+    "updated_at": "2026-05-18T08:27:06.278338+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06d6edf8ba667a1147219c"
+    },
+    "id": "e7beb6b7-e7e1-48f6-89d3-b5eea37f1424",
+    "student_id": "19281faa-5640-4379-b00f-c71b43e0e352",
+    "chain": "LALE",
+    "amount": 1915000.0,
+    "paid_amount": 0,
+    "balance": 1915000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T08:18:53.524267+00:00",
+    "updated_at": "2026-05-15T08:18:53.524272+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06d737f8ba667a1147219e"
+    },
+    "id": "1a7d7f36-3691-40bf-802b-5facbe162ee5",
+    "student_id": "acd3fd81-78c9-46ba-8f84-4a84ca139555",
+    "chain": "LALE",
+    "amount": 2095000.0,
+    "paid_amount": 2095000.0,
+    "balance": 2095000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T08:20:07.573374+00:00",
+    "updated_at": "2026-05-15T08:20:07.573392+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06d767f8ba667a114721a0"
+    },
+    "id": "2e6eacc8-5465-4501-95e4-7e03b51c75d9",
+    "student_id": "39f7d420-b766-4bbf-a304-d1a5d8836b49",
+    "chain": "LALE",
+    "amount": 2045000.0,
+    "paid_amount": 2045000.0,
+    "balance": 985000.0,
+    "status": "partial",
+    "created_at": "2026-05-15T08:20:55.029954+00:00",
+    "updated_at": "2026-05-18T08:29:46.909649+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06d792f8ba667a114721a2"
+    },
+    "id": "4b6570cd-8cd9-47f2-a818-4b85445435e9",
+    "student_id": "d7e7f058-46e3-44fa-a96d-181af5f89b84",
+    "chain": "LALE",
+    "amount": 2095000.0,
+    "paid_amount": 2095000.0,
+    "balance": 2095000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T08:21:38.871007+00:00",
+    "updated_at": "2026-05-15T08:21:38.871024+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06d7cbf8ba667a114721a4"
+    },
+    "id": "105d6be4-64d1-4747-a4e3-8a06f271fc58",
+    "student_id": "e1c17829-5976-4699-b002-102bd214eb95",
+    "chain": "LALE",
+    "amount": 2095000.0,
+    "paid_amount": 2095000.0,
+    "balance": 2095000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T08:22:35.679156+00:00",
+    "updated_at": "2026-05-15T08:22:35.679172+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06d801f8ba667a114721a6"
+    },
+    "id": "00761f93-c839-4bf3-bfa5-2b5d1f241a5d",
+    "student_id": "6e797119-4235-4b94-b26b-a65d1aef3c35",
+    "chain": "LALE",
+    "amount": 2095000.0,
+    "paid_amount": 250000.0,
+    "balance": 2095000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T08:23:29.710371+00:00",
+    "updated_at": "2026-05-15T08:23:29.710392+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06d820f8ba667a114721bc"
+    },
+    "id": "11e04363-bf21-4b66-82d2-cc884e5b50a4",
+    "student_id": "cb5d50ff-3cc2-484b-a4b5-50c3696e32b8",
+    "chain": "LALE",
+    "amount": 2095000.0,
+    "paid_amount": 250000.0,
+    "balance": 2095000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T08:24:00.339390+00:00",
+    "updated_at": "2026-05-15T08:24:00.339405+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06d848f8ba667a114721be"
+    },
+    "id": "4aa2176e-4ec2-4280-ae84-35a60761c82b",
+    "student_id": "f55549d6-b825-4ca3-9716-94fe9b39eef2",
+    "chain": "LALE",
+    "amount": 1795000.0,
+    "paid_amount": 1600000.0,
+    "balance": 995000.0,
+    "status": "partial",
+    "created_at": "2026-05-15T08:24:40.923113+00:00",
+    "updated_at": "2026-05-18T08:34:25.470505+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06d937f8ba667a114721c0"
+    },
+    "id": "cb74e26b-db74-41c3-bf48-f9047e52d55b",
+    "student_id": "190ee65e-b266-41cc-af71-14bb69ca72f1",
+    "chain": "LALE",
+    "amount": 1845000.0,
+    "paid_amount": 1845000.0,
+    "balance": 0.0,
+    "status": "paid",
+    "created_at": "2026-05-15T08:28:39.680269+00:00",
+    "updated_at": "2026-05-18T08:43:24.760088+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06dbe2f8ba667a114721c2"
+    },
+    "id": "616d3295-9f3c-493a-8960-42a1eee90917",
+    "student_id": "9d2f09b4-1431-442e-9629-6413adceb86f",
+    "chain": "LALE",
+    "amount": 1845000.0,
+    "paid_amount": 1050000.0,
+    "balance": 795000.0,
+    "status": "partial",
+    "created_at": "2026-05-15T08:40:02.328793+00:00",
+    "updated_at": "2026-05-18T08:45:31.941459+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06dc18f8ba667a114721c4"
+    },
+    "id": "f67e01c1-8b09-4bb9-8e2b-b26218ccb719",
+    "student_id": "2534cf6e-bc7a-4e04-b2e9-a85ba9af86f9",
+    "chain": "LALE",
+    "amount": 1845000.0,
+    "paid_amount": 1050000.0,
+    "balance": 795000.0,
+    "status": "partial",
+    "created_at": "2026-05-15T08:40:56.550681+00:00",
+    "updated_at": "2026-05-18T08:46:39.876019+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06dc43f8ba667a114721c6"
+    },
+    "id": "6f6a60df-77ab-4b6e-a528-7797c70344f7",
+    "student_id": "019875b1-cf76-4d86-a4b4-91b1003e0a0f",
+    "chain": "LALE",
+    "amount": 1845000.0,
+    "paid_amount": 1845000.0,
+    "balance": 785000.0,
+    "status": "partial",
+    "created_at": "2026-05-15T08:41:39.228490+00:00",
+    "updated_at": "2026-05-18T08:47:00.174693+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06dcc1f8ba667a114721c8"
+    },
+    "id": "8a1a85c7-3a04-44ae-bb10-a00eb64ec892",
+    "student_id": "2172bdad-92ca-46e4-af50-88e0f9742784",
+    "chain": "LALE",
+    "amount": 1845000.0,
+    "paid_amount": 1845000.0,
+    "balance": 785000.0,
+    "status": "partial",
+    "created_at": "2026-05-15T08:43:45.006148+00:00",
+    "updated_at": "2026-05-18T08:47:59.641332+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06dcf8f8ba667a114721ca"
+    },
+    "id": "6cb60f42-16e4-4eb2-ab38-4ace4f6cf271",
+    "student_id": "a3f1394a-6956-43ac-b2f1-3aba0a03a426",
+    "chain": "LALE",
+    "amount": 1845000.0,
+    "paid_amount": 1450000.0,
+    "balance": 1845000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T08:44:40.004260+00:00",
+    "updated_at": "2026-05-18T08:48:32.035055+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06f9b1f8ba667a114721cb"
+    },
+    "id": "e3d7938d-d68b-4a89-817b-8f678ec68a30",
+    "student_id": "de5c9da8-938c-4271-9afb-ad54880a61f9",
+    "chain": "LALE",
+    "amount": 1795000.0,
+    "paid_amount": 1000000.0,
+    "balance": 795000.0,
+    "status": "partial",
+    "created_at": "2026-05-15T10:47:13.355127+00:00",
+    "updated_at": "2026-05-18T08:52:14.114350+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06f9fbf8ba667a114721ce"
+    },
+    "id": "3c02ca76-13fa-40da-b507-b0983021fdae",
+    "student_id": "cdd8b0a2-f8f3-447f-98ad-45734c4675aa",
+    "chain": "LALE",
+    "amount": 1845000.0,
+    "paid_amount": 1845000.0,
+    "balance": 695000.0,
+    "status": "partial",
+    "created_at": "2026-05-15T10:48:27.957926+00:00",
+    "updated_at": "2026-05-18T08:53:18.056368+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06fa49f8ba667a114721d0"
+    },
+    "id": "3751dfa9-04fe-4b2a-a93a-e1a27e2b0073",
+    "student_id": "1a3bacf1-f182-45ae-8cf4-91935413a46a",
+    "chain": "LALE",
+    "amount": 1845000.0,
+    "paid_amount": 1500000.0,
+    "balance": 845000.0,
+    "status": "partial",
+    "created_at": "2026-05-15T10:49:45.591133+00:00",
+    "updated_at": "2026-05-18T08:53:51.923388+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06fa49f8ba667a114721d1"
+    },
+    "id": "396aa8cf-34a4-45d0-b105-e1b4d38d0916",
+    "student_id": "1a3bacf1-f182-45ae-8cf4-91935413a46a",
+    "chain": "LALE",
+    "amount": 1850000.0,
+    "paid_amount": 0,
+    "balance": 1850000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T10:49:45.592643+00:00",
+    "updated_at": "2026-05-15T10:49:45.592658+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06fa7ff8ba667a114721d3"
+    },
+    "id": "42ce540c-4baa-4773-8bfa-41c81cfeca53",
+    "student_id": "e463c405-bbc1-42b9-8e03-0af6bcfb79a1",
+    "chain": "LALE",
+    "amount": 1795000.0,
+    "paid_amount": 1695000.0,
+    "balance": 745000.0,
+    "status": "partial",
+    "created_at": "2026-05-15T10:50:39.354755+00:00",
+    "updated_at": "2026-05-18T08:55:12.438292+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06fabcf8ba667a114721d6"
+    },
+    "id": "40571313-e5c7-4d8b-a323-1cecc42d6c3f",
+    "student_id": "92efb3b5-1b41-4b4d-81d5-9b138d35eb67",
+    "chain": "LALE",
+    "amount": 1845000.0,
+    "paid_amount": 1845000.0,
+    "balance": 905000.0,
+    "status": "partial",
+    "created_at": "2026-05-15T10:51:40.089224+00:00",
+    "updated_at": "2026-05-18T08:56:06.267121+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06fb06f8ba667a114721d8"
+    },
+    "id": "eb99cdb3-78a7-4619-8669-a143c86ee9dc",
+    "student_id": "b1379456-79a6-49b7-a03a-0cdf17236eb6",
+    "chain": "LALE",
+    "amount": 1845000.0,
+    "paid_amount": 1840000.0,
+    "balance": 1345000.0,
+    "status": "partial",
+    "created_at": "2026-05-15T10:52:54.229011+00:00",
+    "updated_at": "2026-05-18T08:56:41.606533+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06fb06f8ba667a114721d9"
+    },
+    "id": "6727aa13-1b8b-4c8a-883b-facf8d5fe221",
+    "student_id": "b1379456-79a6-49b7-a03a-0cdf17236eb6",
+    "chain": "LALE",
+    "amount": 1850000.0,
+    "paid_amount": 0,
+    "balance": 1850000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T10:52:54.233607+00:00",
+    "updated_at": "2026-05-15T10:52:54.233625+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06fb3ff8ba667a114721db"
+    },
+    "id": "6baba2a4-08f5-4af1-a5d8-65384a2d5a50",
+    "student_id": "6c495d95-ee51-4df9-84da-5ead3e1eac1e",
+    "chain": "LALE",
+    "amount": 1845000.0,
+    "paid_amount": 1845000.0,
+    "balance": 1125000.0,
+    "status": "partial",
+    "created_at": "2026-05-15T10:53:51.244560+00:00",
+    "updated_at": "2026-05-18T09:01:12.710172+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06fc27f8ba667a114721de"
+    },
+    "id": "63fafdd1-f825-4deb-96ec-7a0df2540005",
+    "student_id": "c51be9af-b02b-4ce9-9515-aa3aaf793e8c",
+    "chain": "LALE",
+    "amount": 2105000.0,
+    "paid_amount": 2045000.0,
+    "balance": 1105000.0,
+    "status": "partial",
+    "created_at": "2026-05-15T10:57:43.559605+00:00",
+    "updated_at": "2026-06-01T11:27:16.350592+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06fc54f8ba667a114721e0"
+    },
+    "id": "18146822-0b8c-4662-9eb0-3c944e86381a",
+    "student_id": "a52a110c-2ee6-48c8-a43c-1d6f7e6b60ca",
+    "chain": "LALE",
+    "amount": 2105000.0,
+    "paid_amount": 2310000.0,
+    "balance": 795000.0,
+    "status": "partial",
+    "created_at": "2026-05-15T10:58:28.663271+00:00",
+    "updated_at": "2026-06-01T11:25:38.085438+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06fca5f8ba667a114721e3"
+    },
+    "id": "42995981-28ad-4065-a7a4-43ab70b21a33",
+    "student_id": "b9905782-06af-4ea0-9055-f966aa3b6f52",
+    "chain": "LALE",
+    "amount": 2105000.0,
+    "paid_amount": 2095000.0,
+    "balance": 795000.0,
+    "status": "partial",
+    "created_at": "2026-05-15T10:59:49.261524+00:00",
+    "updated_at": "2026-06-01T11:27:52.953234+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06fceef8ba667a114721e6"
+    },
+    "id": "b22ddfce-c91a-4fd5-8194-9bd08efff163",
+    "student_id": "06683059-6811-4430-b3b2-d8f199eb9241",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1855000.0,
+    "balance": 795000.0,
+    "status": "partial",
+    "created_at": "2026-05-15T11:01:02.203925+00:00",
+    "updated_at": "2026-05-18T09:28:56.751395+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06fd22f8ba667a114721e8"
+    },
+    "id": "09cd39fa-9b39-4585-9292-8c18e509fef3",
+    "student_id": "18819e6e-6bdd-48c8-8191-05f5472d90cf",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1855000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:01:54.708740+00:00",
+    "updated_at": "2026-05-15T11:01:54.884491+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06fd6cf8ba667a114721eb"
+    },
+    "id": "b11bc92a-2771-4a6f-889d-4bfb58bee366",
+    "student_id": "c04a2c0f-0135-4513-aced-681ae8b7e3f1",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1855000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:03:08.257716+00:00",
+    "updated_at": "2026-05-15T11:03:08.257738+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06fd91f8ba667a114721ed"
+    },
+    "id": "05ec11d0-b871-4021-9978-6a3b47fedfbd",
+    "student_id": "0be6f7a2-5f9f-43a8-a23e-833c334f5bea",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1855000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:03:45.415662+00:00",
+    "updated_at": "2026-05-15T11:03:45.415677+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06fdd0f8ba667a114721ef"
+    },
+    "id": "56201555-ae06-47b8-9808-ca017a9b9e53",
+    "student_id": "84d0f7ff-a496-46a6-896d-7208c53a6c4d",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 2650000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:04:47.999919+00:00",
+    "updated_at": "2026-05-15T11:04:58.591728+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06fe0ff8ba667a114721f1"
+    },
+    "id": "6fa3df09-5b6d-4596-8e88-c9e6fc255220",
+    "student_id": "b7364ad9-c516-42e8-9be6-0d1338454b44",
+    "chain": "LALE",
+    "amount": 1785000.0,
+    "paid_amount": 1245000.0,
+    "balance": 540000.0,
+    "status": "partial",
+    "created_at": "2026-05-15T11:05:51.370565+00:00",
+    "updated_at": "2026-07-30T05:58:53.339709+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06fe3ef8ba667a114721f3"
+    },
+    "id": "5ed4a39e-0bd8-4c5e-ae8c-e26b02741ad3",
+    "student_id": "725c8f39-b2bb-4901-bf7c-ff08f8740c4f",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1855000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:06:38.204633+00:00",
+    "updated_at": "2026-05-15T11:06:48.467329+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06fe85f8ba667a114721f5"
+    },
+    "id": "bd9ab802-6218-452b-bd7b-43ce6a904bdc",
+    "student_id": "34072dfa-c4c0-4196-bf26-0677efe4843a",
+    "chain": "LALE",
+    "amount": 1805000.0,
+    "paid_amount": 1805000.0,
+    "balance": 805000.0,
+    "status": "partial",
+    "created_at": "2026-05-15T11:07:49.577112+00:00",
+    "updated_at": "2026-05-18T09:33:27.873407+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06feeaf8ba667a114721f8"
+    },
+    "id": "5dceea59-ba7a-41a7-8a7a-241d681c289a",
+    "student_id": "7da73578-f016-4814-8f67-54b953f27130",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1855000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:09:30.216083+00:00",
+    "updated_at": "2026-05-15T11:09:57.658013+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06ff39f8ba667a114721fa"
+    },
+    "id": "311f7be1-76a0-4cb6-bcca-dceb005e92bb",
+    "student_id": "3ed37f55-98d8-4a9e-9537-d4d6f20a5d59",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1855000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:10:49.431710+00:00",
+    "updated_at": "2026-05-15T11:10:49.431739+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06ff9ff8ba667a114721fd"
+    },
+    "id": "693a96b6-46ee-422e-a1d2-a2f312b69671",
+    "student_id": "63c40174-13ac-47bc-96bd-bf4e277229e9",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1855000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:12:31.349298+00:00",
+    "updated_at": "2026-05-15T11:12:36.199080+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a06ffd3f8ba667a114721ff"
+    },
+    "id": "64c9726c-39d0-4022-9744-8e9b87a61b8b",
+    "student_id": "622282af-d22b-4df9-8d72-d946c68ff496",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1855000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:13:23.511043+00:00",
+    "updated_at": "2026-05-15T11:13:23.511058+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a07001ff8ba667a11472202"
+    },
+    "id": "780bcff8-0589-4541-912b-f74346dec8b2",
+    "student_id": "82ca036c-c12d-4291-895d-6f969d5f0c6e",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1550000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:14:39.902212+00:00",
+    "updated_at": "2026-05-15T11:14:40.711527+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a070072f8ba667a11472205"
+    },
+    "id": "7673871e-f0fd-48e5-aa94-6475edcae28d",
+    "student_id": "0b1b62f2-0ba5-4c7a-a5ed-ab229a563692",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1100000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:16:02.727903+00:00",
+    "updated_at": "2026-05-15T11:16:02.727919+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a07009cf8ba667a11472207"
+    },
+    "id": "ebfdb07a-7b0c-457b-8b9d-a9b8ba6f0861",
+    "student_id": "73826cdb-8c83-4c20-aef3-e9859fdc0719",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1855000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:16:44.952747+00:00",
+    "updated_at": "2026-05-15T11:16:44.952763+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a0700d3f8ba667a11472209"
+    },
+    "id": "aec39b9c-886d-43b4-9d65-724a451db722",
+    "student_id": "4f3afd7a-a461-475e-95a4-436c768161d7",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1060000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:17:39.586804+00:00",
+    "updated_at": "2026-05-15T11:17:56.058250+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a07012df8ba667a1147220b"
+    },
+    "id": "3999508c-2b9d-4390-86e0-8cf4d8ea5e42",
+    "student_id": "c0bf4b98-a278-4c63-90dd-5e2fd3db42c4",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1855000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:19:09.289481+00:00",
+    "updated_at": "2026-05-15T11:19:09.289494+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a07017af8ba667a1147220d"
+    },
+    "id": "9b3f0b62-1369-435b-bf2e-ddbf04c94152",
+    "student_id": "e8f03754-06ca-48e3-9cf8-8990d977997b",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1855000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:20:26.209681+00:00",
+    "updated_at": "2026-05-15T11:20:26.355666+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a0701bef8ba667a1147220f"
+    },
+    "id": "dea8d63a-dd97-4723-a4ed-015afe71bc62",
+    "student_id": "2049b8ce-3131-4d6b-bb72-4f62fba8c5c3",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1855000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:21:34.664730+00:00",
+    "updated_at": "2026-05-15T11:21:34.687750+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a0701e1f8ba667a11472211"
+    },
+    "id": "a46416bd-b5d5-4ab3-b01a-56a769fd6fb0",
+    "student_id": "465ea205-9aa9-460c-bd17-cfd62613bedc",
+    "chain": "LALE",
+    "amount": 927500.0,
+    "paid_amount": 0,
+    "balance": 927500.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:22:09.663646+00:00",
+    "updated_at": "2026-05-15T11:41:38.930922+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a0701fcf8ba667a11472212"
+    },
+    "id": "38a8a0fb-f93f-419f-b1f9-836503ac7354",
+    "student_id": "9654d2ba-c5ac-492a-a7d6-6f9752c3f0d3",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1260000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:22:36.025929+00:00",
+    "updated_at": "2026-05-15T11:22:36.025950+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a070229f8ba667a11472215"
+    },
+    "id": "6febdc0f-f876-4cb4-98da-0d68efbed046",
+    "student_id": "9ad851bc-1293-4205-8d42-f4942e3529a5",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1855000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:23:21.020219+00:00",
+    "updated_at": "2026-05-15T11:23:21.349071+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a070250f8ba667a11472217"
+    },
+    "id": "d1bbab0b-dad0-4ae8-8ae9-5a4305ac39a2",
+    "student_id": "2b101605-a494-4c28-a2bb-fff9ce8b3a8b",
+    "chain": "LALE",
+    "amount": 927000.0,
+    "paid_amount": 0,
+    "balance": 927000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:24:00.593338+00:00",
+    "updated_at": "2026-05-15T11:40:26.446401+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a070285f8ba667a11472218"
+    },
+    "id": "b85d43be-31ec-4dbc-ab61-4ba378aab8f7",
+    "student_id": "27d2cbbd-11a4-4f93-94b2-25e98be84513",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1855000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:24:53.914155+00:00",
+    "updated_at": "2026-05-15T11:24:53.914167+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a0702a7f8ba667a1147221a"
+    },
+    "id": "4308f2a0-0e55-448d-9541-3d2286e7d760",
+    "student_id": "2de314f0-25fe-44ec-bb6f-6f866eb6f117",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1855000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:25:27.805475+00:00",
+    "updated_at": "2026-05-15T11:25:27.805493+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a0702d9f8ba667a1147221c"
+    },
+    "id": "0f26ad14-ccd9-4a27-97e7-95a5c7c3623a",
+    "student_id": "1235a8d9-8f53-4cdf-b50a-83dcb8d1c5f0",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1500000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:26:17.256146+00:00",
+    "updated_at": "2026-05-15T11:26:17.256165+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a0702f7f8ba667a1147221e"
+    },
+    "id": "2a774d3b-a290-4efd-bb5c-4cc9b75cb580",
+    "student_id": "38667736-58ca-474e-9499-7426d4095535",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1600000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:26:47.622829+00:00",
+    "updated_at": "2026-05-15T11:26:53.703766+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a070337f8ba667a11472221"
+    },
+    "id": "1f059607-9bfd-4271-adcc-52316a178dc6",
+    "student_id": "54926142-9d2b-4592-9f87-ff870d7506e5",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1855000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:27:51.651180+00:00",
+    "updated_at": "2026-05-15T11:27:51.651196+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a070361f8ba667a11472223"
+    },
+    "id": "b1a2306f-e169-4dcd-b030-10631d915281",
+    "student_id": "b34e4ffc-aed7-4106-8c3c-d558f49c3c2f",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1155000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:28:33.774929+00:00",
+    "updated_at": "2026-05-15T11:28:33.774943+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a070380f8ba667a11472224"
+    },
+    "id": "0ce80234-7019-450f-aaa4-1e6001546e04",
+    "student_id": "f1930b55-31ce-4193-9c4f-c507c98402d9",
+    "chain": "LALE",
+    "amount": 1805000.0,
+    "paid_amount": 1805000.0,
+    "balance": 495000.0,
+    "status": "partial",
+    "created_at": "2026-05-15T11:29:04.988583+00:00",
+    "updated_at": "2026-05-18T10:37:28.072623+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a0703b1f8ba667a11472226"
+    },
+    "id": "b462ce45-fd22-453f-9225-22a780e43e4c",
+    "student_id": "7bc4c4ab-d960-49e4-b2cb-8dc52015f9e4",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1855000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:29:53.783395+00:00",
+    "updated_at": "2026-05-15T11:29:53.783408+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a0703d9f8ba667a11472228"
+    },
+    "id": "7b4b51f1-b8ac-4311-b4bd-359d93c5cf80",
+    "student_id": "e7e0ffdf-2da9-4200-9566-bad084f68a43",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1855000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:30:33.413334+00:00",
+    "updated_at": "2026-05-15T11:30:33.413350+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a070440f8ba667a1147222b"
+    },
+    "id": "b8477dd0-cb5b-4822-9c60-4cb2c573a3c2",
+    "student_id": "df24fb0b-095c-435b-814e-d8dac499ca1a",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1855000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:32:16.492823+00:00",
+    "updated_at": "2026-05-15T11:32:16.492834+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a070465f8ba667a1147222d"
+    },
+    "id": "8cfcd92c-c663-4158-a1a9-ba1ddeaf1751",
+    "student_id": "80ebc1b6-c0ac-45b3-95e3-6af92288d74e",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1100000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:32:53.920567+00:00",
+    "updated_at": "2026-05-15T11:32:53.920579+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a07048af8ba667a1147222f"
+    },
+    "id": "67c922ea-324a-4434-8ffb-345da673b62f",
+    "student_id": "678f0acb-2639-4075-9917-27add261a682",
+    "chain": "LALE",
+    "amount": 1805000.0,
+    "paid_amount": 1805000.0,
+    "balance": 795000.0,
+    "status": "partial",
+    "created_at": "2026-05-15T11:33:30.737272+00:00",
+    "updated_at": "2026-05-18T10:45:40.847551+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a0704eff8ba667a11472231"
+    },
+    "id": "7f6f7459-de01-4afe-97bc-ca6ec09387ef",
+    "student_id": "0bcf0dc1-7263-4b4a-af5b-2577192fd9d7",
+    "chain": "LALE",
+    "amount": 927500.0,
+    "paid_amount": 0,
+    "balance": 927500.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:35:11.927041+00:00",
+    "updated_at": "2026-05-15T11:35:11.927053+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a070525f8ba667a11472232"
+    },
+    "id": "31e253b4-32d9-415c-82ae-bc158c6f66db",
+    "student_id": "8ac73833-5290-4e70-9828-c35432f141f6",
+    "chain": "LALE",
+    "amount": 2105000.0,
+    "paid_amount": 1855000.0,
+    "balance": 1005000.0,
+    "status": "partial",
+    "created_at": "2026-05-15T11:36:05.976277+00:00",
+    "updated_at": "2026-07-20T08:58:21.907656+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a07055af8ba667a11472234"
+    },
+    "id": "ea444599-7867-4e16-9b70-47bae645c19b",
+    "student_id": "d06f397b-8ca5-44e7-99bd-7d8a18575ebb",
+    "chain": "LALE",
+    "amount": 1855000.0,
+    "paid_amount": 1855000.0,
+    "balance": 1855000.0,
+    "status": "pending",
+    "created_at": "2026-05-15T11:36:58.030390+00:00",
+    "updated_at": "2026-05-15T11:36:58.030409+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6ab0d15382ccf2578595f383"
+    },
+    "id": "cb8c1832-2111-452e-9558-b011423da615",
+    "student_id": "4a8d9408-6ed2-4adc-993d-bd9f4e19547e",
+    "chain": "LALE",
+    "amount": 1065000.0,
+    "paid_amount": 1065000.0,
+    "balance": 1065000.0,
+    "status": "pending",
+    "created_at": "2026-09-21T06:40:19.851802+00:00",
+    "updated_at": "2026-09-21T06:40:58.144862+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6ab0e8603dfaf03c4834fe10"
+    },
+    "id": "a819d67a-a09b-4d8f-adcb-0c05642dc7f8",
+    "student_id": "b5ccf2ad-e531-4bce-8bd4-98755d29ef3f",
+    "chain": "LALE",
+    "amount": 870000.0,
+    "paid_amount": 870000.0,
+    "balance": 870000.0,
+    "status": "pending",
+    "created_at": "2026-09-21T08:18:40.387104+00:00",
+    "updated_at": "2026-09-21T08:18:56.821066+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6ab0ee073dfaf03c4834fe30"
+    },
+    "id": "fba1ce61-ed18-4403-8607-dd3374821208",
+    "student_id": "66dc45ec-83c3-41e7-a295-258a3dad30b7",
+    "chain": "LALE",
+    "amount": 870000.0,
+    "paid_amount": 870000.0,
+    "balance": 870000.0,
+    "status": "pending",
+    "created_at": "2026-09-21T08:42:47.466641+00:00",
+    "updated_at": "2026-09-21T08:42:59.692613+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6ab0f27a3dfaf03c4834fe34"
+    },
+    "id": "872834ce-563a-4a07-be0e-a75e0de29bc8",
+    "student_id": "0984984f-7e40-494e-b231-d3133ce71fa2",
+    "chain": "LALE",
+    "amount": 750000.0,
+    "paid_amount": 750000.0,
+    "balance": 750000.0,
+    "status": "pending",
+    "created_at": "2026-09-21T09:01:46.088432+00:00",
+    "updated_at": "2026-09-21T09:02:29.217501+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6ab106da10472aa2ae13073b"
+    },
+    "id": "5755d481-f0fc-476a-959b-11ff9f99cc9b",
+    "student_id": "39e1d9e3-c982-4103-8b19-53f335a623fd",
+    "chain": "LALE",
+    "amount": 1065000.0,
+    "paid_amount": 1065000.0,
+    "balance": 1065000.0,
+    "status": "pending",
+    "created_at": "2026-09-21T10:28:42.830076+00:00",
+    "updated_at": "2026-09-21T10:29:23.188406+00:00",
+    "updated_by": null
+  }
+]

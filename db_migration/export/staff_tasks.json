@@ -1,0 +1,212 @@
+[
+  {
+    "_id": {
+      "$oid": "6a0ad643425da882ab257af8"
+    },
+    "id": "6cd1c922-f89d-43bb-901e-8cc8b907ca57",
+    "title": "IHEZA MANAGMENT SYSTEM",
+    "description": "1.Uploading screenshots of payment receipts to the system.\n2. A module to allow uploading images of expense receipts to the system and processing expense transactions.",
+    "assigned_to": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "assigned_to_name": "Aisha Samweli",
+    "assigned_to_role": "Secretary",
+    "assigned_by": "45a0e7cb-7d87-49c8-a85e-607bc4967967",
+    "assigned_by_name": "",
+    "chain": "IHEZA",
+    "priority": "medium",
+    "due_date": "2026-06-01",
+    "status": "completed",
+    "completed_at": "2026-08-22T11:51:51.306606+00:00",
+    "notes": "",
+    "created_at": "2026-05-18T09:05:07.485779+00:00",
+    "updated_at": "2026-08-22T11:51:51.306590+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a2015f6e5e461761ab383ab"
+    },
+    "id": "1cdf5cd3-6e5c-4614-b2c7-bd3ba24654fe",
+    "title": "UNIFORMS",
+    "description": "Cleanup the Uniform Storage area",
+    "assigned_to": "12a0421b-5248-47e5-8c40-9d69d61c6d67",
+    "assigned_to_name": "SAMAWI SALUM MOHAMMED",
+    "assigned_to_role": "teacher",
+    "assigned_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "assigned_by_name": "",
+    "chain": "LALE",
+    "priority": "high",
+    "due_date": "2026-06-12",
+    "status": "pending",
+    "completed_at": null,
+    "notes": "Your Cooperation will be highly appreciated. Thank you.",
+    "created_at": "2026-06-03T11:54:30.489688+00:00",
+    "updated_at": "2026-06-03T11:54:30.489704+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a808275624ddad9f583f35a"
+    },
+    "id": "ef7c5ec8-adfd-4b90-acd6-586b35901bbf",
+    "title": "attendance for grade seven students",
+    "description": "MR SAID have not called any attendance since the beginning of this month. how are you un aware of this ? do you check the attendance on regular basis ?",
+    "assigned_to": "bda4b117-e536-45c4-b0b1-42beb6a4bbc4",
+    "assigned_to_name": "Omar Mutta",
+    "assigned_to_role": "Section Leader",
+    "assigned_by": "79219142-cdea-4ef8-a0fa-49086c65c020",
+    "assigned_by_name": "",
+    "chain": "DUP",
+    "priority": "urgent",
+    "due_date": "2026-08-17",
+    "status": "pending",
+    "completed_at": null,
+    "notes": "this is not acceptable",
+    "created_at": "2026-08-15T15:15:01.665385+00:00",
+    "updated_at": "2026-08-15T15:15:01.665397+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a829e58af7d5e59360bb7c3"
+    },
+    "id": "fba1fed3-4325-4015-a262-ccb0bdebe7c4",
+    "title": "Examination report ",
+    "description": "The examination report for midterm and first term is needed. ",
+    "assigned_to": "32591fb5-a210-4da8-b020-fd5e24e62f1d",
+    "assigned_to_name": "Ahmed Ally",
+    "assigned_to_role": "Academic",
+    "assigned_by": "79219142-cdea-4ef8-a0fa-49086c65c020",
+    "assigned_by_name": "",
+    "chain": "DUP",
+    "priority": "high",
+    "due_date": "2026-08-28",
+    "status": "completed",
+    "completed_at": "2026-08-18T10:10:50.018719+00:00",
+    "notes": "",
+    "created_at": "2026-08-17T05:38:32.916951+00:00",
+    "updated_at": "2026-08-18T10:10:50.018705+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a844739cca824ec9be5226a"
+    },
+    "id": "255569ce-1296-4062-9700-75c8f344c019",
+    "title": "IHEZA MANAGMENT SYSTEM ",
+    "description": "Tabii. Aşağıdaki şekilde İngilizceye çevrilebilir:\n\n### 🚍 IHEZA TRANSPORT\n\n**Main Categories:**\n\n1. **Dashboard**\n\n   * 4 active vehicles\n   * Total number of transport students\n   * Active routes\n   * Number of students transported today\n   * Daily vehicle status\n   * Payment status\n\n2. **Students**\n\n   * Student information\n   * Class\n   * Parent/guardian information\n   * Pickup point\n   * Assigned vehicle\n   * Assigned route\n   * Morning/evening transport\n\n3. **Parents**\n\n   * Parent/guardian information\n   * Phone number\n   * Registered students\n   * Pickup point\n   * Payment status\n   * Notifications\n\n4. **Vehicles**\n\n   **Vehicle 01**\n   **Vehicle 02**\n   **Vehicle 03**\n   **Vehicle 04**\n\n   For each vehicle:\n\n   * Registration number\n   * Make/model\n   * Capacity\n   * Driver\n   * Transport assistant\n   * Assigned route\n   * Mileage\n   * Fuel records\n   * Maintenance\n   * Insurance\n   * Inspection\n\n5. **Drivers & Staff**\n\n   * Drivers for the 4 vehicles\n   * Transport assistants\n   * Phone numbers\n   * Driving licence details\n   * Employment status\n   * Assigned vehicle\n\n6. **Routes & Stops**\n\n   * Route 01\n   * Route 02\n   * Route 03\n   * Route 04\n   * Stops for each route\n   * Student list\n   * Morning/evening schedules\n\n7. **Daily Transport**\n\n   * Which students boarded today?\n   * Which students did not board?\n   * Which vehicle departed?\n   * What time did the vehicle arrive at school?\n   * Were students safely dropped off in the afternoon?\n\n8. **Payments**\n\n   * Student transport fee\n   * Monthly payment\n   * Payment date\n   * Outstanding balance\n   * Payment receipt\n   * Free/discounted transport\n\n9. **Maintenance & Expenses**\n\n   * Fuel\n   * Repairs\n   * Servicing\n   * Tyres\n   * Oil changes\n   * Insurance\n   * Other vehicle expenses\n\n10. **Reports**\n\n* Student reports\n* Vehicle reports\n* Route reports\n* Daily transport usage\n* Monthly income\n* Monthly expenses\n* Cost per vehicle\n\n### **4-Vehicle Structure**\n\n| Vehicle    | Route    | Driver | Capacity | Students |\n| ---------- | -------- | ------ | -------: | -------: |\n| Vehicle 01 | Route 01 | —      |        — |        — |\n| Vehicle 02 | Route 02 | —      |        — |        — |\n| Vehicle 03 | Route 03 | —      |        — |        — |\n| Vehicle 04 | Route 04 | —      |        — |        — |\n\n**Note:** Four vehicles do not necessarily have to mean four fixed routes. A vehicle can operate on Route 01 in the morning and another route at a different time. The system should therefore allow vehicles and routes to be assigned flexibly.",
+    "assigned_to": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "assigned_to_name": "Aisha Samweli",
+    "assigned_to_role": "Secretary",
+    "assigned_by": "45a0e7cb-7d87-49c8-a85e-607bc4967967",
+    "assigned_by_name": "",
+    "chain": "IHEZA",
+    "priority": "medium",
+    "due_date": "2026-08-18",
+    "status": "completed",
+    "completed_at": "2026-08-30T14:22:42.609524+00:00",
+    "notes": "",
+    "created_at": "2026-08-18T11:51:21.792235+00:00",
+    "updated_at": "2026-08-30T14:22:42.609504+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a8c2c3278ca01ebce88c0b9"
+    },
+    "id": "ea2c697a-e93b-40a5-92ee-ace3d8764a6e",
+    "title": "IHEZA MANAGMENT SYSTEM ",
+    "description": "Tabii. Aşağıdaki şekilde İngilizceye çevrilebilir:\n\n### 🚍 IHEZA TRANSPORT\n\n**Main Categories:**\n\n1. **Dashboard**\n\n   * 4 active vehicles\n   * Total number of transport students\n   * Active routes\n   * Number of students transported today\n   * Daily vehicle status\n   * Payment status\n\n2. **Students**\n\n   * Student information\n   * Class\n   * Parent/guardian information\n   * Pickup point\n   * Assigned vehicle\n   * Assigned route\n   * Morning/evening transport\n\n3. **Parents**\n\n   * Parent/guardian information\n   * Phone number\n   * Registered students\n   * Pickup point\n   * Payment status\n   * Notifications\n\n4. **Vehicles**\n\n   **Vehicle 01**\n   **Vehicle 02**\n   **Vehicle 03**\n   **Vehicle 04**\n\n   For each vehicle:\n\n   * Registration number\n   * Make/model\n   * Capacity\n   * Driver\n   * Transport assistant\n   * Assigned route\n   * Mileage\n   * Fuel records\n   * Maintenance\n   * Insurance\n   * Inspection\n\n5. **Drivers & Staff**\n\n   * Drivers for the 4 vehicles\n   * Transport assistants\n   * Phone numbers\n   * Driving licence details\n   * Employment status\n   * Assigned vehicle\n\n6. **Routes & Stops**\n\n   * Route 01\n   * Route 02\n   * Route 03\n   * Route 04\n   * Stops for each route\n   * Student list\n   * Morning/evening schedules\n\n7. **Daily Transport**\n\n   * Which students boarded today?\n   * Which students did not board?\n   * Which vehicle departed?\n   * What time did the vehicle arrive at school?\n   * Were students safely dropped off in the afternoon?\n\n8. **Payments**\n\n   * Student transport fee\n   * Monthly payment\n   * Payment date\n   * Outstanding balance\n   * Payment receipt\n   * Free/discounted transport\n\n9. **Maintenance & Expenses**\n\n   * Fuel\n   * Repairs\n   * Servicing\n   * Tyres\n   * Oil changes\n   * Insurance\n   * Other vehicle expenses\n\n10. **Reports**\n\n* Student reports\n* Vehicle reports\n* Route reports\n* Daily transport usage\n* Monthly income\n* Monthly expenses\n* Cost per vehicle\n\n### **4-Vehicle Structure**\n\n| Vehicle    | Route    | Driver | Capacity | Students |\n| ---------- | -------- | ------ | -------: | -------: |\n| Vehicle 01 | Route 01 | —      |        — |        — |\n| Vehicle 02 | Route 02 | —      |        — |        — |\n| Vehicle 03 | Route 03 | —      |        — |        — |\n| Vehicle 04 | Route 04 | —      |        — |        — |\n\n**Note:** Four vehicles do not necessarily have to mean four fixed routes. A vehicle can operate on Route 01 in the morning and another route at a different time. The system should therefore allow vehicles and routes to be assigned flexibly.",
+    "assigned_to": "79219142-cdea-4ef8-a0fa-49086c65c020",
+    "assigned_to_name": "Ally Abukar S.",
+    "assigned_to_role": "principal",
+    "assigned_by": "45a0e7cb-7d87-49c8-a85e-607bc4967967",
+    "assigned_by_name": "",
+    "chain": "IHEZA",
+    "priority": "medium",
+    "due_date": "2026-08-18",
+    "status": "in_progress",
+    "completed_at": null,
+    "notes": "",
+    "created_at": "2026-08-24T11:34:10.166868+00:00",
+    "updated_at": "2026-08-26T22:54:30.296332+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a90501487b09087f8db6a0f"
+    },
+    "id": "83adc716-1e00-4df6-8b07-16f5b1671b73",
+    "title": "UNIFORM ",
+    "description": "IHEZA Uniform Inventory Control System – Requirements\n\nThe purpose of this system is not only to count the uniforms in the warehouse, but also to prevent unauthorized or uncontrolled changes to stock quantities.\n\nThe main principle of the system should be:\n\nStock quantities must never be manually changed.\nIf a product enters the warehouse, a Stock Entry transaction must be recorded.\nIf a product leaves the warehouse, a Stock Exit transaction must be recorded.\nThe current stock quantity must be calculated automatically based on these transactions.\n\n1. Product Categories\n\nThe system should contain only the following seven main products:\n\n1. Girls’ T-Shirt\n2. Girls’ Skirt\n3. Boys’ T-Shirt\n4. Boys’ Trousers\n5. Sports T-Shirt\n6. Sports Tracksuit\n7. Deniz Upper Long-Sleeve Sports Dress\n\nEach product should have different sizes that can be recorded separately.\n\n2. Stock Entry\n\nWhen new uniforms arrive at the warehouse, the user should select:\n\n* Product\n* Size\n* Quantity\n* Date\n* Description / Reference\n* Person who made the transaction\n\nExample:\n\nBoys’ T-Shirt – Size 32 – +100 pieces\n\nThe system automatically adds 100 pieces to the current stock.\n\n3. Stock Exit\n\nWhenever uniforms are taken from the warehouse, the user must create a Stock Exit transaction.\n\nRequired information:\n\n* Product\n* Size\n* Quantity\n* Recipient / Purpose\n* Date\n* Person who made the transaction\n\nExample:\n\nBoys’ T-Shirt – Size 32 – 5 pieces\nPurpose: Student distribution\nIssued by: Staff Member A\n\nThe system automatically deducts 5 pieces from the stock.\n\nIf the available stock is only 3 pieces, the system must not allow a 5-piece exit.\n\n4. Physical Stock Count\n\nThe system must distinguish between:\n\nSystem Stock: 95\nPhysical Count: 91\nDifference: -4\n\nWhen the warehouse is physically counted, the user enters the actual quantity found.\n\nThe system must not automatically change the system stock to 91.\n\nInstead, it should create a:\n\nStock Discrepancy / Investigation Record\n\nExample:\n\nBoys’ T-Shirt – Size 32\n\nInformation\tQuantity\nSystem Stock\t95\nPhysical Count\t91\nDifference\t-4\n\nThe system should display:\n\n⚠️ STOCK SHORTAGE: 4 PIECES\n\n5. Investigation of Stock Differences\n\nWhen there is a stock discrepancy, the responsible person should be required to record the reason.\n\nPossible reasons:\n\n* Counting error\n* Unrecorded stock exit\n* Damaged / unusable item\n* Lost item\n* Other\n\nAn explanation should also be required.\n\nThe discrepancy should remain recorded until it is reviewed and approved by an authorized person.\n\n6. User Permissions and Stock Security\n\nNormal users should not be able to:\n\n* Manually change stock quantities\n* Delete products\n* Edit previous transactions\n* Delete or alter historical stock exits\n* Change the physical count after submission\n\nNormal users should only be able to:\n\n* Record stock entries\n* Record stock exits\n* Conduct physical stock counts\n\nAn authorized administrator should be able to review and approve stock adjustments when necessary.\n\nAny approved adjustment must be recorded in the system with:\n\n* Date\n* User\n* Reason\n* Quantity adjusted\n* Approval / authorization\n\nThis ensures that every change in stock can be traced.\n\n7. Stock Movement History\n\nEach product and size should have a complete transaction history.\n\nExample:\n\nBoys’ T-Shirt – Size 32\n\nDate\tTransaction\tQuantity\tUser\n01/08\tStock Entry\t+100\tAdmin\n05/08\tStock Exit\t-10\tAhmed\n10/08\tStock Exit\t-15\tAhmed\n20/08\tStock Exit\t-5\tMohammed\n27/08\tPhysical Count\t70\tAhmed\n\nThis allows management to answer the question:\n\n“Where did this stock go?”\n\nat any time.\n\n8. Main System Sections\n\nThe system should have a simple interface with the following main sections:\n\nDASHBOARD\n\n* Current Stock\n* Low Stock Alerts\n* Recent Stock Movements\n* Pending Stock Discrepancies\n\nSTOCK ENTRY\n\nRecord new products received into the warehouse.\n\nSTOCK EXIT\n\nRecord every product issued from the warehouse.\n\nPHYSICAL STOCK COUNT\n\nEnter the actual quantity physically found in the warehouse.\n\nSTOCK DISCREPANCIES / INVESTIGATION\n\nReview shortages and differences between system stock and physical stock.\n\nSTOCK MOVEMENT HISTORY\n\nView all entries, exits, counts and approved adjustments.\n\nImportant Control Principle\n\nPhysical Stock Count and Stock Adjustment must be completely separate functions.\n\nA physical count should never automatically overwrite the system stock.\n\nThe system should first identify the difference, record it, require an explanation, and then allow an authorized person to approve an adjustment if necessary.\n\nThis control mechanism is essential to prevent unauthorized changes and to maintain an accurate and auditable uniform inventory.",
+    "assigned_to": "79219142-cdea-4ef8-a0fa-49086c65c020",
+    "assigned_to_name": "Ally Abukar S.",
+    "assigned_to_role": "principal",
+    "assigned_by": "45a0e7cb-7d87-49c8-a85e-607bc4967967",
+    "assigned_by_name": "",
+    "chain": "IHEZA",
+    "priority": "high",
+    "due_date": "2026-09-04",
+    "status": "completed",
+    "completed_at": "2026-08-30T18:11:24.683062+00:00",
+    "notes": "",
+    "created_at": "2026-08-27T14:56:20.573909+00:00",
+    "updated_at": "2026-08-30T18:11:24.683051+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a9321c4fede521c56f78ed9"
+    },
+    "id": "094950b2-3baa-4c64-82a0-846ce678964c",
+    "title": "Account (School payment from parent)",
+    "description": "Dear principals, Selamun aleyküm . Please note that if we are unable to collect the remaining payments from parents, there will be delays in personal payments for September and subsequent months, and we will also face difficulties in paying for other necessary school activities. We wanted to inform you of this matter.",
+    "assigned_to": "79219142-cdea-4ef8-a0fa-49086c65c020",
+    "assigned_to_name": "Ally Abukar S.",
+    "assigned_to_role": "principal",
+    "assigned_by": "45a0e7cb-7d87-49c8-a85e-607bc4967967",
+    "assigned_by_name": "",
+    "chain": "IHEZA",
+    "priority": "urgent",
+    "due_date": "2026-09-04",
+    "status": "completed",
+    "completed_at": "2026-08-30T18:10:10.350467+00:00",
+    "notes": "",
+    "created_at": "2026-08-29T18:15:32.315075+00:00",
+    "updated_at": "2026-08-30T18:10:10.350447+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a9321eafede521c56f78eda"
+    },
+    "id": "e436ba17-2f73-4276-b9a2-3869388107cd",
+    "title": "Account (School payment from parent)",
+    "description": "Dear principals, Selamun aleyküm . Please note that if we are unable to collect the remaining payments from parents, there will be delays in personal payments for September and subsequent months, and we will also face difficulties in paying for other necessary school activities. We wanted to inform you of this matter.",
+    "assigned_to": "e3b419ae-058f-45ed-a06b-7364d9f696fc",
+    "assigned_to_name": "Md Shemsa Salahaddin",
+    "assigned_to_role": "principal",
+    "assigned_by": "45a0e7cb-7d87-49c8-a85e-607bc4967967",
+    "assigned_by_name": "",
+    "chain": "IHEZA",
+    "priority": "urgent",
+    "due_date": "2026-09-04",
+    "status": "completed",
+    "completed_at": "2026-08-31T06:57:15.907328+00:00",
+    "notes": "",
+    "created_at": "2026-08-29T18:16:10.176755+00:00",
+    "updated_at": "2026-08-31T06:57:15.907316+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a932219a6a523abce2be1fd"
+    },
+    "id": "0dc0ccc6-7781-462a-8af3-03bcd9f1d09e",
+    "title": "Account (School payment from parent)",
+    "description": "Dear principals, Selamun aleyküm . Please note that if we are unable to collect the remaining payments from parents, there will be delays in personal payments for September and subsequent months, and we will also face difficulties in paying for other necessary school activities. We wanted to inform you of this matter.",
+    "assigned_to": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "assigned_to_name": "Md Juweiriya , W.",
+    "assigned_to_role": "principal",
+    "assigned_by": "45a0e7cb-7d87-49c8-a85e-607bc4967967",
+    "assigned_by_name": "",
+    "chain": "IHEZA",
+    "priority": "urgent",
+    "due_date": "2026-09-04",
+    "status": "in_progress",
+    "completed_at": null,
+    "notes": "",
+    "created_at": "2026-08-29T18:16:57.492541+00:00",
+    "updated_at": "2026-09-07T07:55:58.067934+00:00"
+  }
+]

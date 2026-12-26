@@ -1,0 +1,154 @@
+[
+  {
+    "_id": {
+      "$oid": "69c4e194f4f49a739798a7f5"
+    },
+    "id": "5370842f-4457-48f9-85cb-cb2a11643d6c",
+    "title": "KIKAO CHA WAZAZI JUMAMOSI TAREHE 04/04/2026",
+    "content": "WAZAZI WOTE MNAKARIBISHWA KWENYE KIKAO PAMOJA NAKUCHUKUA RIPOTI YA MATOKEO YA NUSU MUHULA.MUDA NI SAA MBILI  KAMILI ASUBUHI HADI SAA SITA KAMILI MCHANA. ",
+    "announcement_type": "event",
+    "target_audience": [],
+    "chain": "DUP",
+    "priority": "normal",
+    "attachments": [],
+    "created_by": "1c44f56c-800f-46a0-92be-20095a9088db",
+    "created_by_name": "",
+    "status": "published",
+    "expires_at": "2026-04-04",
+    "created_at": "2026-03-26T07:34:44.978520+00:00",
+    "updated_at": "2026-04-02T10:12:49.592646+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69e9bc8b78582d5b3ac66527"
+    },
+    "id": "851ca69b-c9b1-4795-8214-4f4d5c53c521",
+    "title": "REMINDING",
+    "content": "ASSALAAM ALEIKHUM ndugu wazazi na walezi hii ni kwa wale ambao hawajakamilisha ada ya muhula wa kwanza, full day ni 987,500    half day 787,500 Account name: Iheza deniz upper primary;Account number: 0150028733-tzs;Acount name: Exim bank\nNYOTE MNAKARIBISHWA",
+    "announcement_type": "general",
+    "target_audience": [],
+    "chain": null,
+    "priority": "high",
+    "attachments": [],
+    "created_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "created_by_name": "",
+    "status": "published",
+    "expires_at": "2026-04-30",
+    "created_at": "2026-04-23T06:30:35.217943+00:00",
+    "updated_at": "2026-04-23T06:30:35.217971+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69f9d16db92ca66e4688b13c"
+    },
+    "id": "9b6df51f-43a9-412b-a05c-fe9efe94f451",
+    "title": "SCHOOL FEES",
+    "content": "ASALAM ALAYKUM. \nWAZAZI AMBAO BADO HAMJAKAMILISHA ADA YA NUSU MUHULA NAOMBA MJITAHIDI KUKAMILISHA ADA KABLA YA TAREHE 31/5/2026",
+    "announcement_type": "general",
+    "target_audience": [],
+    "chain": "DLP",
+    "priority": "normal",
+    "attachments": [],
+    "created_by": "e3b419ae-058f-45ed-a06b-7364d9f696fc",
+    "created_by_name": "",
+    "status": "published",
+    "expires_at": "2026-12-31",
+    "created_at": "2026-05-05T11:15:57.216869+00:00",
+    "updated_at": "2026-05-05T11:15:57.216887+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0c4756425da882ab257ca9"
+    },
+    "id": "de3feffa-b934-43a0-88e0-9370ebf46546",
+    "title": "Pick up time",
+    "content": "Assalam alaykum. \nWazazi/ walezi.\nKwa wale wanaokuja kuchukua watoto wao Kwa usafiri binafsi naomba waje kuchukuliwa kabla ya *saa 10:30* walimu WA zamu nao wanahitaji kuondoka mapema. \n   Indhari: ikipindukia hapo mzazi utalazimika kulipa faini ya 3000 Kwa mwalimu WA zamu Kwa kila Mtoto. \n   Natumai ushirikiano wenu. \n  \nKAZI NA UTU \n\nThanks. \nShemsa .S. Mohammed \nPrincipal.",
+    "announcement_type": "general",
+    "target_audience": [],
+    "chain": "DLP",
+    "priority": "high",
+    "attachments": [],
+    "created_by": "e3b419ae-058f-45ed-a06b-7364d9f696fc",
+    "created_by_name": "",
+    "status": "published",
+    "expires_at": "",
+    "created_at": "2026-05-19T11:19:50.803507+00:00",
+    "updated_at": "2026-05-19T11:19:50.803532+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a24effd4d4fb798bd43a6d6"
+    },
+    "id": "89b09dac-f541-4997-a634-748c5dc98d8d",
+    "title": "Ukumbusho Kuhusu Malipo ya Ada ya Muhula wa kwanza",
+    "content": "Salam aleykhum\nTunakumbishwa kumaliza malipo ya Ada mbali mbali za wanafunzi Kwa muhula huu wa kwanza ili kuepusha usumbufu wakati huu wa mitihani ya muhula wa kwanza.\nAidha , Tarehe 08/06/2026 tutaanza rasmi mitihani ya muhula wa kwanza ",
+    "announcement_type": "financial",
+    "target_audience": [],
+    "chain": "DUP",
+    "priority": "high",
+    "attachments": [],
+    "created_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "created_by_name": "",
+    "status": "published",
+    "expires_at": "2026-06-08",
+    "created_at": "2026-06-07T04:13:49.066845+00:00",
+    "updated_at": "2026-06-07T04:13:49.066855+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a2673524d4fb798bd43a773"
+    },
+    "id": "2c44af78-92f4-4f19-9410-583b904c0410",
+    "title": "FIRST TERM EXAM TIME-TABLE",
+    "content": "TUESDAY (16/06)-  MATHEMATICS & FIQHI\nTHURSDAY (18/06) - RELIGION & DUA\nMONDAY (22/06) - ENVIRONMENT & HADITH\nTUESDAY ( 23/06) - CAS & SIYRA\nWEDNESDAY (24/06) - KISWAHILI & QUR-AN\nTHURSDAY (25/06) -ENGLISH",
+    "announcement_type": "academic",
+    "target_audience": [],
+    "chain": "DLP",
+    "priority": "high",
+    "attachments": [],
+    "created_by": "e3b419ae-058f-45ed-a06b-7364d9f696fc",
+    "created_by_name": "",
+    "status": "published",
+    "expires_at": "2026-06-29",
+    "created_at": "2026-06-08T07:46:26.401645+00:00",
+    "updated_at": "2026-06-08T07:46:26.401670+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a5f3ec01ad447db037c7b89"
+    },
+    "id": "bbeeaf11-7a9f-41dc-8fd9-60f6ef8fc571",
+    "title": "FINANCIAL",
+    "content": "Assalaam aleikhum ndugu wazazi na walezi..\nTunaomba mlete risiti za malipo Kwa wale ambao Bado hawajalipia awamu ya pili ili kuepusha usumbufu \n Akaunt inayotumika ni EXIM BANK 0150028733 UPPER PRIMARY\nKaribuni sana\nMWEZI WA NANE WANAFUNZI WENYE MADENI HAWATARUHUSIWA KUENDELEA NA MASOMO. TUNAOMBA IFIKAPO TAREHE 1/08/2026 MADENI YOTE YAKAMILISHWE INSHAALLAH",
+    "announcement_type": "general",
+    "target_audience": [],
+    "chain": "DUP",
+    "priority": "high",
+    "attachments": [],
+    "created_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "created_by_name": "",
+    "status": "published",
+    "expires_at": "2026-09-22",
+    "created_at": "2026-07-21T09:41:20.892673+00:00",
+    "updated_at": "2026-07-21T09:41:20.892691+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6abca8143c75f4e0d6df387d"
+    },
+    "id": "6431e478-13f4-4527-a70c-7ce31fb43abc",
+    "title": "ukumbusho wa ADA",
+    "content": "SALAM ALEYKUM.   NDUGU WAZAZI NA WALEZI TUNAKUMBUSHWA KUWA MWISHO WA KUMALIZA MALIPO YA ADA ZA WANAFUNZI NI MWEZI HUU WA KUMI.",
+    "announcement_type": "urgent",
+    "target_audience": [],
+    "chain": "DUP",
+    "priority": "high",
+    "attachments": [],
+    "created_by": "79219142-cdea-4ef8-a0fa-49086c65c020",
+    "created_by_name": "",
+    "status": "published",
+    "expires_at": "2026-09-30",
+    "created_at": "2026-09-30T06:11:32.070708+00:00",
+    "updated_at": "2026-09-30T06:11:32.070739+00:00"
+  }
+]

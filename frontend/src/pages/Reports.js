@@ -38,8 +38,8 @@ function Reports() {
   const [attendancePage, setAttendancePage] = useState(1);
   const attendancePageSize = 20;
   
-  // Check if user can see Financial Reports (Secretary, Director, Principal only)
-  const canViewFinancialReports = ['secretary', 'director', 'principal'].includes(currentUser?.role?.toLowerCase());
+  // Check if user can see Financial Reports (Secretary, Director, Principal, Coordinator)
+  const canViewFinancialReports = ['secretary', 'director', 'principal', 'coordinator'].includes(currentUser?.role?.toLowerCase());
   
   // Attendance filters
   const [filters, setFilters] = useState({
@@ -50,6 +50,10 @@ function Reports() {
   });
   const [filterMode, setFilterMode] = useState('date');
   const [selectedChain, setSelectedChain] = useState(''); // 'date' or 'month'
+
+  // Fee-edit history modal state (lifted here so the ChainToggle "History"
+  // button can open it; the modal itself is rendered by FinancialReportsTab).
+  const [showHistoryModal, setShowHistoryModal] = useState(false);
 
   const STAFF_ROLES = [
     { value: '', label: 'All Positions' },
@@ -142,12 +146,16 @@ function Reports() {
   return (
     <div className="reports-page">
 
-      <ChainToggle selectedChain={selectedChain} onChainChange={(chain) => {
-        // Only update state. The effect on [activeTab, selectedChain] below
-        // already reloads reports, so calling loadReports here too would
-        // double-fetch on every chain change.
-        setSelectedChain(chain);
-      }} />
+      <ChainToggle
+        selectedChain={selectedChain}
+        onChainChange={(chain) => {
+          // Only update state. The effect on [activeTab, selectedChain] below
+          // already reloads reports, so calling loadReports here too would
+          // double-fetch on every chain change.
+          setSelectedChain(chain);
+        }}
+        onHistoryClick={() => setShowHistoryModal(true)}
+      />
 
       <style>{`
         .reports-page {
@@ -714,7 +722,12 @@ function Reports() {
       )}
       
       {activeTab === 'financial' && canViewFinancialReports && (
-        <FinancialReportsTab currentUser={currentUser} selectedChain={selectedChain} />
+        <FinancialReportsTab
+          currentUser={currentUser}
+          selectedChain={selectedChain}
+          showHistoryModal={showHistoryModal}
+          onCloseHistoryModal={() => setShowHistoryModal(false)}
+        />
       )}
       
       {activeTab === 'academic' && (
@@ -731,7 +744,7 @@ function Reports() {
 
 
 // Financial Reports Tab Component - Secretary, Director, Principal only
-function FinancialReportsTab({ currentUser, selectedChain }) {
+function FinancialReportsTab({ currentUser, selectedChain, showHistoryModal, onCloseHistoryModal }) {
   const [students, setStudents] = useState([]);
   const [filteredStudents, setFilteredStudents] = useState([]);
   const [summary, setSummary] = useState(null);
@@ -749,6 +762,32 @@ function FinancialReportsTab({ currentUser, selectedChain }) {
   // Pagination for the financial report table (20 rows per page)
   const [page, setPage] = useState(1);
   const pageSize = 20;
+
+  // Fee-edit history modal data (visibility is controlled by the parent via
+  // showHistoryModal / onCloseHistoryModal so the ChainToggle "History" button
+  // can open it).
+  const [historyEntries, setHistoryEntries] = useState([]);
+  const [historyChains, setHistoryChains] = useState([]);
+  const [historySnapshots, setHistorySnapshots] = useState([]);
+  const [historyMonthFilter, setHistoryMonthFilter] = useState(''); // '' = all months, else 'YYYY-MM'
+  // Reset the month filter whenever the History modal is closed so it reopens
+  // showing all months.
+  useEffect(() => {
+    if (!showHistoryModal) setHistoryMonthFilter('');
+  }, [showHistoryModal]);
+  const [historyCurrentSnapshot, setHistoryCurrentSnapshot] = useState({});
+  const [historyLoading, setHistoryLoading] = useState(false);
+  const [historyError, setHistoryError] = useState('');
+
+  // Year filter. '' = all years (no filter). Selecting a year re-queries the
+  // backend with ?year=YYYY so the totals/rows are filtered INSIDE MongoDB
+  // (one small request per toggle) instead of merging data in the browser.
+  // Fixed academic-year range: 2026 → 2035 (newest first). '' = all years.
+  const YEAR_OPTIONS = ['', ...Array.from({ length: 10 }, (_, i) => String(2035 - i))];
+  // Default to the CURRENT year (not "All Years") so we don't fire an
+  // expensive all-years query on every open. The user can still pick
+  // "All Years" explicitly.
+  const [yearFilter, setYearFilter] = useState(String(new Date().getFullYear()));
 
 
   const isSecretary = currentUser?.role?.toLowerCase() === 'secretary';
@@ -774,7 +813,7 @@ function FinancialReportsTab({ currentUser, selectedChain }) {
 
   useEffect(() => {
     loadAllStudentFees();
-  }, [selectedChain]);
+  }, [selectedChain, yearFilter]);
 
   useEffect(() => {
     applyFilters();
@@ -811,6 +850,12 @@ function FinancialReportsTab({ currentUser, selectedChain }) {
       // position 50 (e.g. names sorting late in the alphabet) from the report.
       params.append('page', '1');
       params.append('page_size', '1000');
+      // Year filter: when a year is selected, the backend counts only the
+      // payments (and fees) belonging to that year. '' = all years.
+      if (yearFilter) {
+        params.append('year', yearFilter);
+        params.append('fee_year', yearFilter);
+      }
       const url = `${API_URL}/api/financial-report-students${params.toString() ? '?' + params.toString() : ''}`;
       const response = await fetch(url, {
         headers: getAuthHeaders(),
@@ -855,6 +900,208 @@ function FinancialReportsTab({ currentUser, selectedChain }) {
   };
 
 
+  // Build and download a styled .doc (HTML) of the full fee activity history,
+  // grouped by month and date with the same visual distinction as the modal.
+  const downloadHistoryDoc = () => {
+    const chainOrder = ['LALE', 'DLP', 'DUP'];
+    const chainColors = { LALE: '#f59e0b', DLP: '#22c55e', DUP: '#3b82f6' };
+    const esc = (s) => String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+    const fmtMoney = (v) => (v == null ? '—' : `TZS ${Number(v).toLocaleString()}`);
+    const fmtTime = (iso) => {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      return isNaN(d.getTime()) ? iso : d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    };
+    const fmtDateLabel = (dateStr) => {
+      if (!dateStr) return '—';
+      const d = new Date(dateStr + 'T00:00:00');
+      if (isNaN(d.getTime())) return dateStr;
+      return d.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    };
+    const fmtMonthLabel = (dateStr) => {
+      if (!dateStr) return '—';
+      const d = new Date(dateStr + 'T00:00:00');
+      if (isNaN(d.getTime())) return dateStr;
+      return d.toLocaleDateString(undefined, { year: 'numeric', month: 'long' });
+    };
+
+    // Map date -> snapshot (per-chain outstanding as of that date).
+    const snapByDate = {};
+    (historySnapshots || []).forEach(s => { snapByDate[s.date] = s.chains || {}; });
+
+    // Apply the month filter (if any) so the download matches what's displayed.
+    const visibleEntries = historyMonthFilter
+      ? historyEntries.filter(entry => {
+          const ts = entry.entry_type === 'payment' ? entry.created_at : entry.edited_at;
+          return ts && String(ts).slice(0, 7) === historyMonthFilter;
+        })
+      : historyEntries;
+
+    // Group entries by date (newest first).
+    const byDate = {};
+    visibleEntries.forEach(entry => {
+      const ts = entry.entry_type === 'payment' ? entry.created_at : entry.edited_at;
+      const dstr = ts ? String(ts).slice(0, 10) : 'unknown';
+      if (!byDate[dstr]) byDate[dstr] = [];
+      byDate[dstr].push(entry);
+    });
+    const dates = Object.keys(byDate).sort((a, b) => (a < b ? 1 : -1));
+
+    // Group dates by month (newest first).
+    const byMonth = {};
+    dates.forEach(d => {
+      const m = d && d !== 'unknown' ? d.slice(0, 7) : 'unknown';
+      if (!byMonth[m]) byMonth[m] = [];
+      byMonth[m].push(d);
+    });
+    const months = Object.keys(byMonth).sort((a, b) => (a < b ? 1 : -1));
+
+    const renderSnapshotHtml = (dateStr) => {
+      const snap = snapByDate[dateStr];
+      if (!snap) return '';
+      const chainsWithData = chainOrder.filter(c => snap[c]);
+      if (chainsWithData.length === 0) return '';
+      const cards = chainsWithData.map(c => {
+        const s = snap[c];
+        const col = chainColors[c] || '#64748b';
+        return `<td style="width:33%;padding:8px 10px;border:1px solid ${col}55;border-left:5px solid ${col};background:${col}12;vertical-align:top;">
+          <div style="font-size:10px;font-weight:700;color:${col};text-transform:uppercase;letter-spacing:.04em;">${esc(c)} Outstanding</div>
+          <div style="font-size:15px;font-weight:700;color:#0f172a;">${esc(fmtMoney(s.outstanding))}</div>
+          <div style="font-size:10px;color:#64748b;">(${s.unpaid_count} Unpaid + ${s.partial_count} Partial)</div>
+        </td>`;
+      }).join('');
+      return `<table style="width:100%;border-collapse:separate;border-spacing:6px 0;margin:6px 0 10px 0;"><tr>${cards}</tr></table>`;
+    };
+
+    let bodyHtml = '';
+    months.forEach(monthKey => {
+      const monthLabel = monthKey === 'unknown' ? 'Unknown date' : fmtMonthLabel(monthKey + '-01');
+      bodyHtml += `<div class="month-header">${esc(monthLabel)}</div>`;
+      byMonth[monthKey].forEach(dateStr => {
+        const dayEntries = byDate[dateStr];
+        // Group this day's entries by chain.
+        const byChain = {};
+        dayEntries.forEach(e => {
+          const key = (e.chain || 'OTHER').toUpperCase();
+          if (!byChain[key]) byChain[key] = [];
+          byChain[key].push(e);
+        });
+        const chains = [
+          ...chainOrder.filter(c => byChain[c]),
+          ...Object.keys(byChain).filter(c => !chainOrder.includes(c)),
+        ];
+        bodyHtml += `<div class="date-block">`;
+        bodyHtml += `<div class="date-header"><span class="date-label">${esc(fmtDateLabel(dateStr))}</span><span class="date-count">${dayEntries.length} ${dayEntries.length === 1 ? 'entry' : 'entries'}</span></div>`;
+        bodyHtml += renderSnapshotHtml(dateStr);
+        chains.forEach(chainKey => {
+          const col = chainColors[chainKey] || '#64748b';
+          bodyHtml += `<div class="chain-block" style="border:1px solid #e2e8f0;border-radius:6px;margin:6px 0;overflow:hidden;">`;
+          bodyHtml += `<div style="padding:5px 9px;background:${col}18;border-bottom:2px solid ${col};font-weight:700;color:${col};font-size:11px;">${esc(chainKey)} (${byChain[chainKey].length})</div>`;
+          bodyHtml += `<div style="padding:6px 9px;">`;
+          byChain[chainKey].forEach(entry => {
+            const isPayment = entry.entry_type === 'payment';
+            const bg = isPayment ? '#f0fdf4' : '#f8fafc';
+            const badgeCol = isPayment ? '#166534' : '#1e40af';
+            const badgeBg = isPayment ? '#dcfce7' : '#dbeafe';
+            bodyHtml += `<div style="border:1px solid #f1f5f9;border-radius:5px;padding:7px 9px;margin:5px 0;background:${bg};">`;
+            bodyHtml += `<div style="font-weight:600;color:#1e293b;font-size:12px;">${esc(entry.student_name || 'Unknown')}${entry.admission_no ? ` (${esc(entry.admission_no)})` : ''} <span style="font-size:9px;font-weight:700;text-transform:uppercase;padding:1px 6px;border-radius:999px;color:${badgeCol};background:${badgeBg};">${isPayment ? 'Payment' : 'Fee Edit'}</span></div>`;
+            if (isPayment) {
+              bodyHtml += `<div style="font-size:11px;color:#475569;margin-top:3px;">Amount: <b style="color:#16a34a;">${esc(fmtMoney(entry.amount))}</b>${entry.payment_method ? ` • ${esc(entry.payment_method)}` : ''}</div>`;
+              if (entry.reference_no) bodyHtml += `<div style="font-size:10px;color:#64748b;">Ref: ${esc(entry.reference_no)}</div>`;
+            } else {
+              bodyHtml += `<div style="font-size:11px;color:#475569;margin-top:3px;">Outstanding: <b style="color:#dc2626;">${esc(fmtMoney(entry.old_outstanding))}</b> → <b style="color:#16a34a;">${esc(fmtMoney(entry.new_outstanding))}</b></div>`;
+              bodyHtml += `<div style="font-size:11px;color:#475569;">Total Fee: <b style="color:#dc2626;">${esc(fmtMoney(entry.old_total_fees))}</b> → <b style="color:#16a34a;">${esc(fmtMoney(entry.new_total_fees))}</b></div>`;
+            }
+            bodyHtml += `<div style="font-size:10px;color:#64748b;margin-top:3px;">${isPayment ? 'Received by' : 'Edited by'} <b style="color:#334155;">${esc(isPayment ? (entry.received_by_name || 'Unknown') : (entry.edited_by_name || 'Unknown'))}</b>${!isPayment && entry.edited_by_role ? ` (${esc(entry.edited_by_role)})` : ''} • ${esc(fmtTime(isPayment ? entry.created_at : entry.edited_at))}</div>`;
+            bodyHtml += `</div>`;
+          });
+          bodyHtml += `</div></div>`;
+        });
+        bodyHtml += `</div>`;
+      });
+    });
+
+    const generatedAt = new Date().toLocaleString();
+    const html = `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>Fee Activity History</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; margin: 24px; }
+  h1 { font-size: 20px; margin: 0 0 4px 0; color: #0f172a; }
+  .subtitle { font-size: 11px; color: #64748b; margin-bottom: 18px; }
+  .month-header { font-size: 16px; font-weight: 800; color: #ffffff; background: #0f172a; padding: 8px 14px; border-radius: 6px; margin: 22px 0 10px 0; letter-spacing: .02em; }
+  .date-block { border: 1px solid #e2e8f0; border-radius: 8px; margin: 10px 0; padding: 0 0 8px 0; page-break-inside: avoid; }
+  .date-header { display: flex; justify-content: space-between; align-items: center; background: #f1f5f9; border-bottom: 1px solid #e2e8f0; padding: 8px 12px; border-radius: 8px 8px 0 0; }
+  .date-label { font-weight: 700; font-size: 13px; color: #0f172a; }
+  .date-count { font-size: 10px; color: #64748b; }
+  .date-block > table { margin: 8px 12px 4px 12px; }
+  .chain-block { margin: 6px 12px; }
+</style>
+</head>
+<body>
+  <h1>Fee Activity History</h1>
+  <div class="subtitle">Generated ${esc(generatedAt)} • ${visibleEntries.length} entries${historyMonthFilter ? ` • ${esc(fmtMonthLabel(historyMonthFilter + '-01'))}` : ''}</div>
+  ${bodyHtml}
+</body>
+</html>`;
+
+    const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `fee-activity-history${historyMonthFilter ? '-' + historyMonthFilter : ''}-${new Date().toISOString().slice(0, 10)}.doc`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  // Load fee-edit history for the History modal. The History modal is a
+  // global audit view, so it always loads ALL chains (the modal groups the
+  // entries into LALE / DLP / DUP columns). This avoids showing an empty
+  // history when the currently-selected chain (e.g. LALE) has no activity.
+  const loadFeeEditHistory = async () => {
+    try {
+      setHistoryLoading(true);
+      setHistoryError('');
+      const params = new URLSearchParams();
+      params.append('page', '1');
+      params.append('page_size', '200');
+      const url = `${API_URL}/api/fee-edit-history${params.toString() ? '?' + params.toString() : ''}`;
+      const response = await fetch(url, { headers: getAuthHeaders() });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      const data = await response.json();
+      setHistoryEntries(Array.isArray(data.entries) ? data.entries : []);
+      setHistorySnapshots(Array.isArray(data.daily_snapshots) ? data.daily_snapshots : []);
+      setHistoryCurrentSnapshot(data.current_snapshot || {});
+      setHistoryChains(Array.isArray(data.chains) ? data.chains : []);
+    } catch (error) {
+      console.error('Failed to load fee edit history:', error);
+      setHistoryError('Failed to load fee edit history. Please try again.');
+      setHistoryEntries([]);
+      setHistorySnapshots([]);
+      setHistoryCurrentSnapshot({});
+      setHistoryChains([]);
+    } finally {
+      setHistoryLoading(false);
+    }
+  };
+
+  // Load history whenever the modal is opened (visibility is controlled by
+  // the parent via the ChainToggle "History" button).
+  useEffect(() => {
+    if (showHistoryModal) {
+      loadFeeEditHistory();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showHistoryModal, selectedChain]);
+
   const applyFilters = () => {
     let result = [...students];
     
@@ -876,9 +1123,18 @@ function FinancialReportsTab({ currentUser, selectedChain }) {
       if (statusFilter === 'graduated' || statusFilter === 'left') {
         result = result.filter(s => (s.student_status || '').toLowerCase() === statusFilter);
       } else {
-        result = result.filter(s => s.status === statusFilter);
+        // For fee-status filters (paid / partial / unpaid), EXCLUDE graduated
+        // and left-school students. Their unpaid balance is not collectible
+        // debt, so they must never appear under "Partial" / "Unpaid" (which
+        // made it look like there was debt to collect from students who left).
+        result = result.filter(s => {
+          const st = (s.student_status || '').toLowerCase();
+          if (st === 'graduated' || st === 'left') return false;
+          return s.status === statusFilter;
+        });
       }
     }
+
     
     // Fee type filter - uses the fee_type from student data
     if (feeTypeFilter !== 'all') {
@@ -929,13 +1185,18 @@ function FinancialReportsTab({ currentUser, selectedChain }) {
   // Export functions
   const exportToCSV = () => {
     let csv = 'Student Financial Report\n\n';
-    csv += 'Name,Admission No,Class,Total Fee,Paid,Outstanding,Status,Fee Type\n';
+    csv += 'Name,Admission No,Class,Total Fee,Paid,Outstanding,Overpaid,Status,Fee Type\n';
     
     filteredStudents.forEach(s => {
       const displayStatus = ['graduated', 'left'].includes((s.student_status || '').toLowerCase())
         ? ((s.student_status || '').toLowerCase() === 'graduated' ? 'Graduated' : 'Left School')
         : (s.status === 'paid' ? 'Fully Paid' : s.status === 'partial' ? 'Partial' : 'Unpaid');
-      csv += `"${s.name}","${s.admission_no}","${s.class_name}",${s.total_fees || 0},${s.total_paid || s.paid || 0},${s.balance || s.outstanding || 0},"${displayStatus}","${s.fee_type || 'tuition'}"\n`;
+      // Outstanding = collectible debt only (clamped to 0). Overpaid students
+      // show 0 owed here; their credit is surfaced in the separate Overpaid
+      // column as a "+" amount.
+      const outstandingCell = s.balance || s.outstanding || 0;
+      const overpaidCell = s.overpaid > 0 ? `+${s.overpaid}` : 0;
+      csv += `"${s.name}","${s.admission_no}","${s.class_name}",${s.total_fees || 0},${s.total_paid || s.paid || 0},${outstandingCell},${overpaidCell},"${displayStatus}","${s.fee_type || 'tuition'}"\n`;
     });
 
     
@@ -943,6 +1204,7 @@ function FinancialReportsTab({ currentUser, selectedChain }) {
     csv += `Total Expected,${totals.totalExpected}\n`;
     csv += `Total Collected,${totals.totalCollected}\n`;
     csv += `Outstanding Balance,${totals.totalOutstanding}\n`;
+    csv += `Overpaid (Credit),${totals.totalOverpaid}\n`;
     
     const blob = new Blob([csv], { type: 'text/csv' });
     const url = window.URL.createObjectURL(blob);
@@ -981,11 +1243,12 @@ function FinancialReportsTab({ currentUser, selectedChain }) {
           <div class="summary-item"><strong>Expected Revenue:</strong> TZS ${totals.totalExpected.toLocaleString()}</div>
           <div class="summary-item"><strong>Total Collected:</strong> TZS ${totals.totalCollected.toLocaleString()}</div>
           <div class="summary-item"><strong>Outstanding:</strong> TZS ${totals.totalOutstanding.toLocaleString()}</div>
+          <div class="summary-item"><strong>Overpaid (Credit):</strong> <span style="color: green;">+TZS ${totals.totalOverpaid.toLocaleString()}</span></div>
         </div>
         
         <table>
           <thead>
-            <tr><th>Student</th><th>Class</th><th>Total Fee</th><th>Paid</th><th>Outstanding</th><th>Status</th></tr>
+            <tr><th>Student</th><th>Class</th><th>Total Fee</th><th>Paid</th><th>Outstanding</th><th>Overpaid</th><th>Status</th></tr>
           </thead>
           <tbody>
             ${filteredStudents.map(s => `
@@ -995,6 +1258,7 @@ function FinancialReportsTab({ currentUser, selectedChain }) {
                 <td>TZS ${(s.total_fees || 0).toLocaleString()}</td>
                 <td style="color: green;">TZS ${(s.total_paid || s.paid || 0).toLocaleString()}</td>
                 <td style="color: red;">TZS ${(s.balance || s.outstanding || 0).toLocaleString()}</td>
+                <td style="color: green; font-weight: bold;">${s.overpaid > 0 ? `+TZS ${s.overpaid.toLocaleString()}` : '—'}</td>
                 <td class="${['graduated', 'left'].includes((s.student_status || '').toLowerCase()) ? (s.student_status || '').toLowerCase() : s.status}">${['graduated', 'left'].includes((s.student_status || '').toLowerCase()) ? ((s.student_status || '').toLowerCase() === 'graduated' ? 'Graduated' : 'Left School') : (s.status === 'paid' ? 'Fully Paid' : s.status === 'partial' ? 'Partial' : 'Unpaid')}</td>
 
               </tr>
@@ -1026,6 +1290,11 @@ function FinancialReportsTab({ currentUser, selectedChain }) {
     totalExpected: summary.total_expected || 0,
     totalCollected: summary.total_collected || 0,
     totalOutstanding: summary.outstanding_balance || 0,
+    // Overpaid = sum of positive overpayments (students who paid MORE than
+    // their fee). Shown as a green "+" balance. It does NOT increase Expected
+    // Revenue (which is based on the school fees) and does NOT reduce the
+    // collectible Outstanding debt.
+    totalOverpaid: summary.total_overpaid || 0,
     paidCount: summary.paid_count || 0,
     partialCount: summary.partial_count || 0,
     unpaidCount: summary.unpaid_count || 0,
@@ -1036,6 +1305,8 @@ function FinancialReportsTab({ currentUser, selectedChain }) {
     totalExpected: filteredStudents.reduce((sum, s) => sum + (s.total_fees || 0), 0),
     totalCollected: filteredStudents.reduce((sum, s) => sum + (s.total_paid || s.paid || 0), 0),
     totalOutstanding: filteredStudents.reduce((sum, s) => sum + (s.balance || s.outstanding || 0), 0),
+    // Overpaid credit = sum of positive overpayments across the filtered rows.
+    totalOverpaid: filteredStudents.reduce((sum, s) => sum + (s.overpaid || 0), 0),
     paidCount: filteredStudents.filter(s => s.status === 'paid').length,
     partialCount: filteredStudents.filter(s => s.status === 'partial').length,
     unpaidCount: filteredStudents.filter(s => s.status === 'unpaid').length,
@@ -1078,6 +1349,11 @@ function FinancialReportsTab({ currentUser, selectedChain }) {
         .fin-stat-card.success { border-left-color: #22c55e; }
         .fin-stat-card.warning { border-left-color: #f59e0b; }
         .fin-stat-card.danger { border-left-color: #ef4444; }
+        /* Overpaid: green accent + green value with a "+" sign. This is a
+           credit balance (students who paid MORE than their fee). It does NOT
+           increase Expected Revenue and does NOT reduce Outstanding debt. */
+        .fin-stat-card.overpaid { border-left-color: #16a34a; }
+        .fin-stat-card.overpaid .fin-stat-value { color: #16a34a; }
         
         .fin-stat-value {
           font-size: 0.8rem;
@@ -1131,6 +1407,50 @@ function FinancialReportsTab({ currentUser, selectedChain }) {
           font-size: 0.875rem;
           color: #1e293b;
           min-width: 150px;
+        }
+
+        .fin-year-buttons {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.5rem;
+          align-items: center;
+          width: 100%;
+          margin-bottom: 0.25rem;
+        }
+
+        .fin-year-label {
+          font-size: 0.8rem;
+          font-weight: 600;
+          color: #64748b;
+          text-transform: uppercase;
+          letter-spacing: 0.03em;
+          margin-right: 0.25rem;
+        }
+
+        .fin-year-btn {
+          padding: 0.45rem 0.85rem;
+          border-radius: 9999px;
+          border: 1px solid #cbd5e1;
+          background: white;
+          color: #334155;
+          font-size: 0.8rem;
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.15s ease;
+          line-height: 1;
+        }
+
+        .fin-year-btn:hover {
+          border-color: #0ea5e9;
+          color: #0284c7;
+          background: #f0f9ff;
+        }
+
+        .fin-year-btn.active {
+          background: #0ea5e9;
+          border-color: #0ea5e9;
+          color: white;
+          box-shadow: 0 1px 3px rgba(14,165,233,0.4);
         }
         
         .fin-table-container {
@@ -1489,10 +1809,43 @@ function FinancialReportsTab({ currentUser, selectedChain }) {
         </div>
         <div className="fin-stat-card danger">
           <div className="fin-stat-value">TZS {totals.totalOutstanding.toLocaleString()}</div>
-          <div className="fin-stat-label">Outstanding ({totals.unpaidCount} Unpaid)</div>
+          <div className="fin-stat-label">Outstanding ({totals.unpaidCount} Unpaid + {totals.partialCount} Partial)</div>
+        </div>
+        {/* Overpaid: green "+" credit balance. Students who paid MORE than
+            their fee. It does NOT increase Expected Revenue (based on school
+            fees) and does NOT reduce the collectible Outstanding debt. */}
+        <div className="fin-stat-card overpaid">
+          <div className="fin-stat-value">+TZS {totals.totalOverpaid.toLocaleString()}</div>
+          <div className="fin-stat-label">Overpaid (Credit)</div>
         </div>
       </div>
       
+      {/* Year filter buttons: All Years + 2026 → 2035.
+          Clicking a year re-queries the backend with ?year=YYYY so the
+          summary totals and per-student rows are filtered inside MongoDB. */}
+      <div className="fin-year-buttons" data-testid="financial-year-buttons">
+        <span className="fin-year-label">Filter by Year:</span>
+        <button
+          type="button"
+          className={`fin-year-btn ${yearFilter === '' ? 'active' : ''}`}
+          onClick={() => setYearFilter('')}
+          data-testid="financial-year-btn-all"
+        >
+          All Years
+        </button>
+        {YEAR_OPTIONS.filter(Boolean).map(y => (
+          <button
+            key={y}
+            type="button"
+            className={`fin-year-btn ${yearFilter === y ? 'active' : ''}`}
+            onClick={() => setYearFilter(y)}
+            data-testid={`financial-year-btn-${y}`}
+          >
+            {y}
+          </button>
+        ))}
+      </div>
+
       {/* Filters */}
       <div className="fin-filters">
         <input
@@ -1518,6 +1871,18 @@ function FinancialReportsTab({ currentUser, selectedChain }) {
         >
           {FEE_TYPES.map(f => (
             <option key={f.value} value={f.value}>{f.label}</option>
+          ))}
+        </select>
+        <select
+          className="fin-filter-select"
+          value={yearFilter}
+          onChange={(e) => setYearFilter(e.target.value)}
+          title="Filter fees by year"
+          data-testid="financial-year-select"
+          style={{ fontWeight: 600, borderColor: '#0ea5e9' }}
+        >
+          {YEAR_OPTIONS.map(y => (
+            <option key={y || 'all'} value={y}>{y ? `Year ${y}` : 'All Years'}</option>
           ))}
         </select>
         <button className="fin-btn fin-btn-primary" onClick={loadAllStudentFees}>
@@ -1553,6 +1918,7 @@ function FinancialReportsTab({ currentUser, selectedChain }) {
                 <th>Total Fee</th>
                 <th>Paid</th>
                 <th>Outstanding</th>
+                <th>Overpaid</th>
                 <th>Status</th>
                 {isSecretary && <th>Actions</th>}
               </tr>
@@ -1576,7 +1942,16 @@ function FinancialReportsTab({ currentUser, selectedChain }) {
                   <td>{student.class_name}</td>
                   <td>TZS {(student.total_fees || 0).toLocaleString()}</td>
                   <td style={{ color: '#22c55e', fontWeight: 500 }}>TZS {(student.total_paid || student.paid || 0).toLocaleString()}</td>
+                  {/* Outstanding = collectible debt only (clamped to 0). An
+                      overpaid student reads TZS 0 owed here. */}
                   <td style={{ color: '#ef4444', fontWeight: 500 }}>TZS {(student.balance || student.outstanding || 0).toLocaleString()}</td>
+                  {/* Overpaid = credit balance (paid MORE than fee), shown
+                      green with a "+" sign. It does NOT increase Expected
+                      Revenue (based on school fees) and does NOT reduce the
+                      collectible Outstanding debt. */}
+                  <td style={{ color: student.overpaid > 0 ? '#16a34a' : '#94a3b8', fontWeight: student.overpaid > 0 ? 600 : 400 }}>
+                    {student.overpaid > 0 ? `+TZS ${student.overpaid.toLocaleString()}` : '—'}
+                  </td>
                   <td>
                     {['graduated', 'left'].includes((student.student_status || '').toLowerCase()) ? (
                       <span className={`fin-status-badge ${(student.student_status || '').toLowerCase()}`}>
@@ -1604,7 +1979,7 @@ function FinancialReportsTab({ currentUser, selectedChain }) {
               ))}
               {filteredStudents.length === 0 && (
                 <tr>
-                  <td colSpan={isSecretary ? 7 : 6} style={{ textAlign: 'center', padding: '2rem', color: '#64748b' }}>
+                  <td colSpan={isSecretary ? 8 : 7} style={{ textAlign: 'center', padding: '2rem', color: '#64748b' }}>
                     No students found matching your filters
                   </td>
                 </tr>
@@ -1734,9 +2109,17 @@ function FinancialReportsTab({ currentUser, selectedChain }) {
                   <div className="amt-label">Paid</div>
                   <div className="amt-value green">TZS {(selectedStudentForCard.total_paid || selectedStudentForCard.paid || 0).toLocaleString()}</div>
                 </div>
+                {/* Outstanding = collectible debt only (clamped to 0). */}
                 <div className="fin-card-amount">
                   <div className="amt-label">Outstanding</div>
                   <div className="amt-value red">TZS {(selectedStudentForCard.balance || selectedStudentForCard.outstanding || 0).toLocaleString()}</div>
+                </div>
+                {/* Overpaid = credit balance (paid MORE than fee), green "+". */}
+                <div className="fin-card-amount">
+                  <div className="amt-label">Overpaid (Credit)</div>
+                  <div className="amt-value green">
+                    {selectedStudentForCard.overpaid > 0 ? `+TZS ${selectedStudentForCard.overpaid.toLocaleString()}` : '—'}
+                  </div>
                 </div>
               </div>
 
@@ -1807,6 +2190,309 @@ Example:
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Fee Edit History Modal - opened from the "History" button in ChainToggle.
+          Shows every fee/outstanding edit grouped by chain in columns, with a
+          clear old → new diff, who edited it, and when. */}
+      {showHistoryModal && (
+        <div className="fin-modal-overlay" onClick={onCloseHistoryModal}>
+          <div
+            className="fin-modal"
+            onClick={(e) => e.stopPropagation()}
+            style={{ maxWidth: '1100px', width: '95%', maxHeight: '90vh', overflowY: 'auto' }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', gap: '0.5rem' }}>
+              <h3 className="fin-modal-title" style={{ marginBottom: 0 }}>Fee Activity History</h3>
+              <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+                {(() => {
+                  // Build the list of months present in the history (newest first).
+                  const monthSet = new Set();
+                  historyEntries.forEach(entry => {
+                    const ts = entry.entry_type === 'payment' ? entry.created_at : entry.edited_at;
+                    if (ts) monthSet.add(String(ts).slice(0, 7));
+                  });
+                  const monthOptions = Array.from(monthSet).sort((a, b) => (a < b ? 1 : -1));
+                  const labelFor = (m) => {
+                    const d = new Date(m + '-01T00:00:00');
+                    return isNaN(d.getTime()) ? m : d.toLocaleDateString(undefined, { year: 'numeric', month: 'long' });
+                  };
+                  return (
+                    <select
+                      value={historyMonthFilter}
+                      onChange={(e) => setHistoryMonthFilter(e.target.value)}
+                      style={{
+                        padding: '0.35rem 0.6rem',
+                        borderRadius: '0.375rem',
+                        border: '1px solid #e2e8f0',
+                        fontSize: '0.8rem',
+                        color: '#1e293b',
+                        background: 'white',
+                        cursor: 'pointer'
+                      }}
+                      aria-label="Filter history by month"
+                    >
+                      <option value="">All months</option>
+                      {monthOptions.map(m => (
+                        <option key={m} value={m}>{labelFor(m)}</option>
+                      ))}
+                    </select>
+                  );
+                })()}
+                <button
+                  type="button"
+                  className="fin-btn fin-btn-primary"
+                  onClick={downloadHistoryDoc}
+                  disabled={historyLoading || historyEntries.length === 0}
+                  style={{ padding: '0.35rem 0.75rem' }}
+                >
+                  Download
+                </button>
+                <button
+                  type="button"
+                  className="fin-btn fin-btn-secondary"
+                  onClick={onCloseHistoryModal}
+                  style={{ padding: '0.35rem 0.75rem' }}
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+
+            {historyLoading ? (
+              <div style={{ textAlign: 'center', padding: '2rem', color: '#64748b' }}>
+                Loading fee activity history...
+              </div>
+            ) : historyError ? (
+              <div style={{ textAlign: 'center', padding: '2rem', color: '#dc2626' }}>
+                {historyError}
+              </div>
+            ) : historyEntries.length === 0 ? (
+              <div style={{ textAlign: 'center', padding: '2rem', color: '#64748b' }}>
+                No fee activity recorded yet.
+              </div>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                {(() => {
+                  const chainOrder = ['LALE', 'DLP', 'DUP'];
+                  const chainColors = { LALE: '#f59e0b', DLP: '#22c55e', DUP: '#3b82f6' };
+                  const fmtMoney = (v) => (v == null ? '—' : `TZS ${Number(v).toLocaleString()}`);
+                  const fmtTime = (iso) => {
+                    if (!iso) return '—';
+                    const d = new Date(iso);
+                    return isNaN(d.getTime()) ? iso : d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                  };
+                  const fmtDateLabel = (dateStr) => {
+                    if (!dateStr) return '—';
+                    const d = new Date(dateStr + 'T00:00:00');
+                    if (isNaN(d.getTime())) return dateStr;
+                    return d.toLocaleDateString(undefined, { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+                  };
+
+                  // Map date -> snapshot (per-chain outstanding as of that date).
+                  const snapByDate = {};
+                  (historySnapshots || []).forEach(s => { snapByDate[s.date] = s.chains || {}; });
+
+                  // Apply the month filter (if any) before grouping.
+                  const visibleEntries = historyMonthFilter
+                    ? historyEntries.filter(entry => {
+                        const ts = entry.entry_type === 'payment' ? entry.created_at : entry.edited_at;
+                        return ts && String(ts).slice(0, 7) === historyMonthFilter;
+                      })
+                    : historyEntries;
+
+                  // Group entries by date (newest first).
+                  const byDate = {};
+                  visibleEntries.forEach(entry => {
+                    const ts = entry.entry_type === 'payment' ? entry.created_at : entry.edited_at;
+                    const dstr = ts ? String(ts).slice(0, 10) : 'unknown';
+                    if (!byDate[dstr]) byDate[dstr] = [];
+                    byDate[dstr].push(entry);
+                  });
+                  const dates = Object.keys(byDate).sort((a, b) => (a < b ? 1 : -1));
+                  if (dates.length === 0) {
+                    return (
+                      <div style={{ textAlign: 'center', padding: '2rem', color: '#64748b' }}>
+                        No fee activity for the selected month.
+                      </div>
+                    );
+                  }
+
+                  // Render a chain snapshot summary line for a given date.
+                  const renderSnapshot = (dateStr) => {
+                    const snap = snapByDate[dateStr];
+                    if (!snap) return null;
+                    const chainsWithData = chainOrder.filter(c => snap[c]);
+                    if (chainsWithData.length === 0) return null;
+                    return (
+                      <div style={{
+                        display: 'flex', flexWrap: 'wrap', gap: '0.5rem',
+                        marginBottom: '0.5rem'
+                      }}>
+                        {chainsWithData.map(c => {
+                          const s = snap[c];
+                          return (
+                            <div key={c} style={{
+                              flex: '1 1 220px',
+                              border: `1px solid ${chainColors[c] || '#64748b'}40`,
+                              borderLeft: `4px solid ${chainColors[c] || '#64748b'}`,
+                              borderRadius: '0.5rem',
+                              padding: '0.5rem 0.65rem',
+                              background: `${chainColors[c] || '#64748b'}0d`
+                            }}>
+                              <div style={{ fontSize: '0.7rem', fontWeight: 700, color: chainColors[c] || '#64748b', textTransform: 'uppercase', letterSpacing: '0.03em' }}>
+                                {c} Outstanding
+                              </div>
+                              <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#0f172a' }}>
+                                {fmtMoney(s.outstanding)}
+                              </div>
+                              <div style={{ fontSize: '0.7rem', color: '#64748b' }}>
+                                ({s.unpaid_count} Unpaid + {s.partial_count} Partial)
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    );
+                  };
+
+                  return dates.map(dateStr => {
+                    const dayEntries = byDate[dateStr];
+                    // Group this day's entries by chain.
+                    const byChain = {};
+                    dayEntries.forEach(e => {
+                      const key = (e.chain || 'OTHER').toUpperCase();
+                      if (!byChain[key]) byChain[key] = [];
+                      byChain[key].push(e);
+                    });
+                    const chains = [
+                      ...chainOrder.filter(c => byChain[c]),
+                      ...Object.keys(byChain).filter(c => !chainOrder.includes(c)),
+                    ];
+                    return (
+                      <div key={dateStr} style={{
+                        border: '1px solid #e2e8f0',
+                        borderRadius: '0.75rem',
+                        overflow: 'hidden'
+                      }}>
+                        {/* Date header */}
+                        <div style={{
+                          padding: '0.6rem 0.9rem',
+                          background: '#f1f5f9',
+                          borderBottom: '1px solid #e2e8f0',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          gap: '0.5rem'
+                        }}>
+                          <div style={{ fontWeight: 700, color: '#0f172a', fontSize: '0.9rem' }}>
+                            {fmtDateLabel(dateStr)}
+                          </div>
+                          <div style={{ fontSize: '0.72rem', color: '#64748b' }}>
+                            {dayEntries.length} {dayEntries.length === 1 ? 'entry' : 'entries'}
+                          </div>
+                        </div>
+
+                        <div style={{ padding: '0.75rem' }}>
+                          {/* Outstanding snapshot as of this date, per chain */}
+                          {renderSnapshot(dateStr)}
+
+                          {/* Entries for this date, grouped by chain */}
+                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '0.75rem' }}>
+                            {chains.map(chainKey => (
+                              <div key={chainKey} style={{ border: '1px solid #e2e8f0', borderRadius: '0.5rem', overflow: 'hidden' }}>
+                                <div style={{
+                                  padding: '0.4rem 0.7rem',
+                                  background: `${chainColors[chainKey] || '#64748b'}15`,
+                                  borderBottom: `2px solid ${chainColors[chainKey] || '#64748b'}`,
+                                  fontWeight: 700,
+                                  color: chainColors[chainKey] || '#64748b',
+                                  fontSize: '0.78rem'
+                                }}>
+                                  {chainKey} ({byChain[chainKey].length})
+                                </div>
+                                <div style={{ padding: '0.6rem', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+                                  {byChain[chainKey].map(entry => {
+                                    const isPayment = entry.entry_type === 'payment';
+                                    return (
+                                      <div key={entry.id} style={{
+                                        border: '1px solid #f1f5f9',
+                                        borderRadius: '0.5rem',
+                                        padding: '0.6rem 0.7rem',
+                                        background: isPayment ? '#f0fdf4' : '#f8fafc'
+                                      }}>
+                                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
+                                          <div style={{ fontWeight: 600, color: '#1e293b', fontSize: '0.82rem' }}>
+                                            {entry.student_name || 'Unknown'}
+                                            {entry.admission_no ? ` (${entry.admission_no})` : ''}
+                                          </div>
+                                          <span style={{
+                                            fontSize: '0.62rem',
+                                            fontWeight: 700,
+                                            textTransform: 'uppercase',
+                                            letterSpacing: '0.03em',
+                                            padding: '0.15rem 0.45rem',
+                                            borderRadius: '999px',
+                                            color: isPayment ? '#166534' : '#1e40af',
+                                            background: isPayment ? '#dcfce7' : '#dbeafe'
+                                          }}>
+                                            {isPayment ? 'Payment' : 'Fee Edit'}
+                                          </span>
+                                        </div>
+                                        {isPayment ? (
+                                          <div style={{ fontSize: '0.76rem', color: '#475569', marginTop: '0.3rem' }}>
+                                            <div>
+                                              Amount:{' '}
+                                              <span style={{ color: '#16a34a', fontWeight: 700 }}>{fmtMoney(entry.amount)}</span>
+                                              {entry.payment_method ? ` • ${entry.payment_method}` : ''}
+                                            </div>
+                                            {entry.reference_no ? (
+                                              <div style={{ fontSize: '0.7rem', color: '#64748b' }}>
+                                                Ref: {entry.reference_no}
+                                              </div>
+                                            ) : null}
+                                          </div>
+                                        ) : (
+                                          <div style={{ fontSize: '0.76rem', color: '#475569', marginTop: '0.3rem' }}>
+                                            <div>
+                                              Outstanding:{' '}
+                                              <span style={{ color: '#dc2626', fontWeight: 600 }}>{fmtMoney(entry.old_outstanding)}</span>
+                                              {' → '}
+                                              <span style={{ color: '#16a34a', fontWeight: 600 }}>{fmtMoney(entry.new_outstanding)}</span>
+                                            </div>
+                                            <div>
+                                              Total Fee:{' '}
+                                              <span style={{ color: '#dc2626', fontWeight: 600 }}>{fmtMoney(entry.old_total_fees)}</span>
+                                              {' → '}
+                                              <span style={{ color: '#16a34a', fontWeight: 600 }}>{fmtMoney(entry.new_total_fees)}</span>
+                                            </div>
+                                          </div>
+                                        )}
+                                        <div style={{ fontSize: '0.7rem', color: '#64748b', marginTop: '0.35rem' }}>
+                                          {isPayment ? 'Received by' : 'Edited by'}{' '}
+                                          <strong style={{ color: '#334155' }}>
+                                            {isPayment ? (entry.received_by_name || 'Unknown') : (entry.edited_by_name || 'Unknown')}
+                                          </strong>
+                                          {!isPayment && entry.edited_by_role ? ` (${entry.edited_by_role})` : ''}
+                                          {' • '}
+                                          {fmtTime(isPayment ? entry.created_at : entry.edited_at)}
+                                        </div>
+                                      </div>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  });
+                })()}
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -2156,11 +2842,14 @@ function AcademicReportsTab({ selectedChain }) {
               data-testid="academic-student-select"
             >
               <option value="">Choose a student...</option>
-              {students.map((student, index) => (
-                <option key={`${student.id ?? student.admission_no ?? 'stu'}-${index}`} value={student.id}>
-                  {student.first_name} {student.last_name} ({student.admission_no})
-                </option>
-              ))}
+              {students.map((student, index) => {
+                const label = `${student.first_name || ''} ${student.last_name || ''} (${student.admission_no || ''})`.trim();
+                return (
+                  <option key={`${student.id ?? student.admission_no ?? 'stu'}-${index}`} value={student.id}>
+                    {label}
+                  </option>
+                );
+              })}
 
             </select>
           </div>

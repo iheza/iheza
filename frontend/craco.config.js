@@ -61,6 +61,18 @@ let webpackConfig = {
 };
 
 webpackConfig.devServer = (devServerConfig) => {
+  // Force the browser to NEVER cache the dev bundle / index. Without this,
+  // the browser applies heuristic caching to /static/js/bundle.js (no
+  // Cache-Control header is sent by the dev server) and keeps showing an
+  // OLD build even after source changes — which is exactly why new UI
+  // (e.g. the financial-report year filter) appeared to be "missing".
+  devServerConfig.headers = {
+    ...(devServerConfig.headers || {}),
+    'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+    'Pragma': 'no-cache',
+    'Expires': '0',
+  };
+
   // Add health check endpoints if enabled
   if (config.enableHealthCheck && setupHealthEndpoints && healthPluginInstance) {
     const originalSetupMiddlewares = devServerConfig.setupMiddlewares;

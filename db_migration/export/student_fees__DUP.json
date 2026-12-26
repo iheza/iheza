@@ -1,0 +1,1525 @@
+[
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa8d"
+    },
+    "id": "9809a100-cce5-43f7-9924-b508acfe6c0f",
+    "student_id": "8b386562-071c-4d12-a2d5-3abdcb6a766b",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1975000.0,
+    "created_at": "2026-03-26T07:49:06.271662+00:00",
+    "receipt_updated_at": "2026-06-15T07:56:21.144919+00:00",
+    "receipt_updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa95"
+    },
+    "id": "d2cd1273-bd39-45cf-afe3-bdf45a9afc78",
+    "student_id": "b0be7b1e-a864-477f-a359-22032f442a1d",
+    "chain": "DUP",
+    "amount": 1575000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1575000.0,
+    "created_at": "2026-03-26T07:49:06.277277+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaa3"
+    },
+    "id": "19df8dd6-95fe-4f10-8a3a-f084f9c2b40f",
+    "student_id": "9d03e17e-2317-47cc-aed0-bab4e333bd74",
+    "chain": "DUP",
+    "amount": 1575000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 1575000.0,
+    "created_at": "2026-03-26T07:49:06.285570+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaa8"
+    },
+    "id": "5f3820d5-6f86-4d1f-bf94-2631a9d9234f",
+    "student_id": "ff67cb3e-f798-4234-a2a2-231e42659259",
+    "chain": "DUP",
+    "amount": 1515000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 1180000.0,
+    "created_at": "2026-03-26T07:49:06.288206+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaaa"
+    },
+    "id": "82b8fe19-bccb-45cf-b1db-46a921248adc",
+    "student_id": "ad0ef92a-5515-4ac4-b709-b2807dc5241e",
+    "chain": "DUP",
+    "amount": 987500.0,
+    "fee_type": "tuition",
+    "status": "paid",
+    "due_date": "2026-03-31",
+    "paid_amount": 987500.0,
+    "created_at": "2026-03-26T07:49:06.289487+00:00",
+    "receipt_updated_at": "2026-06-15T09:47:52.032283+00:00",
+    "receipt_updated_by": null,
+    "balance": 0.0,
+    "updated_at": "2026-07-31T05:45:39.742794+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaab"
+    },
+    "id": "b6689cf0-890d-416f-a03f-11284865f0a7",
+    "student_id": "05bbee69-eea5-485c-9a36-1da6a1eff86e",
+    "chain": "DUP",
+    "amount": 1575000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1575000.0,
+    "created_at": "2026-03-26T07:49:06.290089+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aab0"
+    },
+    "id": "7dbc8718-14aa-4d22-888d-e7af2f91bae3",
+    "student_id": "5ae185fc-30f2-4cdb-9b6c-6028d00edbf5",
+    "chain": "DUP",
+    "amount": 1575000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 1575000.0,
+    "created_at": "2026-03-26T07:49:06.293095+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaba"
+    },
+    "id": "f5aadb7f-5e5d-4061-accf-a56fa3e876c3",
+    "student_id": "45973005-d63e-4975-8f64-d2e545484be2",
+    "chain": "DUP",
+    "amount": 1575000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1575000.0,
+    "created_at": "2026-03-26T07:49:06.297639+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aac1"
+    },
+    "id": "777c8764-e616-4070-b292-3936a8fda8c5",
+    "student_id": "bd2ca508-4919-4337-8bf9-0f72d57fac49",
+    "chain": "DUP",
+    "amount": 1075000.0,
+    "fee_type": "tuition",
+    "status": "paid",
+    "due_date": "2026-03-31",
+    "paid_amount": 1100000.0,
+    "created_at": "2026-03-26T07:49:06.300779+00:00",
+    "balance": -25000.0,
+    "updated_at": "2026-08-06T05:35:18.533119+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aacf"
+    },
+    "id": "564e1268-1a13-488e-9e4c-f35e7714fd76",
+    "student_id": "e5c0e201-8e7f-44fa-a818-66c2d6e3d5e6",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 1975000.0,
+    "created_at": "2026-03-26T07:49:06.308101+00:00",
+    "receipt_updated_at": "2026-06-12T05:38:57.737595+00:00",
+    "receipt_updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aad2"
+    },
+    "id": "0a74cb37-b543-46b4-8ddf-00022abc9445",
+    "student_id": "82c86989-52dd-4598-8f41-ed8469592a60",
+    "chain": "DUP",
+    "amount": 1125000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 880000.0,
+    "created_at": "2026-03-26T07:49:06.309726+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aad7"
+    },
+    "id": "59d33e2a-16fd-4b95-85f2-d6eecb72fedc",
+    "student_id": "85349398-0860-4df0-81a2-7fe5205652eb",
+    "chain": "DUP",
+    "amount": 1485000.0,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1180000.0,
+    "created_at": "2026-03-26T07:49:06.312139+00:00",
+    "balance": 305000.0,
+    "updated_at": "2026-10-07T05:20:40.627337+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aad8"
+    },
+    "id": "0be55458-8205-4f86-9da6-9f24e211e04f",
+    "student_id": "14040897-9a07-42c3-b63a-a60b2a58c8ce",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 985000.0,
+    "created_at": "2026-03-26T07:49:06.312594+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aad9"
+    },
+    "id": "1ce56411-847a-4036-8ca2-cb49fd72f847",
+    "student_id": "06bf8a21-3fe9-4db8-9a74-d4a69969e76b",
+    "chain": "DUP",
+    "amount": 1575000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 1575000.0,
+    "created_at": "2026-03-26T07:49:06.313074+00:00",
+    "receipt_updated_at": "2026-06-22T07:59:38.615597+00:00",
+    "receipt_updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aadb"
+    },
+    "id": "54cc1576-6e48-41bb-a9e3-cfa164d4ddeb",
+    "student_id": "e4fa5f27-e90d-430d-80f4-816adf055b3b",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "paid",
+    "due_date": "2026-03-31",
+    "paid_amount": 1975000,
+    "created_at": "2026-03-26T07:49:06.314043+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aadd"
+    },
+    "id": "16e1aa17-b725-4fb2-a8d5-c43cf900458c",
+    "student_id": "3da9a244-38d7-419e-8ae0-8b8543ecc538",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1100000.0,
+    "created_at": "2026-03-26T07:49:06.315528+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aae9"
+    },
+    "id": "3fe06e16-9097-42bf-b67d-1838eaabc77f",
+    "student_id": "df035179-36a6-4140-a6bf-3d5b6bf71db2",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1975000.0,
+    "created_at": "2026-03-26T07:49:06.321468+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaeb"
+    },
+    "id": "ab523d61-dd74-4e59-94dd-37641079229c",
+    "student_id": "6a22d4ec-13ab-4725-a768-ad4e375634d2",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "paid",
+    "due_date": "2026-03-31",
+    "paid_amount": 1975000,
+    "created_at": "2026-03-26T07:49:06.322414+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaed"
+    },
+    "id": "26ab43a9-f10f-4192-8d35-60055b2d351e",
+    "student_id": "842407ff-8ad8-4a9c-a871-824182bbfebf",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1487500.0,
+    "created_at": "2026-03-26T07:49:06.323405+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaef"
+    },
+    "id": "1f7c8f1e-b49a-4f19-971a-05872a664927",
+    "student_id": "5c17727f-1ad8-4908-97cb-9fb3a0973d45",
+    "chain": "DUP",
+    "amount": 1515000.0,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1180000.0,
+    "created_at": "2026-03-26T07:49:06.324581+00:00",
+    "balance": 790000.0,
+    "updated_at": "2026-08-06T09:37:09.224814+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaf7"
+    },
+    "id": "0e3c7d16-1330-410a-b7a4-cedd4980a146",
+    "student_id": "ed209479-2701-474c-9428-10f94e5183f7",
+    "chain": "DUP",
+    "amount": 1515000.0,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1180000.0,
+    "created_at": "2026-03-26T07:49:06.329260+00:00",
+    "balance": 940000.0,
+    "updated_at": "2026-08-06T09:38:01.904974+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaf8"
+    },
+    "id": "9caee437-8d28-43b4-813d-21c8ddedea39",
+    "student_id": "281e5bd5-8983-47e0-bf30-8f3e417cacd1",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 2015000.0,
+    "created_at": "2026-03-26T07:49:06.329866+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aafc"
+    },
+    "id": "0cb493f4-9062-4c64-a0da-aafccf287395",
+    "student_id": "b60f9dd7-c87a-4539-9d55-e1e987bee24d",
+    "chain": "DUP",
+    "amount": 987500.0,
+    "fee_type": "tuition",
+    "status": "paid",
+    "due_date": "2026-03-31",
+    "paid_amount": 1055000.0,
+    "created_at": "2026-03-26T07:49:06.332441+00:00",
+    "balance": -67500.0,
+    "updated_at": "2026-08-05T05:47:39.163730+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aafd"
+    },
+    "id": "91555fad-ab98-45ef-a2a0-b1fc30857145",
+    "student_id": "79934e90-7cca-4553-8a34-17a6739c685b",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1975000.0,
+    "created_at": "2026-03-26T07:49:06.333082+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687ab04"
+    },
+    "id": "ed94a34b-01d4-47d2-9a88-7afef4e0d750",
+    "student_id": "23b71262-91e7-4e62-b75b-74313a205f77",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1975000.0,
+    "created_at": "2026-03-26T07:49:06.337276+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa8a"
+    },
+    "id": "9ed332a3-8f2b-4c6d-b370-ea961de9049d",
+    "student_id": "0e626a1d-eedb-4134-b3c4-9d55bf7bc75a",
+    "chain": "DUP",
+    "amount": 1575000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1575000.0,
+    "created_at": "2026-03-26T07:49:06.270081+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa93"
+    },
+    "id": "e43011fe-31c4-410b-856c-573c603c01d5",
+    "student_id": "8008d50a-95a0-4cf5-bdcb-af061ecd7da4",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1500000.0,
+    "created_at": "2026-03-26T07:49:06.276110+00:00",
+    "receipt_updated_at": "2026-06-22T10:58:32.509148+00:00",
+    "receipt_updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa99"
+    },
+    "id": "99de0c2a-dc19-4727-8b64-45ebf07373e4",
+    "student_id": "a137a7ce-13bd-4ed9-98c0-0a776f8dfa3d",
+    "chain": "DUP",
+    "amount": 1575000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 1575000.0,
+    "created_at": "2026-03-26T07:49:06.279838+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa9c"
+    },
+    "id": "36497935-30e9-4824-9f98-3cd6e2819678",
+    "student_id": "4c344554-e6c1-4658-89be-626f3439041d",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 1975000.0,
+    "created_at": "2026-03-26T07:49:06.281743+00:00",
+    "receipt_updated_at": "2026-06-15T09:23:25.411797+00:00",
+    "receipt_updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaa0"
+    },
+    "id": "ed8cd26b-919c-4394-b132-82a57323bb41",
+    "student_id": "74b67da7-f2d9-484e-993f-97c8f4fda258",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 1975000.0,
+    "created_at": "2026-03-26T07:49:06.283983+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaa9"
+    },
+    "id": "b8436b0d-b488-41b3-95ca-5fedbcb31185",
+    "student_id": "7e4c5b66-74b7-4bb9-a380-635aa3f88759",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 1975000.0,
+    "created_at": "2026-03-26T07:49:06.288785+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aab8"
+    },
+    "id": "5300af8e-1a65-4791-8cd3-d7b208a2b039",
+    "student_id": "2a9259f1-bb52-4cc3-8789-1ffdeca3284b",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 1800000.0,
+    "created_at": "2026-03-26T07:49:06.296839+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aabc"
+    },
+    "id": "ca11dff2-dfc9-4c6d-b863-7df0565b8790",
+    "student_id": "66efb712-961a-4aa6-931a-bdcbb1f66393",
+    "chain": "DUP",
+    "amount": 1515000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 1180000.0,
+    "created_at": "2026-03-26T07:49:06.298670+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aabd"
+    },
+    "id": "07262555-183e-429a-aea1-909c25664464",
+    "student_id": "e004473b-0222-47bb-9e99-fca02e64c261",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1600000.0,
+    "created_at": "2026-03-26T07:49:06.299120+00:00",
+    "receipt_updated_at": "2026-06-15T09:34:00.691030+00:00",
+    "receipt_updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aabf"
+    },
+    "id": "baa63990-8a87-4e6c-8bfc-993cfc8ac00d",
+    "student_id": "02d930f9-cf8a-4a60-be15-9887f87d8c2b",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 1900000.0,
+    "created_at": "2026-03-26T07:49:06.299891+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aac4"
+    },
+    "id": "80903b4d-2cfc-4548-a003-6c5693ce17ae",
+    "student_id": "3ab07f1b-bb71-4248-b2fb-87374d1176e6",
+    "chain": "DUP",
+    "amount": 1515000.0,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1180000.0,
+    "created_at": "2026-03-26T07:49:06.302735+00:00",
+    "balance": 545000.0,
+    "updated_at": "2026-08-31T05:43:57.612306+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aac7"
+    },
+    "id": "700421d6-f4d1-41c9-83d4-0fa77ab3cc4f",
+    "student_id": "0f59c67c-9e4b-45e1-8523-50ef1e130e65",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 1975000.0,
+    "created_at": "2026-03-26T07:49:06.304340+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aad0"
+    },
+    "id": "7689e6af-17fa-464d-a1c9-e58ad9467af5",
+    "student_id": "05ed9329-4313-4d1b-b52b-b2f5b129f045",
+    "chain": "DUP",
+    "amount": 1575000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1287000.0,
+    "created_at": "2026-03-26T07:49:06.308779+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aada"
+    },
+    "id": "3cd2f93a-c1ff-42e1-9cd2-a179e05fc4a4",
+    "student_id": "000cae95-c04b-4278-9651-833a2905c338",
+    "chain": "DUP",
+    "amount": 1575000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 1575000.0,
+    "created_at": "2026-03-26T07:49:06.313542+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aae1"
+    },
+    "id": "702b5198-71f2-4113-92c9-c2edf9f1c828",
+    "student_id": "c94f2ef7-44d6-425c-9b5a-d8bd1049892a",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1437500.0,
+    "created_at": "2026-03-26T07:49:06.317479+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaf3"
+    },
+    "id": "ee2ab8b7-3534-4bd6-b070-f5291b1be40d",
+    "student_id": "721cc2ef-2d11-4312-a19f-c896dfd2e313",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1975000.0,
+    "created_at": "2026-03-26T07:49:06.327173+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa87"
+    },
+    "id": "8cec9e63-dc86-4e64-8cbd-6826851eb926",
+    "student_id": "f026f69c-ed3d-40b4-add7-cee38ba783c0",
+    "chain": "DUP",
+    "amount": 1515000.0,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1180000.0,
+    "created_at": "2026-03-26T07:49:06.268256+00:00",
+    "balance": 545000.0,
+    "updated_at": "2026-08-06T09:34:36.233133+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa8c"
+    },
+    "id": "73fade3d-866a-4be1-a130-84301c4d2656",
+    "student_id": "972a2926-b83e-46f4-a6ee-085f20d65923",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 1975000.0,
+    "created_at": "2026-03-26T07:49:06.271044+00:00",
+    "receipt_updated_at": "2026-06-22T08:00:27.695912+00:00",
+    "receipt_updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa90"
+    },
+    "id": "e6ad2d4c-96e6-41f4-b1d4-81123183f71f",
+    "student_id": "36c74797-2a3a-4aee-9de7-2742f2b40f49",
+    "chain": "DUP",
+    "amount": 1975000.0,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1700000.0,
+    "created_at": "2026-03-26T07:49:06.274141+00:00",
+    "balance": 1475000.0,
+    "updated_at": "2026-04-01T16:30:36.119031+00:00",
+    "updated_by": null,
+    "receipt_updated_at": "2026-06-22T07:53:28.230543+00:00",
+    "receipt_updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa92"
+    },
+    "id": "10b2402f-0b79-493e-9010-714c48ba717c",
+    "student_id": "8c0322a9-4280-4a52-8d9a-6a55cc2c5a7d",
+    "chain": "DUP",
+    "amount": 1575000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 1575000.0,
+    "created_at": "2026-03-26T07:49:06.275456+00:00",
+    "receipt_updated_at": "2026-06-22T07:59:57.938716+00:00",
+    "receipt_updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa97"
+    },
+    "id": "70374b69-c206-4474-98ef-fc05326080e2",
+    "student_id": "82e9b991-521a-424b-8907-7ec3b85c738e",
+    "chain": "DUP",
+    "amount": 1575000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 1575000.0,
+    "created_at": "2026-03-26T07:49:06.278590+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa9a"
+    },
+    "id": "47e5e214-5a4e-4355-b7f3-ba8dccb5a1de",
+    "student_id": "8a3fd390-2b8c-418e-9976-241674a8c82d",
+    "chain": "DUP",
+    "amount": 1575000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1575000.0,
+    "created_at": "2026-03-26T07:49:06.280491+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaa6"
+    },
+    "id": "12d7d269-ea78-4e4c-90be-cc914500b86f",
+    "student_id": "b3d772f2-b3b3-4ada-b318-7b6e2c9f09d0",
+    "chain": "DUP",
+    "amount": 987500.0,
+    "fee_type": "tuition",
+    "status": "paid",
+    "due_date": "2026-03-31",
+    "paid_amount": 1055000.0,
+    "created_at": "2026-03-26T07:49:06.286977+00:00",
+    "balance": -67500.0,
+    "updated_at": "2026-08-05T05:48:16.777623+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaad"
+    },
+    "id": "891f0fd8-1ceb-496f-8064-a7f509dd7377",
+    "student_id": "73dec443-240c-4364-8c32-d8d25106dc07",
+    "chain": "DUP",
+    "amount": 1575000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 1575000.0,
+    "created_at": "2026-03-26T07:49:06.291266+00:00",
+    "receipt_updated_at": "2026-06-11T09:49:44.953596+00:00",
+    "receipt_updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaae"
+    },
+    "id": "3171fa62-d6cb-492e-a00e-e270b4ee9d6b",
+    "student_id": "cc406ed6-adf7-4440-bbbc-cb9c886e32dc",
+    "chain": "DUP",
+    "amount": 1735000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1347500.0,
+    "created_at": "2026-03-26T07:49:06.291942+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aab3"
+    },
+    "id": "8a874c4e-a14a-433c-8acc-4415d3db10ad",
+    "student_id": "e1281d42-7bad-44e5-88c1-f758635a2465",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 1570000.0,
+    "created_at": "2026-03-26T07:49:06.294538+00:00",
+    "receipt_updated_at": "2026-06-09T16:46:09.080935+00:00",
+    "receipt_updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aab4"
+    },
+    "id": "d6d6d1c3-6751-4845-9b18-881ae6feb8c8",
+    "student_id": "5cd252ac-89f4-47e5-b033-22f3d2a658de",
+    "chain": "DUP",
+    "amount": 2135000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1925000.0,
+    "created_at": "2026-03-26T07:49:06.294926+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aab6"
+    },
+    "id": "e919d34f-3d89-4376-9640-ba8f93ea862d",
+    "student_id": "268b66c4-0e51-4f2f-995c-c293ae54526f",
+    "chain": "DUP",
+    "amount": 1575000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1575000.0,
+    "created_at": "2026-03-26T07:49:06.295909+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aab9"
+    },
+    "id": "4ce5d8a1-96ec-4135-bb63-43587c01cc1b",
+    "student_id": "e838f841-c8c6-483e-9218-fcf3d38e9c7c",
+    "chain": "DUP",
+    "amount": 1575000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 1575000.0,
+    "created_at": "2026-03-26T07:49:06.297271+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aac5"
+    },
+    "id": "8655559b-9452-42ed-a27e-91948880b18a",
+    "student_id": "99682254-487c-4a2f-9ebb-3094dddaedd1",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1975000.0,
+    "created_at": "2026-03-26T07:49:06.303389+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaca"
+    },
+    "id": "b73996ff-9df6-4796-bc85-f4f503ff419f",
+    "student_id": "3445fc11-ea35-4ccd-a5d2-459f35a07c12",
+    "chain": "DUP",
+    "amount": 1515000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 1180000.0,
+    "created_at": "2026-03-26T07:49:06.305829+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aacb"
+    },
+    "id": "a61b4f13-809d-4171-a27b-a321ef13fba8",
+    "student_id": "6be7b124-3f1d-4f56-9c8f-24ea629c3989",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1932500.0,
+    "created_at": "2026-03-26T07:49:06.306478+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aacd"
+    },
+    "id": "9fb49e74-bf35-4b7b-af7a-34f6c7d1bb26",
+    "student_id": "9766e3de-2952-432d-ad85-60dff5dfa9b3",
+    "chain": "DUP",
+    "amount": 1575000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1500000.0,
+    "created_at": "2026-03-26T07:49:06.307318+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aad6"
+    },
+    "id": "e5f8f91f-c8e9-4383-9af8-e25184f4bf36",
+    "student_id": "0c43510e-4052-4841-bec3-b36e99d94177",
+    "chain": "DUP",
+    "amount": 1575000.0,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1575000.0,
+    "created_at": "2026-03-26T07:49:06.311692+00:00",
+    "balance": 575000.0,
+    "updated_at": "2026-06-09T11:20:05.930811+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aadf"
+    },
+    "id": "80364c18-c395-40cb-a996-3204464d68fa",
+    "student_id": "167e4862-2ab0-461c-84dc-39e886242021",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1500000.0,
+    "created_at": "2026-03-26T07:49:06.316666+00:00",
+    "receipt_updated_at": "2026-06-22T11:00:02.305650+00:00",
+    "receipt_updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aae3"
+    },
+    "id": "b89a352b-73a0-43c3-bb37-e9f0dd36ff6b",
+    "student_id": "501a1297-4c4b-4e27-a093-050d770d98fb",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 800000.0,
+    "created_at": "2026-03-26T07:49:06.318267+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aae5"
+    },
+    "id": "3d1a11e0-d4ea-46fc-88ba-2016d901d129",
+    "student_id": "ee29c2f4-913c-4ea2-9ff4-d730af8142fc",
+    "chain": "DUP",
+    "amount": 1575000.0,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1470000.0,
+    "created_at": "2026-03-26T07:49:06.319247+00:00",
+    "balance": 105000.0,
+    "updated_at": "2026-07-31T05:58:40.595167+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaf0"
+    },
+    "id": "0c9f3550-0327-400b-a399-76d9ae5e7477",
+    "student_id": "ebf7e8ed-2cdd-473c-8547-5426c013628b",
+    "chain": "DUP",
+    "amount": 1515000.0,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1180000.0,
+    "created_at": "2026-03-26T07:49:06.325202+00:00",
+    "balance": 545000.0,
+    "updated_at": "2026-08-06T10:11:56.937870+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaff"
+    },
+    "id": "4281b3db-c093-47a3-bdb7-27323455f9ee",
+    "student_id": "36f1696b-8222-42c4-8af2-0044077289f6",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1600000.0,
+    "created_at": "2026-03-26T07:49:06.334293+00:00",
+    "receipt_updated_at": "2026-06-15T09:33:35.801331+00:00",
+    "receipt_updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687ab06"
+    },
+    "id": "625ef5d8-7a95-4314-8ee6-a750525684b6",
+    "student_id": "5b3e6640-ae05-4932-9dab-18f31856e42c",
+    "chain": "DUP",
+    "amount": 1575000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1575000.0,
+    "created_at": "2026-03-26T07:49:06.338135+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687ab08"
+    },
+    "id": "9eb6336c-90c7-4d70-bcd7-f4ff9afc022c",
+    "student_id": "4605a388-8938-44c2-aed4-03c3df5e2881",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1975000.0,
+    "created_at": "2026-03-26T07:49:06.339303+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa84"
+    },
+    "id": "e6b9e9e9-d4af-4479-b2cf-c8bd30909281",
+    "student_id": "f6502e7d-3834-4b71-829a-6b8bf9b6bb81",
+    "chain": "DUP",
+    "amount": 1515000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 1180000.0,
+    "created_at": "2026-03-26T07:49:06.216525+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa85"
+    },
+    "id": "b565c597-20b0-46fe-9e0a-1431defcd162",
+    "student_id": "d5834e1a-947d-4c9e-9200-8bc43abc149e",
+    "chain": "DUP",
+    "amount": 1975000.0,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1487500.0,
+    "created_at": "2026-03-26T07:49:06.243285+00:00",
+    "balance": 987500.0,
+    "updated_at": "2026-04-02T05:36:39.647161+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa88"
+    },
+    "id": "c7c13eaa-3e3b-4402-a74e-c0840a9ad7ab",
+    "student_id": "7357ab1d-ff0c-4c02-8713-c858bedd29c5",
+    "chain": "DUP",
+    "amount": 1575000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1575000.0,
+    "created_at": "2026-03-26T07:49:06.269179+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa8f"
+    },
+    "id": "f1a5ef62-d887-4695-bad9-bd9b3c21cbde",
+    "student_id": "b40ed084-fbb7-4919-a6d1-b38f946b7ee3",
+    "chain": "DUP",
+    "amount": 1515000.0,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1180000.0,
+    "created_at": "2026-03-26T07:49:06.273514+00:00",
+    "balance": 909737.0,
+    "updated_at": "2026-04-08T08:15:18.048470+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa98"
+    },
+    "id": "e128c9c7-715e-4773-ada3-2520e5890ab7",
+    "student_id": "c9907db3-2d6a-421a-98db-6f0b1be23870",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 1400000.0,
+    "created_at": "2026-03-26T07:49:06.279220+00:00",
+    "receipt_updated_at": "2026-06-22T08:07:42.372270+00:00",
+    "receipt_updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa9d"
+    },
+    "id": "55bb1255-1a1c-4536-9509-29eca128e5e1",
+    "student_id": "42710f0c-f600-474a-acc7-cdec424840d7",
+    "chain": "DUP",
+    "amount": 1575000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1575000.0,
+    "created_at": "2026-03-26T07:49:06.282477+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa9f"
+    },
+    "id": "f28d1932-0cf6-4934-8948-eb48d9e3b3df",
+    "student_id": "8f3c34fa-0212-42a2-8af7-6cf77bd34cdf",
+    "chain": "DUP",
+    "amount": 1515000.0,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1180000.0,
+    "created_at": "2026-03-26T07:49:06.283505+00:00",
+    "balance": 909737.0,
+    "updated_at": "2026-08-06T09:39:55.054352+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaa1"
+    },
+    "id": "6a113a18-a6c9-4a1d-a72f-dbbbbc62e11d",
+    "student_id": "47ef53b9-7c37-49de-b7c6-57a326c88306",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 1975000.0,
+    "created_at": "2026-03-26T07:49:06.284402+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaa2"
+    },
+    "id": "e5b74269-4bea-4411-8c06-404bd469f1e9",
+    "student_id": "68ad5d73-241d-494e-bbba-c7db18025ce9",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 1460000.0,
+    "created_at": "2026-03-26T07:49:06.285062+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaa4"
+    },
+    "id": "f480c2ca-50b0-4094-809f-5b9bf02296f2",
+    "student_id": "247939a2-9f5c-4111-aeba-80bb78915355",
+    "chain": "DUP",
+    "amount": 1575000,
+    "fee_type": "tuition",
+    "status": "paid",
+    "due_date": "2026-03-31",
+    "paid_amount": 1575000,
+    "created_at": "2026-03-26T07:49:06.286031+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aab1"
+    },
+    "id": "4266f2ec-cb14-4f82-ad66-a219130e6bdf",
+    "student_id": "3330d034-5a24-41a5-a00c-3a5a9de98428",
+    "chain": "DUP",
+    "amount": 1575000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1575000.0,
+    "created_at": "2026-03-26T07:49:06.293733+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aac0"
+    },
+    "id": "a8167fc1-acf1-4074-8325-835921684a8f",
+    "student_id": "9f2e83ef-5408-4207-897e-3c5f6fc00743",
+    "chain": "DUP",
+    "amount": 1975000.0,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1975000.0,
+    "created_at": "2026-03-26T07:49:06.300273+00:00",
+    "balance": 987500.0,
+    "updated_at": "2026-08-03T08:47:28.202490+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aac3"
+    },
+    "id": "68f03de1-c1df-49c8-a718-28390d72f084",
+    "student_id": "f846dc05-ae94-4f01-acd7-f290ae753d2d",
+    "chain": "DUP",
+    "amount": 1575000.0,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1300000.0,
+    "created_at": "2026-03-26T07:49:06.302035+00:00",
+    "balance": 1175000.0,
+    "updated_at": "2026-07-30T10:33:01.749638+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aac8"
+    },
+    "id": "768a1bab-6943-4427-8f7f-a7018a85ee27",
+    "student_id": "1a7ffd58-f8b7-44d7-9f0f-90fb6028a19f",
+    "chain": "DUP",
+    "amount": 1515000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 1180000.0,
+    "created_at": "2026-03-26T07:49:06.304721+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aac9"
+    },
+    "id": "699cbd32-5998-48f8-92d1-3d9ebed48d13",
+    "student_id": "7cde9123-698c-48bc-8687-8bcfcc9b8d61",
+    "chain": "DUP",
+    "amount": 1575000,
+    "fee_type": "tuition",
+    "status": "pending",
+    "due_date": "2026-03-31",
+    "paid_amount": 970000.0,
+    "created_at": "2026-03-26T07:49:06.305192+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aad4"
+    },
+    "id": "2074511e-180b-4d25-a1f8-350d21abd1fa",
+    "student_id": "5135fc75-610d-4ce4-a51c-1a08eb31f002",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1975500.0,
+    "created_at": "2026-03-26T07:49:06.310748+00:00",
+    "receipt_updated_at": "2026-06-15T09:46:57.603869+00:00",
+    "receipt_updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aae7"
+    },
+    "id": "d1c46c0a-4da9-43be-ae14-67bba12bc456",
+    "student_id": "249317a6-36c6-4946-b578-140625a28f3f",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1975000.0,
+    "created_at": "2026-03-26T07:49:06.320524+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaf1"
+    },
+    "id": "e405bf27-f324-4f0d-90d2-df742717a5e2",
+    "student_id": "2d51cef4-2f0d-4c06-a1a2-cc374bfe1d4c",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1975000.0,
+    "created_at": "2026-03-26T07:49:06.325825+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaf5"
+    },
+    "id": "7659afcc-82c8-4eef-b0c5-5f00992b88c9",
+    "student_id": "64dc403b-1a5d-42b6-85b5-2bea2f377c2d",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1932500.0,
+    "created_at": "2026-03-26T07:49:06.328352+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aafa"
+    },
+    "id": "f0ef8d99-d3b6-4c81-9857-c1c18d4a6bdb",
+    "student_id": "bc80e1e5-55e3-4bf7-882d-5dbfc89bbfa2",
+    "chain": "DUP",
+    "amount": 1975000,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1165000.0,
+    "created_at": "2026-03-26T07:49:06.331003+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687ab01"
+    },
+    "id": "3e304e09-46d6-45d9-9331-d9bfe5e69aa5",
+    "student_id": "c04a7164-38bf-471e-89d1-8d38e1b98df9",
+    "chain": "DUP",
+    "amount": 1515000.0,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1180000.0,
+    "created_at": "2026-03-26T07:49:06.335441+00:00",
+    "balance": 790000.0,
+    "updated_at": "2026-08-06T09:36:20.778132+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687ab02"
+    },
+    "id": "f4f3c173-8697-4de4-b020-19446bbd773a",
+    "student_id": "0f94e953-6308-4c33-80e5-93b072de951d",
+    "chain": "DUP",
+    "amount": 1125000.0,
+    "fee_type": "tuition",
+    "status": "partial",
+    "due_date": "2026-03-31",
+    "paid_amount": 1095000.0,
+    "created_at": "2026-03-26T07:49:06.336132+00:00",
+    "balance": 525000.0,
+    "updated_at": "2026-08-06T05:24:08.877835+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69ca4cbcb6ca7bf60abaa6a0"
+    },
+    "id": "2949f0d9-9338-47ee-96a7-0bbc7ff4f4d0",
+    "student_id": "cf6f7d6e-8440-4443-9fb8-44ecebc5915b",
+    "chain": "DUP",
+    "amount": 1975000.0,
+    "paid_amount": 1975000.0,
+    "created_at": "2026-03-30T10:13:16.607446+00:00",
+    "balance": 987500.0,
+    "status": "partial",
+    "updated_at": "2026-04-08T08:10:31.900948+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69ca507bb6ca7bf60abaa6ad"
+    },
+    "id": "c9ed27be-25ff-4052-bd93-8f404d07d94d",
+    "student_id": "4d6dbe92-2458-4e7a-9b69-54585a515222",
+    "chain": "DUP",
+    "amount": 1975000.0,
+    "paid_amount": 1975000.0,
+    "created_at": "2026-03-30T10:29:15.438288+00:00",
+    "balance": 0.0,
+    "status": "paid",
+    "updated_at": "2026-08-06T10:05:56.889280+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69cb6f05dc03951ad7dca352"
+    },
+    "id": "05974fbe-9b18-40c5-b24c-6fb7be0b4739",
+    "student_id": "0ab9780e-e046-4134-ba8c-c5a544883428",
+    "chain": "DUP",
+    "amount": 1975000.0,
+    "paid_amount": 1975000.0,
+    "created_at": "2026-03-31T06:51:49.978730+00:00",
+    "balance": 975000.0,
+    "status": "partial",
+    "updated_at": "2026-04-08T10:22:13.599365+00:00",
+    "updated_by": null,
+    "receipt_updated_at": "2026-06-22T10:55:46.669203+00:00",
+    "receipt_updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69cb6f42dc03951ad7dca354"
+    },
+    "id": "64cbb46d-d49d-4708-916f-904d54499e11",
+    "student_id": "8119e4ee-30d6-4a3c-a3ab-54571524afdf",
+    "chain": "DUP",
+    "amount": 1975000.0,
+    "paid_amount": 1975000.0,
+    "created_at": "2026-03-31T06:52:50.379091+00:00",
+    "balance": 975000.0,
+    "status": "partial",
+    "updated_at": "2026-04-08T10:01:07.623285+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69cb6f83dc03951ad7dca356"
+    },
+    "id": "cda80e59-2dc6-498d-93c5-df60774a2f91",
+    "student_id": "dccbec5d-de20-44e0-9291-f73a8546e5d9",
+    "chain": "DUP",
+    "amount": 1575000.0,
+    "paid_amount": 1575000.0,
+    "created_at": "2026-03-31T06:53:55.145449+00:00",
+    "balance": 787500.0,
+    "status": "partial",
+    "updated_at": "2026-04-08T08:16:14.180190+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69cb7186dc03951ad7dca35c"
+    },
+    "id": "5b413168-e58b-4dee-a5d2-86d7bca5541b",
+    "student_id": "dca14542-dc74-45a7-97c9-a8d1a012a662",
+    "chain": "DUP",
+    "amount": 1975000.0,
+    "paid_amount": 1975000.0,
+    "created_at": "2026-03-31T07:02:30.833459+00:00",
+    "balance": 988000.0,
+    "status": "partial",
+    "updated_at": "2026-04-08T10:07:39.910451+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69cb7882d760eb6b5f391812"
+    },
+    "id": "a9685bfc-1eda-47fc-bbd5-f1e8b2378f4e",
+    "student_id": "5070fc4d-aa9d-4c9c-b277-15cae1b47be3",
+    "chain": "DUP",
+    "amount": 1975000.0,
+    "paid_amount": 1975000.0,
+    "created_at": "2026-03-31T07:32:18.969173+00:00",
+    "balance": 987500.0,
+    "status": "partial",
+    "updated_at": "2026-07-30T06:41:16.822298+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69ccb30d2d34d0ee0bc39fd6"
+    },
+    "id": "9d76c6ab-0600-4161-bd23-54fe42970a41",
+    "student_id": "65e5e502-0e2a-4989-a3ca-2371aa8f39ac",
+    "chain": "DUP",
+    "amount": 1515000.0,
+    "paid_amount": 970000.0,
+    "created_at": "2026-04-01T05:54:21.653226+00:00",
+    "balance": 909737.0,
+    "status": "partial",
+    "updated_at": "2026-04-08T10:00:44.093754+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69ccb3302d34d0ee0bc39fd8"
+    },
+    "id": "70391aaa-4e72-4cde-a169-8bf5f1473ea8",
+    "student_id": "35978084-c446-4809-b788-6b6e850122c6",
+    "chain": "DUP",
+    "amount": 1515000.0,
+    "paid_amount": 1180000.0,
+    "created_at": "2026-04-01T05:54:56.729451+00:00",
+    "balance": 909737.0,
+    "status": "partial",
+    "updated_at": "2026-04-08T08:10:02.578338+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69ccb3802d34d0ee0bc39fdc"
+    },
+    "id": "14e319c5-b351-4d64-8ee0-30ff9332a891",
+    "student_id": "da45a32d-8ba7-4599-ae67-f6fc114ad2f8",
+    "chain": "DUP",
+    "amount": 1515000.0,
+    "paid_amount": 1180000.0,
+    "created_at": "2026-04-01T05:56:16.147892+00:00",
+    "balance": 909737.0,
+    "status": "partial",
+    "updated_at": "2026-04-08T07:59:52.641385+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69ccb3f52d34d0ee0bc39fe0"
+    },
+    "id": "d6309027-2b14-4ede-8f4a-08acba7b0f0d",
+    "student_id": "1bfccad7-77c7-4ce4-845a-226f0aa9322c",
+    "chain": "DUP",
+    "amount": 1515000.0,
+    "paid_amount": 1180000.0,
+    "created_at": "2026-04-01T05:58:13.900972+00:00",
+    "balance": 790000.0,
+    "status": "partial",
+    "updated_at": "2026-07-30T10:30:44.425138+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69e721b9429fe649a460e5f1"
+    },
+    "id": "bc7932eb-d369-420f-84b0-a5499e4dcb93",
+    "student_id": "a1dd87f0-2184-4507-9265-e0de9aa00e6d",
+    "chain": "DUP",
+    "amount": 1975000.0,
+    "paid_amount": 1500000.0,
+    "created_at": "2026-04-21T07:05:29.064872+00:00",
+    "balance": 975000.0,
+    "status": "partial",
+    "updated_at": "2026-04-21T07:05:52.499480+00:00",
+    "updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69ef10ee510cff236717c0dc"
+    },
+    "id": "c1a787ab-c067-4677-9388-f0db97720a7b",
+    "student_id": "e2319dce-fd8e-4e78-9680-149126f82009",
+    "chain": "DUP",
+    "amount": 1975000.0,
+    "paid_amount": 1490000.0,
+    "created_at": "2026-04-27T07:31:58.288100+00:00",
+    "balance": 985000.0,
+    "status": "partial",
+    "updated_at": "2026-04-27T07:32:10.189328+00:00",
+    "updated_by": null,
+    "receipt_updated_at": "2026-06-22T07:54:45.008613+00:00",
+    "receipt_updated_by": null
+  }
+]

@@ -14,6 +14,30 @@ import LoadingSpinner from '../components/LoadingSpinner';
 const SCHOOL_PREFIXES = ['DUP', 'DLP', 'LALE', 'OLGUN'];
 const GENDERS = ['MALE', 'FEMALE', 'OTHER'];
 
+// Fixed academic-year range for the year filter (newest first), matching the
+// Financial Report dashboard. '' = all years (no filter).
+const YEAR_OPTIONS = Array.from({ length: 10 }, (_, i) => String(2035 - i));
+
+// Extract the admission year from a student record. Prefers the year embedded
+// in the admission_no (e.g. "DUP/STU0083/2016" -> "2016"), falling back to the
+// year of created_at / admission_date when the admission_no has no year.
+const getStudentYear = (student) => {
+  const admNo = student?.admission_no || '';
+  const m = admNo.match(/\/(\d{4})$/);
+  if (m) return m[1];
+  const dateStr = student?.admission_date || student?.created_at || '';
+  const y = dateStr ? String(dateStr).slice(0, 4) : '';
+  return /^\d{4}$/.test(y) ? y : '';
+};
+
+// Academic-year selector: show students admitted in the selected academic
+// year (the intake for that year). '' = all years. Students with no parseable
+// admission year are only shown when no year is selected.
+const isEnrolledInAcademicYear = (student, academicYear) => {
+  if (!academicYear) return true;
+  return getStudentYear(student) === academicYear;
+};
+
 // Roles that can register students - ONLY Secretary and Principal
 const ROLES_CAN_REGISTER_STUDENTS = ['principal', 'secretary'];
 // Roles that can edit/delete students - ONLY Secretary and Principal
@@ -28,6 +52,7 @@ function Students() {
   const [searchTerm, setSearchTerm] = useState('');
   const [classFilter, setClassFilter] = useState('');
   const [chainFilter, setChainFilter] = useState('');
+  const [yearFilter, setYearFilter] = useState('');
   const [classes, setClasses] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const PAGE_SIZE = 20;
@@ -228,7 +253,8 @@ function Students() {
       student.admission_no?.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesClass = !classFilter || student.class_name === classFilter;
     const matchesChain = !chainFilter || student.chain === chainFilter;
-    return matchesSearch && matchesClass && matchesChain;
+    const matchesYear = isEnrolledInAcademicYear(student, yearFilter);
+    return matchesSearch && matchesClass && matchesChain && matchesYear;
   });
 
   // Pagination: 20 records per page
@@ -239,7 +265,7 @@ function Students() {
   // Reset to page 1 whenever the filter/search results change
   useEffect(() => {
     setCurrentPage(1);
-  }, [searchTerm, classFilter, chainFilter]);
+  }, [searchTerm, classFilter, chainFilter, yearFilter]);
 
   const filteredClasses = chainFilter 
     ? classes.filter(c => c.chain === chainFilter)
@@ -405,12 +431,16 @@ function Students() {
     }
   };
 
-  // Stats
-  const activeStudents = students.filter(s => !['graduated', 'left'].includes((s.status || '').toLowerCase()));
+  // Stats — respect the academic-year filter so the summary cards match the
+  // table (students admitted in the selected year or earlier are enrolled).
+  const yearScopedStudents = yearFilter
+    ? students.filter(s => isEnrolledInAcademicYear(s, yearFilter))
+    : students;
+  const activeStudents = yearScopedStudents.filter(s => !['graduated', 'left'].includes((s.status || '').toLowerCase()));
   const totalCount = activeStudents.length;
   const boysCount = activeStudents.filter(s => ['m', 'male'].includes(s.gender?.toLowerCase())).length;
   const girlsCount = activeStudents.filter(s => ['f', 'female'].includes(s.gender?.toLowerCase())).length;
-  const schoolsCount = new Set(students.map(s => s.chain).filter(Boolean)).size;
+  const schoolsCount = new Set(yearScopedStudents.map(s => s.chain).filter(Boolean)).size;
 
   const avatarColors = [
     'linear-gradient(135deg, #10b981, #059669)',
@@ -876,6 +906,16 @@ function Students() {
               <option value="">All</option>
               {filteredClasses.map((cls, index) => (
                 <option key={getClassKey(cls, index)} value={cls.name}>{cls.name}</option>
+              ))}
+            </select>
+          </div>
+
+          <div className="filter-group">
+            <span className="filter-label">Year</span>
+            <select value={yearFilter} onChange={(e) => setYearFilter(e.target.value)} data-testid="year-filter">
+              <option value="">All</option>
+              {YEAR_OPTIONS.map(year => (
+                <option key={year} value={year}>{year}</option>
               ))}
             </select>
           </div>

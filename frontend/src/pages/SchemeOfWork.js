@@ -1,12 +1,27 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { API_URL } from '../config/api';
+import { apiClient } from '../services/authService';
 import './Forms.css';
 import { staffService } from '../services/staffService';
 import { useToast } from '../components/Common/Toast';
 
+// localStorage key used to persist an in-progress scheme draft so that
+// switching tabs, navigating away, or logging out does not lose the work.
+// The draft is ALSO synced to the backend (tied to the logged-in user) so it
+// survives logout, a cleared browser, or switching devices.
+const DRAFT_KEY = 'iheza_scheme_of_work_draft';
+const DRAFT_ENDPOINT = '/scheme-drafts/current';
+
 const SchemeOfWork = ({ onSave }) => {
   const [teachers, setTeachers] = useState([]);
   const [teacherId, setTeacherId] = useState("");
+  const [draftStatus, setDraftStatus] = useState(''); // '', 'saving', 'saved'
+  const saveTimerRef = useRef(null);
+  const formDataRef = useRef(null);
+  const teacherIdRef = useRef("");
+  const isFirstRender = useRef(true);
+  const { addToast } = useToast();
+
   // Create row structure based on format
   const createEmptyRow = (format) => {
     if (format === 'zanzibar') {
@@ -42,7 +57,24 @@ const SchemeOfWork = ({ onSave }) => {
     }
   };
 
-  const [formData, setFormData] = useState({
+  // Read any previously saved draft synchronously so the very first render
+  // already shows the restored data (no race with the save effect).
+  const loadInitialDraft = () => {
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.formData && Array.isArray(parsed.formData.rows)) {
+        return parsed;
+      }
+    } catch (err) {
+      console.error('Failed to read scheme draft:', err);
+    }
+    return null;
+  };
+  const initialDraft = loadInitialDraft();
+
+  const [formData, setFormData] = useState(() => initialDraft?.formData || {
     school: '',
     teacher: '',
     subject: '',
@@ -52,6 +84,7 @@ const SchemeOfWork = ({ onSave }) => {
     format: 'tanzania', // 'tanzania' or 'zanzibar'
     rows: Array(10).fill().map(() => createEmptyRow('tanzania'))
   });
+
 
   // Load teachers for dropdown on mount
   useEffect(() => {
@@ -69,7 +102,154 @@ const SchemeOfWork = ({ onSave }) => {
     loadTeachers();
   }, []);
 
+  // Keep refs in sync so the unmount/beforeunload handlers always have the
+  // latest values without needing to be re-registered on every keystroke.
+  useEffect(() => {
+    formDataRef.current = formData;
+  }, [formData]);
+
+  useEffect(() => {
+    teacherIdRef.current = teacherId;
+  }, [teacherId]);
+
+  // Persist the current draft to localStorage (instant) AND to the backend
+  // (tied to the logged-in user) so it survives logout / device changes.
+  const persistDraft = useCallback(() => {
+    const data = formDataRef.current;
+    if (!data) return;
+    const payload = {
+      formData: data,
+      teacherId: teacherIdRef.current,
+      savedAt: new Date().toISOString()
+    };
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
+    } catch (err) {
+      console.error('Failed to auto-save scheme draft locally:', err);
+    }
+    // Fire-and-forget backend sync. Failures are non-fatal because the
+    // localStorage copy already protects against navigation/logout.
+    apiClient.put(DRAFT_ENDPOINT, {
+      formData: data,
+      teacherId: teacherIdRef.current
+    }).catch((err) => {
+      console.error('Failed to sync scheme draft to server:', err?.message || err);
+    });
+  }, []);
+
+  // Restore the teacher selection / status indicator from the draft that was
+  // already loaded synchronously into formData above.
+  useEffect(() => {
+    if (initialDraft) {
+      if (initialDraft.teacherId) setTeacherId(initialDraft.teacherId);
+      setDraftStatus('saved');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // On mount, pull the draft saved on the server for this user. This is what
+  // makes the scheme survive a logout / login or a different device where
+  // localStorage is empty. The server copy is only applied when it is newer
+  // than (or there is no) local copy, so we never clobber fresher local edits.
+  useEffect(() => {
+    let cancelled = false;
+    const fetchServerDraft = async () => {
+      try {
+        const res = await apiClient.get(DRAFT_ENDPOINT);
+        const serverDraft = res?.data?.draft;
+        if (cancelled || !serverDraft || !serverDraft.formData) return;
+        if (!Array.isArray(serverDraft.formData.rows)) return;
+
+        const localSavedAt = initialDraft?.savedAt
+          ? new Date(initialDraft.savedAt).getTime()
+          : 0;
+        const serverSavedAt = serverDraft.updated_at
+          ? new Date(serverDraft.updated_at).getTime()
+          : 0;
+
+        // Only adopt the server draft if it is at least as new as the local one.
+        if (serverSavedAt >= localSavedAt) {
+          setFormData(serverDraft.formData);
+          if (serverDraft.teacherId) setTeacherId(serverDraft.teacherId);
+          setDraftStatus('saved');
+          // Mirror it locally so the next render is instant.
+          try {
+            localStorage.setItem(DRAFT_KEY, JSON.stringify({
+              formData: serverDraft.formData,
+              teacherId: serverDraft.teacherId || '',
+              savedAt: serverDraft.updated_at || new Date().toISOString()
+            }));
+          } catch (e) { /* ignore quota errors */ }
+        }
+      } catch (err) {
+        // Non-fatal: fall back to whatever localStorage had.
+        console.error('Failed to load scheme draft from server:', err?.message || err);
+      }
+    };
+    fetchServerDraft();
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+
+  // Debounced auto-save whenever the form changes.
+  useEffect(() => {
+    // Skip the very first render so we don't overwrite a stored draft
+    // with the empty initial state before it has been restored.
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    setDraftStatus('saving');
+    if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+    saveTimerRef.current = setTimeout(() => {
+      persistDraft();
+      setDraftStatus('saved');
+    }, 600);
+    return () => {
+      if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+    };
+  }, [formData, teacherId, persistDraft]);
+
+  // Save immediately when the component unmounts (e.g. switching tabs in
+  // Academic Hub) and when the page is being closed / user logs out.
+  useEffect(() => {
+    const handleBeforeUnload = () => persistDraft();
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+      if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+      persistDraft();
+    };
+  }, [persistDraft]);
+
+  const clearDraft = () => {
+    try {
+      localStorage.removeItem(DRAFT_KEY);
+    } catch (err) {
+      console.error('Failed to clear scheme draft:', err);
+    }
+    // Also remove the server-side copy so it doesn't come back on reload.
+    apiClient.delete(DRAFT_ENDPOINT).catch((err) => {
+      console.error('Failed to clear server scheme draft:', err?.message || err);
+    });
+    setFormData({
+      school: '',
+      teacher: '',
+      subject: '',
+      year: 2026,
+      term: '',
+      class: '',
+      format: 'tanzania',
+      rows: Array(10).fill().map(() => createEmptyRow('tanzania'))
+    });
+    setTeacherId('');
+    setDraftStatus('');
+    addToast('Draft cleared.', 'success');
+  };
+
   const autoResize = (textarea) => {
+
     if (textarea && textarea.tagName === 'TEXTAREA' && textarea.style) {
       textarea.style.height = 'auto';
       textarea.style.height = Math.max(textarea.scrollHeight, 60) + 'px';
@@ -359,9 +539,8 @@ const SchemeOfWork = ({ onSave }) => {
     }
   };
 
-  const { addToast } = useToast();
-
   const addRow = () => {
+
     setFormData({
       ...formData,
       rows: [
@@ -934,8 +1113,25 @@ const SchemeOfWork = ({ onSave }) => {
           <button onClick={printScheme} className="action-btn print-btn">
             Print
           </button>
+          <button onClick={clearDraft} className="action-btn clear-btn" type="button">
+            Clear Draft
+          </button>
+          {draftStatus && (
+            <span
+              className="draft-status"
+              style={{
+                alignSelf: 'center',
+                fontSize: '0.85rem',
+                color: draftStatus === 'saved' ? '#16a34a' : '#64748b',
+                fontWeight: 600
+              }}
+            >
+              {draftStatus === 'saving' ? 'Saving draft…' : '✓ Draft auto-saved'}
+            </span>
+          )}
         </div>
       </div>
+
     </div>
   );
 };

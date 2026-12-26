@@ -1,0 +1,1586 @@
+[
+  {
+    "_id": {
+      "$oid": "6a8f6cb6f872e81afe26bf4e"
+    },
+    "id": "e34a2dbb-3534-442d-b027-d53a4f10afe5",
+    "student_id": "14040897-9a07-42c3-b63a-a60b2a58c8ce",
+    "balance": 990000.0,
+    "total_fees": 1975000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb6f872e81afe26bf4f"
+    },
+    "id": "394eb37b-4327-41a6-9b12-ae649e9c3662",
+    "student_id": "5c17727f-1ad8-4908-97cb-9fb3a0973d45",
+    "balance": 545000.0,
+    "total_fees": 1515000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb7f872e81afe26bf50"
+    },
+    "id": "f30655df-e358-40b3-b097-d27bdbc3f870",
+    "student_id": "9d03e17e-2317-47cc-aed0-bab4e333bd74",
+    "balance": 395000.0,
+    "total_fees": 1575000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb7f872e81afe26bf51"
+    },
+    "id": "5b05ea2d-5b1d-4adf-8d31-ed5a34a44639",
+    "student_id": "85349398-0860-4df0-81a2-7fe5205652eb",
+    "balance": 545000.0,
+    "total_fees": 1515000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb7f872e81afe26bf52"
+    },
+    "id": "7ff4775e-cbf2-42bc-81ee-569d0249faee",
+    "student_id": "c04a7164-38bf-471e-89d1-8d38e1b98df9",
+    "balance": 545000.0,
+    "total_fees": 1515000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb7f872e81afe26bf53"
+    },
+    "id": "ad23a24a-ab68-4cd5-b9b5-63e8f5993e22",
+    "student_id": "ebf7e8ed-2cdd-473c-8547-5426c013628b",
+    "balance": 545000.0,
+    "total_fees": 1515000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb7f872e81afe26bf54"
+    },
+    "id": "0c91c554-ebe7-4441-86f7-5fe5e843b21f",
+    "student_id": "ed209479-2701-474c-9428-10f94e5183f7",
+    "balance": 545000.0,
+    "total_fees": 1515000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb7f872e81afe26bf55"
+    },
+    "id": "dba98d61-5f08-4628-86e9-baa09092b360",
+    "student_id": "82c86989-52dd-4598-8f41-ed8469592a60",
+    "balance": 245000.0,
+    "total_fees": 1125000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb7f872e81afe26bf56"
+    },
+    "id": "3d476a4f-1d9e-4eca-87df-d6676c2bc510",
+    "student_id": "d5834e1a-947d-4c9e-9200-8bc43abc149e",
+    "balance": 487500.0,
+    "total_fees": 1975000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb7f872e81afe26bf57"
+    },
+    "id": "e20c6799-56a6-4f58-8e6a-234aa5dc210f",
+    "student_id": "a1dd87f0-2184-4507-9265-e0de9aa00e6d",
+    "balance": 975000.0,
+    "total_fees": 1975000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb7f872e81afe26bf58"
+    },
+    "id": "d552679b-ea56-4f51-9c44-a841e26de257",
+    "student_id": "b40ed084-fbb7-4919-a6d1-b38f946b7ee3",
+    "balance": 545000.0,
+    "total_fees": 1515000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb7f872e81afe26bf59"
+    },
+    "id": "40b944b9-0cc8-438e-93af-e752e930edb4",
+    "student_id": "8f3c34fa-0212-42a2-8af7-6cf77bd34cdf",
+    "balance": 545000.0,
+    "total_fees": 1515000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb7f872e81afe26bf5a"
+    },
+    "id": "0eb447ec-610d-45c8-903e-50de3a6f1a0b",
+    "student_id": "da45a32d-8ba7-4599-ae67-f6fc114ad2f8",
+    "balance": 545000.0,
+    "total_fees": 1515000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb7f872e81afe26bf5b"
+    },
+    "id": "88e07244-479b-4c2b-9b11-8352aa21c8c8",
+    "student_id": "c9907db3-2d6a-421a-98db-6f0b1be23870",
+    "balance": 575000.0,
+    "total_fees": 1975000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb7f872e81afe26bf5c"
+    },
+    "id": "e13ef0ed-6be9-44f0-ac5b-57b9ce98647f",
+    "student_id": "f026f69c-ed3d-40b4-add7-cee38ba783c0",
+    "balance": 545000.0,
+    "total_fees": 1515000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb8f872e81afe26bf5d"
+    },
+    "id": "7ec56fdd-7f36-4207-bfec-9151ed17f0f6",
+    "student_id": "65e5e502-0e2a-4989-a3ca-2371aa8f39ac",
+    "balance": 545000.0,
+    "total_fees": 1515000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb8f872e81afe26bf5e"
+    },
+    "id": "b9610cfd-371b-4c2d-944e-0dc8cb94ddb8",
+    "student_id": "3ab07f1b-bb71-4248-b2fb-87374d1176e6",
+    "balance": 605000.0,
+    "total_fees": 1575000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb8f872e81afe26bf5f"
+    },
+    "id": "7b645234-e232-41b0-abfd-88f03e787a32",
+    "student_id": "3445fc11-ea35-4ccd-a5d2-459f35a07c12",
+    "balance": 545000.0,
+    "total_fees": 1515000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb8f872e81afe26bf60"
+    },
+    "id": "83c128c7-a6cd-49c3-9810-e5f01e1a66b8",
+    "student_id": "dca14542-dc74-45a7-97c9-a8d1a012a662",
+    "balance": 738000.0,
+    "total_fees": 1975000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb8f872e81afe26bf61"
+    },
+    "id": "4c179c78-de9c-46b9-aaf3-61c7a29f6321",
+    "student_id": "35978084-c446-4809-b788-6b6e850122c6",
+    "balance": 545000.0,
+    "total_fees": 1515000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb8f872e81afe26bf62"
+    },
+    "id": "323aecd5-43a1-4ad5-af2b-56dc774de548",
+    "student_id": "501a1297-4c4b-4e27-a093-050d770d98fb",
+    "balance": 1175000.0,
+    "total_fees": 1975000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb8f872e81afe26bf63"
+    },
+    "id": "6d932b46-a30b-46b1-a20b-fa208f858fe1",
+    "student_id": "1bfccad7-77c7-4ce4-845a-226f0aa9322c",
+    "balance": 545000.0,
+    "total_fees": 1515000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb8f872e81afe26bf64"
+    },
+    "id": "2a49f00b-1ada-4a5a-980e-ea79dc09f491",
+    "student_id": "5070fc4d-aa9d-4c9c-b277-15cae1b47be3",
+    "balance": 437500.0,
+    "total_fees": 1975000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb8f872e81afe26bf65"
+    },
+    "id": "b0e1877a-2674-4233-8dca-6b40b6d051d9",
+    "student_id": "842407ff-8ad8-4a9c-a871-824182bbfebf",
+    "balance": 487500.0,
+    "total_fees": 1975000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb8f872e81afe26bf66"
+    },
+    "id": "0ad27965-fee6-4185-bd72-29f9463b96b3",
+    "student_id": "e2319dce-fd8e-4e78-9680-149126f82009",
+    "balance": 485000.0,
+    "total_fees": 1975000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb8f872e81afe26bf67"
+    },
+    "id": "480ffa2e-6e8f-4232-81aa-7c26d231348f",
+    "student_id": "bc80e1e5-55e3-4bf7-882d-5dbfc89bbfa2",
+    "balance": 810000.0,
+    "total_fees": 1975000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb8f872e81afe26bf68"
+    },
+    "id": "deec90d0-c7d9-4c42-b235-fe3ae6b14326",
+    "student_id": "e5c0e201-8e7f-44fa-a818-66c2d6e3d5e6",
+    "balance": 1005000.0,
+    "total_fees": 1975000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb8f872e81afe26bf69"
+    },
+    "id": "ac78988f-a060-41e2-b642-8ffad357d980",
+    "student_id": "8008d50a-95a0-4cf5-bdcb-af061ecd7da4",
+    "balance": 475000.0,
+    "total_fees": 1975000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb8f872e81afe26bf6a"
+    },
+    "id": "a176b527-d74c-4e10-88f0-e9ee5b4a5e78",
+    "student_id": "68ad5d73-241d-494e-bbba-c7db18025ce9",
+    "balance": 975000.0,
+    "total_fees": 1975000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb8f872e81afe26bf6b"
+    },
+    "id": "301a82c1-d3eb-4f00-9747-2f9943842eca",
+    "student_id": "e1281d42-7bad-44e5-88c1-f758635a2465",
+    "balance": 905000.0,
+    "total_fees": 1975000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb8f872e81afe26bf6c"
+    },
+    "id": "f02f739e-4f2e-4c5e-8b3e-3e3e8b0b3426",
+    "student_id": "f6502e7d-3834-4b71-829a-6b8bf9b6bb81",
+    "balance": 545000.0,
+    "total_fees": 1515000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb8f872e81afe26bf6d"
+    },
+    "id": "ba53ff44-5c8e-440a-a847-f286a199d243",
+    "student_id": "73dec443-240c-4364-8c32-d8d25106dc07",
+    "balance": 575000.0,
+    "total_fees": 1575000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cb8f872e81afe26bf6e"
+    },
+    "id": "1cfb32c2-6fe9-45a7-9a58-abbffa9396bb",
+    "student_id": "c94f2ef7-44d6-425c-9b5a-d8bd1049892a",
+    "balance": 537500.0,
+    "total_fees": 1975000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cbbf872e81afe26bf6f"
+    },
+    "id": "cadb54f4-c650-4b5b-9ead-5f688145461f",
+    "student_id": "66efb712-961a-4aa6-931a-bdcbb1f66393",
+    "balance": 695000.0,
+    "total_fees": 1515000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cbbf872e81afe26bf70"
+    },
+    "id": "a9144768-31d7-467c-9671-6490f4d7e27d",
+    "student_id": "ff67cb3e-f798-4234-a2a2-231e42659259",
+    "balance": 545000.0,
+    "total_fees": 1515000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cbbf872e81afe26bf71"
+    },
+    "id": "f3a39efa-f626-46de-afac-f360dc77a6e9",
+    "student_id": "3330d034-5a24-41a5-a00c-3a5a9de98428",
+    "balance": 575000.0,
+    "total_fees": 1575000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cbbf872e81afe26bf72"
+    },
+    "id": "f8939fa8-f6c9-417a-990c-cfb473ca0a0c",
+    "student_id": "3da9a244-38d7-419e-8ae0-8b8543ecc538",
+    "balance": 875000.0,
+    "total_fees": 1975000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cbbf872e81afe26bf73"
+    },
+    "id": "f04b681c-a1d1-46fb-be65-78bf14b6921b",
+    "student_id": "0e626a1d-eedb-4134-b3c4-9d55bf7bc75a",
+    "balance": 395000.0,
+    "total_fees": 1575000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cbbf872e81afe26bf74"
+    },
+    "id": "e291cf18-11ea-483f-88d6-855af6101010",
+    "student_id": "e004473b-0222-47bb-9e99-fca02e64c261",
+    "balance": 875000.0,
+    "total_fees": 1975000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cbbf872e81afe26bf75"
+    },
+    "id": "ea463684-2a3a-4949-9a6c-2f0b0a6d8c23",
+    "student_id": "167e4862-2ab0-461c-84dc-39e886242021",
+    "balance": 475000.0,
+    "total_fees": 1975000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cbcf872e81afe26bf76"
+    },
+    "id": "d0be99f7-5aac-42c4-afee-de1224bd6f64",
+    "student_id": "36c74797-2a3a-4aee-9de7-2742f2b40f49",
+    "balance": 475000.0,
+    "total_fees": 1975000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cbcf872e81afe26bf77"
+    },
+    "id": "ebcea57b-f0c0-42a4-ab9f-5e8720d1efb1",
+    "student_id": "36f1696b-8222-42c4-8af2-0044077289f6",
+    "balance": 875000.0,
+    "total_fees": 1975000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cbcf872e81afe26bf78"
+    },
+    "id": "b71f6809-7fef-4632-9266-881f06941974",
+    "student_id": "cc406ed6-adf7-4440-bbbc-cb9c886e32dc",
+    "balance": 387500.0,
+    "total_fees": 1735000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cbdf872e81afe26bf79"
+    },
+    "id": "9c371678-8959-45f4-9980-b7e21058cd9b",
+    "student_id": "1a7ffd58-f8b7-44d7-9f0f-90fb6028a19f",
+    "balance": 545000.0,
+    "total_fees": 1515000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cbdf872e81afe26bf7a"
+    },
+    "id": "e667d40e-47d7-4ecd-885e-4edbf7750034",
+    "student_id": "7cde9123-698c-48bc-8687-8bcfcc9b8d61",
+    "balance": 855000.0,
+    "total_fees": 1575000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cbdf872e81afe26bf7b"
+    },
+    "id": "f5eee936-19d3-476f-ac2e-44997f07896c",
+    "student_id": "721cc2ef-2d11-4312-a19f-c896dfd2e313",
+    "balance": 475000.0,
+    "total_fees": 1975000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cbef872e81afe26bf7c"
+    },
+    "id": "dc3baaf3-8ec2-4b4c-9698-7eeb8d4ddc66",
+    "student_id": "627dbdca-c35a-4e3e-8ad7-651e193a4df8",
+    "balance": 445000.0,
+    "total_fees": 1445000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cbef872e81afe26bf7d"
+    },
+    "id": "7c3d035c-a55b-496e-ac3a-e1f4ecbab24b",
+    "student_id": "6c712c1d-92d8-4d88-804e-9cb53f62f762",
+    "balance": 570000.0,
+    "total_fees": 1870000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cbef872e81afe26bf7e"
+    },
+    "id": "fa85a2ec-449a-47fb-a221-574bf6949f8e",
+    "student_id": "26c6603c-95c8-4123-a78c-781a77fe4111",
+    "balance": 445000.0,
+    "total_fees": 1445000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cbff872e81afe26bf7f"
+    },
+    "id": "3cb2e8c1-df12-4835-8817-0ce16a4d52be",
+    "student_id": "865fe76f-4142-4de9-8189-badca0929c6a",
+    "balance": 400000.0,
+    "total_fees": 1870000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cbff872e81afe26bf80"
+    },
+    "id": "729414ea-c4e5-4ccd-a320-29c04524a99e",
+    "student_id": "0a255951-b3a8-40d2-9221-38da5cefa079",
+    "balance": 935000.0,
+    "total_fees": 1870000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cbff872e81afe26bf81"
+    },
+    "id": "3f4cc6f5-ec40-4e2a-89b4-225a019a6b4b",
+    "student_id": "ef87bb33-73e0-4eb9-8f04-5ff6c87f4913",
+    "balance": 995000.0,
+    "total_fees": 1870000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cc0f872e81afe26bf82"
+    },
+    "id": "904b5939-f7fe-4235-820b-33a0a3febd72",
+    "student_id": "faadd45f-7616-43c1-b7b9-09b6a5a312cc",
+    "balance": 495000.0,
+    "total_fees": 1020000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cc0f872e81afe26bf83"
+    },
+    "id": "3c4276bb-680c-4abd-972b-fe41adf0aa3a",
+    "student_id": "4c344554-e6c1-4658-89be-626f3439041d",
+    "balance": 1075000.0,
+    "total_fees": 1975000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cc0f872e81afe26bf84"
+    },
+    "id": "d2732dde-2c5c-4bd4-bd62-00c83a03b734",
+    "student_id": "281e5bd5-8983-47e0-bf30-8f3e417cacd1",
+    "balance": 1275000,
+    "total_fees": 1975000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cc0f872e81afe26bf85"
+    },
+    "id": "25f95caf-5a29-4940-b83e-c112309513de",
+    "student_id": "5b3e6640-ae05-4932-9dab-18f31856e42c",
+    "balance": 587500,
+    "total_fees": 1575000,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cc0f872e81afe26bf86"
+    },
+    "id": "836dc592-04fd-40dd-8387-99c8d7e5686a",
+    "student_id": "ec43196d-1ec7-4f33-899c-8f203bae52b7",
+    "balance": 650000.0,
+    "total_fees": 1445000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cc2f872e81afe26bf87"
+    },
+    "id": "cc1cbb45-a3d2-4799-a134-b1d88b8383a2",
+    "student_id": "ec3514d0-26c8-42ae-bd0f-3dc342a72fb7",
+    "balance": 870000.0,
+    "total_fees": 1870000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cc2f872e81afe26bf88"
+    },
+    "id": "578c7562-8b9d-49b9-b1a0-011a1ef53856",
+    "student_id": "38e3181f-e9e0-410b-b9ab-173e0554a8db",
+    "balance": 810000.0,
+    "total_fees": 1870000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cc3f872e81afe26bf89"
+    },
+    "id": "b445683f-2806-414b-92e6-a440b0f28e5d",
+    "student_id": "267133e3-4bd6-4b07-bc47-ab82aeb9291b",
+    "balance": 995000.0,
+    "total_fees": 1870000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cc3f872e81afe26bf8a"
+    },
+    "id": "40a1e27d-b66c-4398-92e2-d51c85c10dc7",
+    "student_id": "f000c6f1-e487-4467-bbd5-ac50fd077338",
+    "balance": 570000.0,
+    "total_fees": 1870000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cc4f872e81afe26bf8b"
+    },
+    "id": "617f3101-ed7c-48ff-a7e9-29a46a59e42a",
+    "student_id": "820c3a66-59c4-4007-82b7-83a66d17c113",
+    "balance": 870000.0,
+    "total_fees": 1870000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cc4f872e81afe26bf8c"
+    },
+    "id": "dacad77e-1eac-46d7-bb05-edded957cd96",
+    "student_id": "a031708c-51d6-4d3b-adf0-84fa487a2666",
+    "balance": 935000.0,
+    "total_fees": 1870000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cc5f872e81afe26bf8d"
+    },
+    "id": "41ab32d0-d5cd-4940-9828-23fd9500cfb4",
+    "student_id": "9c3a2caa-7488-4a01-b8c7-0705eab0f67d",
+    "balance": 545000.0,
+    "total_fees": 1870000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cc5f872e81afe26bf8e"
+    },
+    "id": "d96834e6-1197-419c-9cd0-2b1a421cfbdb",
+    "student_id": "d776e44e-6fea-4c99-aa05-b08b21db6c23",
+    "balance": 495000.0,
+    "total_fees": 1020000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cc7f872e81afe26bf8f"
+    },
+    "id": "588edc04-e77e-4972-8eef-61bc05d827d1",
+    "student_id": "c9f86981-74bc-47d4-a522-6fc69debb640",
+    "balance": 1250000.0,
+    "total_fees": 2040000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cc8f872e81afe26bf90"
+    },
+    "id": "18eca8b9-8f08-472b-8e45-94835bbd3b02",
+    "student_id": "930f2d5a-057c-4593-aa63-593b29127b80",
+    "balance": 685000.0,
+    "total_fees": 1870000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cccf872e81afe26bf91"
+    },
+    "id": "cfb70b13-3b11-48f0-b71e-36f31f0d055f",
+    "student_id": "ca0b1f4d-36af-41a2-b046-fe6c754c77ff",
+    "balance": 935000.0,
+    "total_fees": 1870000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6ccdf872e81afe26bf92"
+    },
+    "id": "206bd9bd-f2a1-41e2-bee6-7d2ff273c53b",
+    "student_id": "26c3549c-aa90-4b64-a832-717ca395dfcb",
+    "balance": 945000.0,
+    "total_fees": 1445000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cd2f872e81afe26bf93"
+    },
+    "id": "6b218e22-3382-4961-a5dd-7940f97f586e",
+    "student_id": "d45a3b0e-18e8-4271-954b-947d45828e48",
+    "balance": 855000.0,
+    "total_fees": 1870000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cd4f872e81afe26bf94"
+    },
+    "id": "f38d0ce6-8a1d-44d5-af3f-19b2b2c74d04",
+    "student_id": "65014a8e-0227-46d4-a40c-6a2d41cd6321",
+    "balance": 1230000.0,
+    "total_fees": 2040000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cd6f872e81afe26bf95"
+    },
+    "id": "4495f063-0d70-472a-8d67-02457d6beb02",
+    "student_id": "4998f8ca-3e7d-4bfe-994c-6205443d4f20",
+    "balance": 670000.0,
+    "total_fees": 1870000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cdff872e81afe26bf96"
+    },
+    "id": "f334b9d6-a989-4612-b4a6-334e86b01634",
+    "student_id": "37aee6dd-8da0-421a-886c-7b9bfba547ef",
+    "balance": 1145000.0,
+    "total_fees": 1445000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6ce1f872e81afe26bf97"
+    },
+    "id": "8070b3eb-ad09-48b1-9e69-5c8668c3fb23",
+    "student_id": "d44aaa8d-614d-400b-a861-78b94dc5de55",
+    "balance": 650000.0,
+    "total_fees": 1445000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6ce3f872e81afe26bf98"
+    },
+    "id": "95d2d30d-65b5-4340-af75-b988c46f86fa",
+    "student_id": "d027d540-86e4-4c6b-a83a-866404a60461",
+    "balance": 1220000.0,
+    "total_fees": 2040000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6ce5f872e81afe26bf99"
+    },
+    "id": "c2112117-7109-4edd-8a59-453039110bbb",
+    "student_id": "288e56e2-efe7-4be6-8331-c1f8fea18064",
+    "balance": 990000.0,
+    "total_fees": 1990000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6ce6f872e81afe26bf9a"
+    },
+    "id": "1de36ece-5e2e-4558-923e-d1875114fc8a",
+    "student_id": "22ba977b-ec3e-40c0-8bd2-17d958e14141",
+    "balance": 995000.0,
+    "total_fees": 1990000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6ceaf872e81afe26bf9b"
+    },
+    "id": "6e3bfc9c-90fe-4bc6-8e38-2ae2bc18a736",
+    "student_id": "47f03294-847b-4af5-b3c8-3afbd1aa63ed",
+    "balance": 595000.0,
+    "total_fees": 995000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6ceef872e81afe26bf9c"
+    },
+    "id": "2ab0b64d-038b-4e86-9c5b-17126903f9f4",
+    "student_id": "dd1cf98e-7d5c-45f7-aa9d-33c08d8daae5",
+    "balance": 715000.0,
+    "total_fees": 1990000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cf1f872e81afe26bf9d"
+    },
+    "id": "a4e439db-e46d-4d02-8652-aa7ab4d5f8c1",
+    "student_id": "6f18ea2e-2b6f-4359-8ecd-79a27e7f15d8",
+    "balance": 1185000.0,
+    "total_fees": 2040000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cf2f872e81afe26bf9e"
+    },
+    "id": "bef75913-6f85-4275-be5c-62e344d224ac",
+    "student_id": "13491d80-1fd7-4a84-bec0-4c44a8d4e525",
+    "balance": 790000.0,
+    "total_fees": 1990000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cf3f872e81afe26bf9f"
+    },
+    "id": "d4ca4664-ea74-468a-b0a9-73e96828ab3a",
+    "student_id": "0dd68b0a-92cc-409b-b281-abc92efd080f",
+    "balance": 990000.0,
+    "total_fees": 1990000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cf5f872e81afe26bfa0"
+    },
+    "id": "57e2858e-706c-4ffb-a5cd-006ad6d92121",
+    "student_id": "22cc1ad0-0165-4375-836b-348384df5a01",
+    "balance": 875000.0,
+    "total_fees": 1990000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cf6f872e81afe26bfa1"
+    },
+    "id": "a7c157b7-66ef-4b23-911f-197fddd327a6",
+    "student_id": "134cd316-d3cb-47fc-a2e7-e1854ab0b17f",
+    "balance": 865000.0,
+    "total_fees": 1990000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cf7f872e81afe26bfa2"
+    },
+    "id": "447cb7a2-ef17-4178-91bd-8edc8f686f25",
+    "student_id": "023e33e7-e54f-4f2a-8281-8eaf29e33819",
+    "balance": 565000.0,
+    "total_fees": 1565000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cf8f872e81afe26bfa3"
+    },
+    "id": "1c89636e-bae5-466c-8c94-f80cad390652",
+    "student_id": "f7221542-061a-40f5-98b0-bd162bcb7bf4",
+    "balance": 975000.0,
+    "total_fees": 1990000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6cfbf872e81afe26bfa4"
+    },
+    "id": "19d4ad07-3c55-4edb-bed0-885e36e28222",
+    "student_id": "6bb6aff3-330d-43d2-a573-491560e43ba3",
+    "balance": 1300000.0,
+    "total_fees": 2040000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d00f872e81afe26bfa5"
+    },
+    "id": "126ea4ad-80f9-4ab9-b48b-f6b53927734b",
+    "student_id": "df8a65ad-80e0-44d1-baf0-141b9716aaf2",
+    "balance": 880000.0,
+    "total_fees": 1990000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d01f872e81afe26bfa6"
+    },
+    "id": "568ff7fb-d50c-4582-9132-98b1aebfbc78",
+    "student_id": "76adceae-d1af-4318-842e-cb6cb7a6e676",
+    "balance": 875000.0,
+    "total_fees": 1990000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d02f872e81afe26bfa7"
+    },
+    "id": "05884832-041a-4c75-842b-4f2d573b2add",
+    "student_id": "1e1fef27-e842-41cf-b69a-3ec7847425df",
+    "balance": 990000.0,
+    "total_fees": 1990000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d04f872e81afe26bfa8"
+    },
+    "id": "d2b4db6e-204c-4850-917c-9f0c717cd774",
+    "student_id": "d6e95a50-409b-4200-9d92-6cc0a44a3087",
+    "balance": 740000.0,
+    "total_fees": 2040000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d05f872e81afe26bfa9"
+    },
+    "id": "79c6f292-9b2d-487f-8bc7-ef25562529a4",
+    "student_id": "534d4f77-f1fb-4225-8c45-44a6a46075f4",
+    "balance": 575000.0,
+    "total_fees": 1990000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d07f872e81afe26bfaa"
+    },
+    "id": "696e42e3-8556-4fc9-87b1-bc017fd65d02",
+    "student_id": "5281ccfd-7b8f-4906-9d46-eafd1bec5536",
+    "balance": 915000.0,
+    "total_fees": 1990000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d0af872e81afe26bfab"
+    },
+    "id": "c72fd45f-6a10-4bdd-9de3-cc6a2b99a416",
+    "student_id": "d0637089-cb70-4a80-af7c-2114e9c6403a",
+    "balance": 1530000.0,
+    "total_fees": 2040000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d0df872e81afe26bfac"
+    },
+    "id": "0bde7a30-5011-4539-890c-7d71dceff095",
+    "student_id": "79194597-654a-4b2b-804c-0fcc6decdd3d",
+    "balance": 595000.0,
+    "total_fees": 1990000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d0ef872e81afe26bfad"
+    },
+    "id": "5921dd19-a666-4377-91d9-da8611ebeba7",
+    "student_id": "f443d7d5-f34e-4748-aeeb-3b26486233e4",
+    "balance": 540000.0,
+    "total_fees": 1990000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d11f872e81afe26bfae"
+    },
+    "id": "a9f7e5fa-6ae8-4b08-b668-34a1fe9061eb",
+    "student_id": "b037da5d-225b-4912-857b-6cef141bcadd",
+    "balance": 790000.0,
+    "total_fees": 1990000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d15f872e81afe26bfb0"
+    },
+    "id": "a514a1d9-a469-4c82-a3f0-3ba24d62190e",
+    "student_id": "ffb5dba7-1c06-4856-80ff-7bbe7a172f3d",
+    "balance": 540000.0,
+    "total_fees": 1990000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d17f872e81afe26bfb1"
+    },
+    "id": "9e87772c-6a9a-4e5b-809c-fc70158a0c89",
+    "student_id": "baf27a4c-26d4-409d-be66-862ce4916f5f",
+    "balance": 1195000.0,
+    "total_fees": 1990000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d1df872e81afe26bfb2"
+    },
+    "id": "cd1f138c-8ec3-4fea-8367-2a2426ebc801",
+    "student_id": "e4a17793-28ec-49ed-bbd1-49a2dc326334",
+    "balance": 990000.0,
+    "total_fees": 1990000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d20f872e81afe26bfb3"
+    },
+    "id": "b98f3939-0853-4539-8d1a-c95b936e3a66",
+    "student_id": "f609b16a-5cb1-4946-a7d3-e2e8be7f2364",
+    "balance": 1170000.0,
+    "total_fees": 1870000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d26f872e81afe26bfb4"
+    },
+    "id": "93cab006-31e4-4eed-8559-a809a6cd59af",
+    "student_id": "85814fd6-3877-477c-95e3-6a7508b59389",
+    "balance": 1220000.0,
+    "total_fees": 2040000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d27f872e81afe26bfb5"
+    },
+    "id": "05c8d09b-26ff-4d64-ad1b-f33a6d333775",
+    "student_id": "72f155b1-d7e6-4763-aee5-3917cf541df0",
+    "balance": 435000.0,
+    "total_fees": 1870000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d28f872e81afe26bfb6"
+    },
+    "id": "970d2459-12a5-40df-a564-b6f840e5c8f7",
+    "student_id": "9dd7123d-b37d-428d-b211-5965cfb43fc3",
+    "balance": 770000.0,
+    "total_fees": 1870000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d2bf872e81afe26bfb7"
+    },
+    "id": "f8973719-1441-41ad-8c62-8ee5df07bb6e",
+    "student_id": "86bd8ea2-79ae-4025-ad7f-5b38bdf1f008",
+    "balance": 875000.0,
+    "total_fees": 1870000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d2ef872e81afe26bfb8"
+    },
+    "id": "e9392993-9e30-4ad2-b8df-401e8d9b355c",
+    "student_id": "e1b93260-bfdd-49b9-915d-d3dc9f8c7412",
+    "balance": 450000.0,
+    "total_fees": 1020000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d33f872e81afe26bfb9"
+    },
+    "id": "02da98ab-6447-4417-8102-1d32e621d257",
+    "student_id": "27ff5812-3330-448e-b231-a0f022d97530",
+    "balance": 935000.0,
+    "total_fees": 1870000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d3bf872e81afe26bfba"
+    },
+    "id": "27dc1590-8b69-48d6-b233-9179e8b1b565",
+    "student_id": "9b412bbf-56de-47b0-9cb9-a645fe0556d9",
+    "balance": 900000.0,
+    "total_fees": 1870000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d3ef872e81afe26bfbb"
+    },
+    "id": "dbcfb22e-2f74-4222-8ee1-d486279d98ee",
+    "student_id": "635a9289-00d6-404f-a7d6-58133c2ca8df",
+    "balance": 875000.0,
+    "total_fees": 1870000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d48f872e81afe26bfbc"
+    },
+    "id": "98df4b0d-c646-49ea-ad8d-0b962c9fd92d",
+    "student_id": "177ba53e-aeb3-4bf8-b2e7-011d41cc8d85",
+    "balance": 1520000.0,
+    "total_fees": 1870000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d49f872e81afe26bfbd"
+    },
+    "id": "2433c9ad-0a92-4467-b8c8-27e8f3db3d61",
+    "student_id": "7df1f435-80a8-40ff-926d-3a2959b7a425",
+    "balance": 770000.0,
+    "total_fees": 1870000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d5af872e81afe26bfbe"
+    },
+    "id": "239e6f4c-e7c6-4bbe-9810-5ab108efc5ff",
+    "student_id": "06cde5c0-7bb5-4ed2-984a-ddd1d620ed45",
+    "balance": 780000.0,
+    "total_fees": 2065000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d63f872e81afe26bfbf"
+    },
+    "id": "09b28951-8b56-4fbf-b50b-95cc065d64ec",
+    "student_id": "d5f1f9d8-0cd0-4b18-a302-229ff58de763",
+    "balance": 830000.0,
+    "total_fees": 2015000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d6bf872e81afe26bfc0"
+    },
+    "id": "36f2c1dc-ee72-43aa-8a2e-b3d1b44b8b9e",
+    "student_id": "cf66c8fa-e829-4759-b08e-c6623e5ac3ab",
+    "balance": 580000.0,
+    "total_fees": 2015000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d6ff872e81afe26bfc1"
+    },
+    "id": "10ebdb1d-cd64-43f7-84e2-72b16a7c0548",
+    "student_id": "11a1b8f2-0055-457a-a0a1-216dd38244e6",
+    "balance": 730000.0,
+    "total_fees": 2015000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d74f872e81afe26bfc2"
+    },
+    "id": "85a86795-60a4-4023-80fb-fa30361538e7",
+    "student_id": "2042a73a-cce9-44f6-8836-23b2e377029a",
+    "balance": 765000.0,
+    "total_fees": 2065000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d80f872e81afe26bfc3"
+    },
+    "id": "dca29084-f7f6-4810-ab4f-3fcae018a947",
+    "student_id": "d0a7cdf1-8f5e-4d01-ab25-c548afeb43d1",
+    "balance": 715000.0,
+    "total_fees": 1815000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d83f872e81afe26bfc4"
+    },
+    "id": "67d83e82-63d3-4e9a-a8eb-a291755dc843",
+    "student_id": "ef6ede18-ace0-4de7-9bc7-46cd57a84b6c",
+    "balance": 780000.0,
+    "total_fees": 2065000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d96f872e81afe26bfc5"
+    },
+    "id": "f79a7888-4fad-4e6b-9db5-13d28a8d4985",
+    "student_id": "19281faa-5640-4379-b00f-c71b43e0e352",
+    "balance": 720000.0,
+    "total_fees": 1945000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d98f872e81afe26bfc6"
+    },
+    "id": "94fae6d4-2d96-46ff-9a1f-1626ee3c2bbe",
+    "student_id": "acd3fd81-78c9-46ba-8f84-4a84ca139555",
+    "balance": 795000.0,
+    "total_fees": 2095000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6d9ef872e81afe26bfc7"
+    },
+    "id": "926f69ed-bfdc-489e-952b-b024cc518605",
+    "student_id": "e1c17829-5976-4699-b002-102bd214eb95",
+    "balance": 795000.0,
+    "total_fees": 2095000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6da1f872e81afe26bfc8"
+    },
+    "id": "38495029-ff13-424b-891a-57e649827f45",
+    "student_id": "6e797119-4235-4b94-b26b-a65d1aef3c35",
+    "balance": 1845000.0,
+    "total_fees": 2095000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6da2f872e81afe26bfc9"
+    },
+    "id": "486ad47e-6052-4797-b90b-4221007cb1d6",
+    "student_id": "cb5d50ff-3cc2-484b-a4b5-50c3696e32b8",
+    "balance": 1845000.0,
+    "total_fees": 2095000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6da5f872e81afe26bfca"
+    },
+    "id": "5d70f044-5b9f-4fe2-b127-7236ec44763a",
+    "student_id": "f55549d6-b825-4ca3-9716-94fe9b39eef2",
+    "balance": 695000.0,
+    "total_fees": 1795000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6db5f872e81afe26bfcb"
+    },
+    "id": "4da5b3b0-4399-47af-8042-f816577e3ffe",
+    "student_id": "9d2f09b4-1431-442e-9629-6413adceb86f",
+    "balance": 795000.0,
+    "total_fees": 1845000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6db9f872e81afe26bfcc"
+    },
+    "id": "0654ea8d-28b6-4d55-b95c-08d841071787",
+    "student_id": "2534cf6e-bc7a-4e04-b2e9-a85ba9af86f9",
+    "balance": 795000.0,
+    "total_fees": 1845000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6dbff872e81afe26bfcd"
+    },
+    "id": "ededf37b-a54a-471b-97c5-5b3ae23490e2",
+    "student_id": "a3f1394a-6956-43ac-b2f1-3aba0a03a426",
+    "balance": 795000.0,
+    "total_fees": 1845000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6dc4f872e81afe26bfce"
+    },
+    "id": "ccc44e35-bb80-4560-b3a3-2bd25e17a87b",
+    "student_id": "cdd8b0a2-f8f3-447f-98ad-45734c4675aa",
+    "balance": 695000.0,
+    "total_fees": 1845000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6dcef872e81afe26bfcf"
+    },
+    "id": "e6c6d7d5-59f4-43c7-96d2-03f093c4da36",
+    "student_id": "6c495d95-ee51-4df9-84da-5ead3e1eac1e",
+    "balance": 425000.0,
+    "total_fees": 1845000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6dd3f872e81afe26bfd0"
+    },
+    "id": "28955c50-6611-4a11-a218-6f45358cc26e",
+    "student_id": "38667736-58ca-474e-9499-7426d4095535",
+    "balance": 555000.0,
+    "total_fees": 1855000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6dd7f872e81afe26bfd1"
+    },
+    "id": "fa38a966-21f3-4021-94a9-97e82a639aa8",
+    "student_id": "0bcf0dc1-7263-4b4a-af5b-2577192fd9d7",
+    "balance": 927500.0,
+    "total_fees": 927500.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6ddcf872e81afe26bfd2"
+    },
+    "id": "647b9040-1e51-4c78-be9a-b6e6d415669f",
+    "student_id": "465ea205-9aa9-460c-bd17-cfd62613bedc",
+    "balance": 927500.0,
+    "total_fees": 927500.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6de1f872e81afe26bfd3"
+    },
+    "id": "d9be5f87-4c20-4126-8ae2-540c572e639f",
+    "student_id": "82ca036c-c12d-4291-895d-6f969d5f0c6e",
+    "balance": 555000.0,
+    "total_fees": 1855000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6de3f872e81afe26bfd4"
+    },
+    "id": "982b4a1d-6362-4a4e-9bd1-bbfac1ad1722",
+    "student_id": "b34e4ffc-aed7-4106-8c3c-d558f49c3c2f",
+    "balance": 1095000.0,
+    "total_fees": 1855000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6decf872e81afe26bfd5"
+    },
+    "id": "1a990fe4-8a39-46a0-b57e-86638024c4b4",
+    "student_id": "b7364ad9-c516-42e8-9be6-0d1338454b44",
+    "balance": 540000.0,
+    "total_fees": 1785000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6dfff872e81afe26bfd6"
+    },
+    "id": "30a90214-e75f-40bb-a597-fe4c54794ffd",
+    "student_id": "0b1b62f2-0ba5-4c7a-a5ed-ab229a563692",
+    "balance": 755000.0,
+    "total_fees": 1855000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6e09f872e81afe26bfd7"
+    },
+    "id": "be5fc142-c523-47ec-953f-44ba3f1ed692",
+    "student_id": "73826cdb-8c83-4c20-aef3-e9859fdc0719",
+    "balance": 795000.0,
+    "total_fees": 1855000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6e0ff872e81afe26bfd8"
+    },
+    "id": "edf4bbcb-5fca-4774-b701-54463f281a66",
+    "student_id": "4f3afd7a-a461-475e-95a4-436c768161d7",
+    "balance": 795000.0,
+    "total_fees": 1855000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6e12f872e81afe26bfd9"
+    },
+    "id": "1408f3de-1092-4e0e-85a0-c52e798d8e53",
+    "student_id": "c0bf4b98-a278-4c63-90dd-5e2fd3db42c4",
+    "balance": 795000.0,
+    "total_fees": 1855000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6e15f872e81afe26bfda"
+    },
+    "id": "dd93ba6d-6d07-4702-a1cc-5d90f989e8fc",
+    "student_id": "9654d2ba-c5ac-492a-a7d6-6f9752c3f0d3",
+    "balance": 595000.0,
+    "total_fees": 1855000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6e17f872e81afe26bfdb"
+    },
+    "id": "5affd8ee-f086-4596-89b5-7bd07c58fe7e",
+    "student_id": "9ad851bc-1293-4205-8d42-f4942e3529a5",
+    "balance": 795000.0,
+    "total_fees": 1855000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6e18f872e81afe26bfdc"
+    },
+    "id": "b15bcddd-60b9-4a68-9125-b517ef4fcfd2",
+    "student_id": "2b101605-a494-4c28-a2bb-fff9ce8b3a8b",
+    "balance": 927000.0,
+    "total_fees": 927000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6e1bf872e81afe26bfdd"
+    },
+    "id": "6ca39674-332e-48e3-97c1-de43c1bd4bf6",
+    "student_id": "1235a8d9-8f53-4cdf-b50a-83dcb8d1c5f0",
+    "balance": 855000.0,
+    "total_fees": 1855000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  },
+  {
+    "_id": {
+      "$oid": "6a8f6e21f872e81afe26bfde"
+    },
+    "id": "74fc789d-b37b-4e27-8f3e-436f6f896daf",
+    "student_id": "80ebc1b6-c0ac-45b3-95e3-6af92288d74e",
+    "balance": 755000.0,
+    "total_fees": 1855000.0,
+    "sent_at": "2026-08-26T22:46:13.291472+00:00",
+    "push_sent": 0
+  }
+]

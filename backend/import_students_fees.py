@@ -382,6 +382,9 @@ async def import_fee_records(fee_structure_id: str):
             "status": "paid" if payment_record["paid"] >= payment_record["totalFee"] else ("partial" if payment_record["paid"] > 0 else "pending"),
             "due_date": "2026-03-31",
             "paid_amount": payment_record["paid"],
+            # Tag with the academic year so the year filter can find it
+            # without falling back to a created_at range scan.
+            "academic_year": datetime.now(timezone.utc).year,
             "created_at": datetime.now(timezone.utc).isoformat()
         }
         
@@ -402,6 +405,9 @@ async def import_fee_records(fee_structure_id: str):
                 "received_by": "system-import",
                 "chain": "DUP",
                 "notes": "Imported from records",
+                # Tag with the academic year so the year filter can find it
+                # without falling back to a created_at range scan.
+                "academic_year": datetime.now(timezone.utc).year,
                 "created_at": datetime.now(timezone.utc).isoformat()
             }
             

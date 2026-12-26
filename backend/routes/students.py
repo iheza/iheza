@@ -54,6 +54,7 @@ async def create_student(student: StudentCreate, current_user: dict = Depends(ge
         "class_name": student.class_name,
         "admission_date": student.admission_date or datetime.now(timezone.utc).strftime('%Y-%m-%d'),
         "status": student.status,
+        "left_reason": student.left_reason or "",
         "chain": validation['chain'],
         "parent_name": student.parent_name,
         "parent_phone": student.parent_phone,

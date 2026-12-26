@@ -1,0 +1,26 @@
+{
+  "student_fees__LALE": {
+    "exported": 102,
+    "pages": 2,
+    "status": "OK",
+    "expected": null
+  },
+  "payments__LALE": {
+    "exported": 179,
+    "pages": 2,
+    "status": "OK",
+    "expected": null
+  },
+  "fee_reminders__LALE": {
+    "exported": 0,
+    "pages": 1,
+    "status": "OK",
+    "expected": null
+  },
+  "special_fees__LALE": {
+    "exported": 0,
+    "pages": 1,
+    "status": "OK",
+    "expected": null
+  }
+}

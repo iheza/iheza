@@ -1,0 +1,62 @@
+[
+  {
+    "_id": {
+      "$oid": "69c4e4f1d72d6577b687aa1c"
+    },
+    "id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "name": "Tuition Fee",
+    "description": "Annual school tuition fee",
+    "amount": 1575000,
+    "chain": "DUP",
+    "class_name": null,
+    "mandatory": true,
+    "status": "inactive",
+    "created_at": "2026-03-26T07:49:05.898993+00:00",
+    "updated_at": "2026-04-01T06:05:48.008149+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c829bd15d726f122ec1e44"
+    },
+    "id": "9b622646-46da-4044-b266-2cbfec8c07a3",
+    "name": "Tuition fee full day",
+    "description": "",
+    "amount": 1975000.0,
+    "chain": "DUP",
+    "class_name": "",
+    "mandatory": true,
+    "status": "inactive",
+    "created_at": "2026-03-28T19:19:25.085440+00:00",
+    "updated_at": "2026-04-01T06:05:51.996637+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb82c0d760eb6b5f39183b"
+    },
+    "id": "3eff4411-9336-49ff-b6a0-b3db10281776",
+    "name": "NYOTA FOUNDATION",
+    "description": "NYOTA FOUNDATION",
+    "amount": 1515000.0,
+    "chain": "DUP",
+    "class_name": "",
+    "mandatory": true,
+    "status": "inactive",
+    "created_at": "2026-03-31T08:16:00.070461+00:00",
+    "updated_at": "2026-04-01T06:03:24.745514+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb835ed760eb6b5f39183c"
+    },
+    "id": "49957c91-3f68-4874-a0c2-4eba5a6eb758",
+    "name": "FOOD ALLERGY",
+    "description": "FOOD",
+    "amount": 1125000.0,
+    "chain": "DUP",
+    "class_name": "",
+    "mandatory": true,
+    "status": "inactive",
+    "created_at": "2026-03-31T08:18:38.605051+00:00",
+    "updated_at": "2026-04-01T06:03:29.172034+00:00"
+  }
+]

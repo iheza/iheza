@@ -1,7 +1,8 @@
 // Service Worker for IHEZA School Management System
 // Version-based cache to ensure updates are applied immediately
 // Bump this version on EVERY deployment to force cache refresh
-const CACHE_VERSION = 'v12-20260915';  // BUMPED: resilient precache (allSettled, drop favicon) so a CDN 520 can't break SW install
+const CACHE_VERSION = 'v14-20261121';  // BUMPED: scheme of work auto-save draft persistence
+
 
 const CACHE_NAME = `iheza-cache-${CACHE_VERSION}`;
 

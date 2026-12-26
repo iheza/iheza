@@ -1,0 +1,230 @@
+[
+  {
+    "_id": {
+      "$oid": "69c4e4f1d72d6577b687aa15"
+    },
+    "id": "3615b3b1-bf72-4864-98e6-b2b2a87aab5a",
+    "name": "GRADE 4A",
+    "level": "primary",
+    "capacity": 30,
+    "chain": "DUP",
+    "status": "active",
+    "created_at": "2026-03-26T07:49:05.893362+00:00",
+    "class_teacher_id": "2e3c5580-bf5f-41b6-a8ab-bfe04bb5f0b8",
+    "section": ""
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f1d72d6577b687aa1b"
+    },
+    "id": "6d327151-3dc8-410b-841b-0cc1c211c93c",
+    "name": "GRADE 7",
+    "level": "primary",
+    "capacity": 30,
+    "chain": "DUP",
+    "status": "active",
+    "created_at": "2026-03-26T07:49:05.898234+00:00",
+    "class_teacher_id": "c95a872c-0ec5-4693-ac90-909c73f04d58",
+    "section": ""
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f1d72d6577b687aa1a"
+    },
+    "id": "babf2623-ebcd-49ec-8170-c5890b66d20d",
+    "name": "GRADE 6B",
+    "level": "primary",
+    "capacity": 30,
+    "chain": "DUP",
+    "status": "active",
+    "created_at": "2026-03-26T07:49:05.897412+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f1d72d6577b687aa16"
+    },
+    "id": "02858f82-1e3c-4eda-9f28-e8ac23e7d0e2",
+    "name": "GRADE 4B",
+    "level": "primary",
+    "capacity": 30,
+    "chain": "DUP",
+    "status": "active",
+    "created_at": "2026-03-26T07:49:05.894292+00:00",
+    "class_teacher_id": "48789f89-dd26-4889-a9a5-ff060b4fc3f5",
+    "section": ""
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f1d72d6577b687aa17"
+    },
+    "id": "01a1762b-d97b-4010-a18f-16ccf257a03a",
+    "name": "GRADE 5A",
+    "level": "primary",
+    "capacity": 30,
+    "chain": "DUP",
+    "status": "active",
+    "created_at": "2026-03-26T07:49:05.895188+00:00",
+    "class_teacher_id": "24690866-be9d-4645-9667-d8c029df710e",
+    "section": ""
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f1d72d6577b687aa19"
+    },
+    "id": "69ca4888-1687-492f-93ff-ddb5cf416966",
+    "name": "GRADE 6A",
+    "level": "primary",
+    "capacity": 30,
+    "chain": "DUP",
+    "status": "active",
+    "created_at": "2026-03-26T07:49:05.896647+00:00",
+    "class_teacher_id": "bd51032a-643e-4428-b748-15736ff19f4a",
+    "section": ""
+  },
+  {
+    "_id": {
+      "$oid": "69e922a66dda06f639e1eb3e"
+    },
+    "id": "36f2a24b-9e03-4ede-814e-49c3f62e6c25",
+    "name": "Grade 1A",
+    "level": "primary",
+    "capacity": 40,
+    "chain": "DLP",
+    "created_at": "2026-04-22T19:33:58.484716+00:00",
+    "class_teacher_id": "8ed96fa7-28b8-4975-a1f0-61d28588fd8e",
+    "section": "A"
+  },
+  {
+    "_id": {
+      "$oid": "69e922a66dda06f639e1eb3f"
+    },
+    "id": "88f3910b-bd37-4e8c-a297-1ee29364cbff",
+    "name": "Grade 1B",
+    "level": "primary",
+    "capacity": 40,
+    "chain": "DLP",
+    "created_at": "2026-04-22T19:33:58.501961+00:00",
+    "class_teacher_id": "6ae3c3bc-48ec-4487-b8e7-0da50bb5ea14",
+    "section": "B"
+  },
+  {
+    "_id": {
+      "$oid": "69e922a66dda06f639e1eb40"
+    },
+    "id": "4abf9e68-d7f2-4579-a721-851e87e969e2",
+    "name": "Grade 2A",
+    "level": "primary",
+    "capacity": 40,
+    "chain": "DLP",
+    "created_at": "2026-04-22T19:33:58.512597+00:00",
+    "class_teacher_id": "e99208ec-758e-462d-bdcf-34944ef97087",
+    "section": "A"
+  },
+  {
+    "_id": {
+      "$oid": "69e922a66dda06f639e1eb41"
+    },
+    "id": "21f07cce-a428-49e5-9ffd-e2e20a0f4ca5",
+    "name": "Grade 2B",
+    "level": "primary",
+    "capacity": 40,
+    "chain": "DLP",
+    "created_at": "2026-04-22T19:33:58.522519+00:00",
+    "class_teacher_id": "9672fd0c-41df-49a4-a8af-22dd277dee85",
+    "section": "B"
+  },
+  {
+    "_id": {
+      "$oid": "69e922a66dda06f639e1eb42"
+    },
+    "id": "13fe787b-c59d-46e8-959d-e81d59daeb32",
+    "name": "Grade 3A",
+    "level": "primary",
+    "capacity": 40,
+    "chain": "DLP",
+    "created_at": "2026-04-22T19:33:58.531623+00:00",
+    "class_teacher_id": "1ee539a7-e8e4-4577-ab71-14ee03d519ae",
+    "section": "A"
+  },
+  {
+    "_id": {
+      "$oid": "69e922a66dda06f639e1eb43"
+    },
+    "id": "10e25d03-0ae9-42aa-a992-2b514f16e188",
+    "name": "Grade 3B",
+    "level": "primary",
+    "capacity": 40,
+    "chain": "DLP",
+    "created_at": "2026-04-22T19:33:58.541448+00:00",
+    "class_teacher_id": "fd7b89a2-3997-4d03-bb54-7530f13ad5cc",
+    "section": "B"
+  },
+  {
+    "_id": {
+      "$oid": "6a01aba1132a501a4e530dc0"
+    },
+    "id": "94a7f046-38a6-4474-9e32-580fde1fd899",
+    "name": "BABY CLASS A",
+    "level": "nursery",
+    "section": "DAY-CARE",
+    "chain": "LALE",
+    "teacher_id": null,
+    "capacity": 20,
+    "created_at": "2026-05-11T10:12:49.665340+00:00",
+    "class_teacher_id": "12a0421b-5248-47e5-8c40-9d69d61c6d67"
+  },
+  {
+    "_id": {
+      "$oid": "6a01abc6132a501a4e530dc1"
+    },
+    "id": "c3c7c45f-4ea3-47e4-bde6-d508933a6be2",
+    "name": "BABY CLASS B",
+    "level": "nursery",
+    "section": "DAY CARE",
+    "chain": "LALE",
+    "teacher_id": null,
+    "capacity": 30,
+    "created_at": "2026-05-11T10:13:26.997849+00:00",
+    "class_teacher_id": "12a0421b-5248-47e5-8c40-9d69d61c6d67"
+  },
+  {
+    "_id": {
+      "$oid": "6a01ac91132a501a4e530dc2"
+    },
+    "id": "343125e7-9633-4095-8f5d-f0986e0d986d",
+    "name": "KG1A",
+    "level": "nursery",
+    "section": "PRESCHOOL",
+    "chain": "LALE",
+    "teacher_id": null,
+    "capacity": 30,
+    "created_at": "2026-05-11T10:16:49.334707+00:00",
+    "class_teacher_id": "93379917-96b8-4af8-b3c8-5615c0e96602"
+  },
+  {
+    "_id": {
+      "$oid": "6a01aceb132a501a4e530dc3"
+    },
+    "id": "35a2f3aa-9964-4496-9a05-5effc8c82de3",
+    "name": "KG2A",
+    "level": "nursery",
+    "section": "PRESCHOOL",
+    "chain": "LALE",
+    "teacher_id": null,
+    "capacity": 30,
+    "created_at": "2026-05-11T10:18:19.838772+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a01ad45132a501a4e530dc4"
+    },
+    "id": "89c15fd7-3913-43bd-815d-2b1e819d9b67",
+    "name": "KG2B",
+    "level": "nursery",
+    "section": "PRESCHOOL",
+    "chain": "LALE",
+    "teacher_id": null,
+    "capacity": 30,
+    "created_at": "2026-05-11T10:19:49.762895+00:00"
+  }
+]

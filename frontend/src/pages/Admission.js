@@ -11,6 +11,15 @@ import './Admission.css';
 import LoadingSpinner from '../components/LoadingSpinner';
 
 
+// Fixed list of reasons a student left school (shown as a dropdown on the form)
+const LEFT_REASON_OPTIONS = [
+  'EXPENSIVE FEE',
+  'SHIFTING LOCATION',
+  'NO INFO',
+  'POOR PERFORMANCE',
+  'OTHERS',
+];
+
 const EMPTY_FORM = {
   // Admission Details (collaborates with Students component)
   chain: '',
@@ -56,6 +65,7 @@ const EMPTY_FORM = {
   admission_date: '',
   passport_photo: '',
   status: 'pending',
+  left_reason: '',
   password: '',
 };
 
@@ -118,7 +128,14 @@ function Admission() {
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setForm(prev => ({ ...prev, [name]: value }));
+    setForm(prev => {
+      const next = { ...prev, [name]: value };
+      // Clear the leaving reason when status is no longer "left"
+      if (name === 'status' && value !== 'left') {
+        next.left_reason = '';
+      }
+      return next;
+    });
     
     // When the School (chain) is selected for a NEW admission (not editing),
     // auto-generate the next student number for that chain.
@@ -186,6 +203,12 @@ function Admission() {
     
     if (!student_name) {
       setError('Student name is required');
+      return;
+    }
+
+    // When status is "left", a reason is required
+    if ((form.status || '').toLowerCase() === 'left' && !(form.left_reason || '').trim()) {
+      setError('Please provide a reason for leaving school');
       return;
     }
     
@@ -348,6 +371,10 @@ function Admission() {
       <td class="label">Passport Photo</td>
       <td class="value">${photoHtml}</td>
     </tr>
+    ${(admission.status || '').toLowerCase() === 'left' && admission.left_reason ? `
+    <tr>
+      <td class="label">Reason for Leaving</td><td class="value" colspan="3">${safe(admission.left_reason)}</td>
+    </tr>` : ''}
   </table>
 
   <h2>ADDRESS & CONTACT</h2>
@@ -427,17 +454,28 @@ function Admission() {
     URL.revokeObjectURL(url);
   };
 
-  // Get unique years from admissions for the year filter dropdown
-  const availableYears = [...new Set(
-    admissions
-      .map(a => {
-        // Extract year from admission_date or created_at
-        const dateStr = a.admission_date || a.created_at || '';
-        const year = dateStr ? String(dateStr).slice(0, 4) : '';
-        return year;
-      })
-      .filter(y => y && /^\d{4}$/.test(y))
-  )].sort().reverse();
+  // Fixed academic-year range for the year filter (newest first), matching the
+  // Financial Report dashboard. '' = all years (no filter).
+  const availableYears = Array.from({ length: 10 }, (_, i) => String(2035 - i));
+
+  // Extract the year for an admission record. Prefers the year embedded in the
+  // admission_no (e.g. "DUP/STU0084/2016" -> "2016"), falling back to the year
+  // of admission_date / created_at when the admission_no has no year.
+  const getAdmissionYear = (a) => {
+    const admNo = a.admission_no || '';
+    const m = admNo.match(/\/(\d{4})$/);
+    if (m) return m[1];
+    const dateStr = a.admission_date || a.created_at || '';
+    const y = dateStr ? String(dateStr).slice(0, 4) : '';
+    return /^\d{4}$/.test(y) ? y : '';
+  };
+
+  // Academic-year selector: show records admitted in the selected academic
+  // year (the intake for that year). '' = all years.
+  const isEnrolledInAcademicYear = (a, academicYear) => {
+    if (!academicYear) return true;
+    return getAdmissionYear(a) === academicYear;
+  };
 
   const filteredAdmissions = admissions.filter(a => {
     const term = searchTerm.toLowerCase();
@@ -448,13 +486,9 @@ function Admission() {
       (a.status || '').toLowerCase().includes(term)
     );
     
-    // Year filter: match admission_date or created_at year
-    let matchesYear = true;
-    if (yearFilter) {
-      const dateStr = a.admission_date || a.created_at || '';
-      const year = dateStr ? String(dateStr).slice(0, 4) : '';
-      matchesYear = year === yearFilter;
-    }
+    // Academic-year filter: show records admitted in the selected year or
+    // earlier (they remain enrolled in later academic years).
+    const matchesYear = isEnrolledInAcademicYear(a, yearFilter);
     
     return matchesSearch && matchesYear;
   });
@@ -985,6 +1019,24 @@ function Admission() {
               </select>
 
             </div>
+            {(form.status || '').toLowerCase() === 'left' && (
+              <div className="md:col-span-2">
+                <label className="admission-label">
+                  Reason for Leaving School <span style={{ color: '#dc2626' }}>*</span>
+                </label>
+                <select
+                  className="admission-input"
+                  name="left_reason"
+                  value={form.left_reason || ''}
+                  onChange={handleInputChange}
+                >
+                  <option value="">Select a reason</option>
+                  {LEFT_REASON_OPTIONS.map((reason) => (
+                    <option key={reason} value={reason}>{reason}</option>
+                  ))}
+                </select>
+              </div>
+            )}
           </div>
 
           {/* New Password */}
@@ -1185,7 +1237,11 @@ function Admission() {
                       <span className={`status-badge ${(admission.status || 'pending').toLowerCase()}`}>
                         {admission.status === 'left' ? 'LEFT SCHOOL' : admission.status === 'graduated' ? 'GRADUATED' : (admission.status || 'pending').toUpperCase()}
                       </span>
-
+                      {(admission.status || '').toLowerCase() === 'left' && admission.left_reason && (
+                        <div className="left-reason" title={admission.left_reason}>
+                          Reason: {admission.left_reason}
+                        </div>
+                      )}
                     </td>
                     <td>
                       {admission.created_at ? new Date(admission.created_at).toLocaleDateString() : '-'}

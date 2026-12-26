@@ -62,9 +62,9 @@ const NAV_PERMISSIONS = {
   reports: ['director', 'coordinator', 'principal', 'academic', 'teacher', 'secretary', 'section_leader'],
   // Report sub-tabs
   'reports-attendance': ['director', 'coordinator', 'principal', 'academic', 'teacher', 'secretary', 'section_leader'],
-  'reports-financial': ['secretary', 'director', 'principal'],
+  'reports-financial': ['secretary', 'director', 'principal', 'coordinator'],
   'reports-academic': ['director', 'coordinator', 'principal', 'academic', 'teacher', 'secretary', 'section_leader'],
-  'reports-uniform': ['director', 'principal', 'secretary'],
+  'reports-uniform': ['director', 'coordinator', 'principal', 'secretary'],
 
 
   // Dashboard: Staff only (students go directly to My Portal)
@@ -495,6 +495,7 @@ function Layout({ children }) {
           border-radius: 0.5rem;
           cursor: pointer;
           margin-right: 1rem;
+          flex-shrink: 0;
         }
         
         .mobile-menu-btn:hover {
@@ -619,6 +620,15 @@ function Layout({ children }) {
             display: flex;
             align-items: center;
             justify-content: center;
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            z-index: 110;
+            width: 40px;
+            height: 40px;
+            margin: 0;
+            background: ${isBacaSchool ? '#92400e' : '#0ea5e9'};
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
           }
           
           .sidebar-overlay {
@@ -626,7 +636,7 @@ function Layout({ children }) {
           }
           
           .topbar {
-            padding: 0 1rem;
+            padding: 0 1rem 0 4rem;
           }
           
           .breadcrumb {

@@ -1,22 +1,38 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useSelector } from 'react-redux';
 import { selectCurrentUser } from '../store/slices/authSlice';
-import { Building } from 'lucide-react';
+import { Building, History } from 'lucide-react';
 
 const SCHOOL_CHAINS = [
   { value: 'DUP', label: 'Deniz Upper Primary', color: '#3b82f6' },
   { value: 'DLP', label: 'Deniz Lower Primary', color: '#22c55e' },
   { value: 'LALE', label: 'Lale Bustan', color: '#f59e0b' },
-  { value: 'OLGUN', label: 'Olgun Boys', color: '#8b5cf6' },
 ];
 
-function ChainToggle({ selectedChain, onChainChange }) {
+function ChainToggle({ selectedChain, onChainChange, onHistoryClick }) {
   const currentUser = useSelector(selectCurrentUser);
   const userRole = currentUser?.role?.toLowerCase();
   const userChain = currentUser?.chain;
 
   // Only show for Director and Coordinator portals
   const canFilterChains = ['director', 'coordinator'].includes(userRole);
+
+  // Default the chain to LALE for director/coordinator portals instead of
+  // "All Chains". This avoids firing expensive all-chains queries on every
+  // component open. We only auto-select ONCE per mount (guarded by a ref) so
+  // that if the user deliberately picks "All Chains" afterwards, we don't
+  // immediately override their choice.
+  const didDefaultRef = useRef(false);
+  useEffect(() => {
+    if (!canFilterChains) return;
+    if (didDefaultRef.current) return;
+    didDefaultRef.current = true;
+    // Only default when the page hasn't already chosen a chain.
+    if (selectedChain === '' || selectedChain == null) {
+      onChainChange('LALE');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [canFilterChains]);
 
   if (!canFilterChains) {
     return null;
@@ -87,6 +103,33 @@ function ChainToggle({ selectedChain, onChainChange }) {
             {chain.label}
           </button>
         ))}
+
+        {/* History button - replaces the old "Olgun Boys" chain filter. Only
+            rendered when the parent wires up onHistoryClick (e.g. the Financial
+            Report), so other pages using ChainToggle are unaffected. */}
+        {onHistoryClick && (
+          <button
+            onClick={onHistoryClick}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.35rem',
+              padding: '0.4rem 0.85rem',
+              borderRadius: '0.5rem',
+              border: '1px solid #e2e8f0',
+              background: 'white',
+              color: '#7c3aed',
+              fontWeight: '600',
+              cursor: 'pointer',
+              fontSize: '0.8rem',
+              transition: 'all 0.2s'
+            }}
+            title="View fee edit history"
+          >
+            <History size={14} />
+            History
+          </button>
+        )}
       </div>
     </div>
   );

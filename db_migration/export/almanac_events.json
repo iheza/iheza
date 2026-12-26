@@ -1,0 +1,1106 @@
+[
+  {
+    "_id": {
+      "$oid": "69c6e85cb92557cb3d40ad68"
+    },
+    "id": "86a8b404-945d-451b-ba70-1108ec781e84",
+    "title": "Back to School",
+    "description": "End of eid-fitr holiday",
+    "start_date": "2026-03-30",
+    "end_date": "2026-03-30",
+    "visibility": "Other",
+    "eventType": "Other",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-03-27T20:28:12.231617+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4dca3cdf321b4fcf4d91f"
+    },
+    "id": "301bf21b-715c-4cbf-8238-8b2c655f8766",
+    "title": "OPENING SCHOOL",
+    "description": "Academic Year 2026",
+    "start_date": "2026-01-13",
+    "end_date": "2026-01-13",
+    "visibility": "Other",
+    "eventType": "Other",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T10:29:55.872313+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4dcfbcdf321b4fcf4d920"
+    },
+    "id": "661c5f48-be3f-4c4a-ad58-f3426fe944dd",
+    "title": "1st midterm Exams Preparations",
+    "description": "Submission of Examinations to Examination Panel",
+    "start_date": "2026-02-09",
+    "end_date": "2026-02-09",
+    "visibility": "Other",
+    "eventType": "Other",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T10:31:23.012627+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4dd47cdf321b4fcf4d921"
+    },
+    "id": "0ee85dc2-b63c-405d-823a-54918e4eddd7",
+    "title": "1st midterm Exams Preparations",
+    "description": "Typing, printing and copying of examinations",
+    "start_date": "2026-02-13",
+    "end_date": "2026-02-13",
+    "visibility": "Other",
+    "eventType": "Other",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T10:32:39.760267+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4dd6bcdf321b4fcf4d922"
+    },
+    "id": "4cb40be4-837a-43be-84c0-fa83a136022a",
+    "title": "1st midterm Exams Preparations",
+    "description": "submission of exams to the Academic Offiice",
+    "start_date": "2026-02-18",
+    "end_date": "2026-02-18",
+    "visibility": "Other",
+    "eventType": "Other",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T10:33:15.209859+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4dda5cdf321b4fcf4d923"
+    },
+    "id": "fdd61e04-d314-4c66-a81d-4294474c749f",
+    "title": "Examination Day",
+    "description": "1st midterm Examinations",
+    "start_date": "2026-03-04",
+    "end_date": "2026-03-04",
+    "visibility": "Activity",
+    "eventType": "Activity",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T10:34:13.791419+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4dda8cdf321b4fcf4d924"
+    },
+    "id": "7da60372-181e-4ad9-92b9-bef5c5508e35",
+    "title": "Examination Day",
+    "description": "1st midterm Examinations",
+    "start_date": "2026-03-04",
+    "end_date": "2026-03-04",
+    "visibility": "Activity",
+    "eventType": "Activity",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T10:34:16.018146+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4dddccdf321b4fcf4d925"
+    },
+    "id": "2e0e45aa-434a-4292-88d1-f31e0592ecbe",
+    "title": "Short Break",
+    "description": "Closing School For Eid El Fitr",
+    "start_date": "2026-03-13",
+    "end_date": "2026-03-13",
+    "visibility": "Other",
+    "eventType": "Other",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T10:35:08.049020+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4de2bcdf321b4fcf4d926"
+    },
+    "id": "338fbf36-e875-4bd9-9d7d-9957a611a9bc",
+    "title": "Meeting",
+    "description": "Teacher Parent Meeting And results collecting",
+    "start_date": "2026-04-04",
+    "end_date": "2026-04-04",
+    "visibility": "Meeting",
+    "eventType": "Meeting",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T10:36:27.306885+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4de51cdf321b4fcf4d927"
+    },
+    "id": "8530b0bc-0cbe-48d2-963f-994264b016c6",
+    "title": "BREAK",
+    "description": "Good Friday",
+    "start_date": "2026-04-03",
+    "end_date": "2026-04-03",
+    "visibility": "Holiday",
+    "eventType": "Holiday",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T10:37:05.767166+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4de67cdf321b4fcf4d928"
+    },
+    "id": "0a4a1d2c-c039-416b-9e9b-ce2029ac4981",
+    "title": "break",
+    "description": "karume day",
+    "start_date": "2026-04-07",
+    "end_date": "2026-04-07",
+    "visibility": "Holiday",
+    "eventType": "Holiday",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T10:37:27.535439+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4de80cdf321b4fcf4d929"
+    },
+    "id": "9d815b9e-5fcf-49e6-864c-d3e9cfe8b110",
+    "title": "Break",
+    "description": "Easter Monday",
+    "start_date": "2026-04-06",
+    "end_date": "2026-04-06",
+    "visibility": "Holiday",
+    "eventType": "Holiday",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T10:37:52.332816+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4deaacdf321b4fcf4d92a"
+    },
+    "id": "abde6ecf-d88d-49d3-aadf-a4565fcd317e",
+    "title": "National",
+    "description": "Union Day",
+    "start_date": "2026-04-26",
+    "end_date": "2026-04-26",
+    "visibility": "Holiday",
+    "eventType": "Holiday",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T10:38:34.671844+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4dedccdf321b4fcf4d92b"
+    },
+    "id": "e71dcf46-1db9-47e5-9a89-92d05ae19ddc",
+    "title": "National",
+    "description": "Labor Day",
+    "start_date": "2026-05-01",
+    "end_date": "2026-05-01",
+    "visibility": "Holiday",
+    "eventType": "Holiday",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T10:39:24.209291+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4df21cdf321b4fcf4d92c"
+    },
+    "id": "4057a2c6-f218-424c-8d4b-4335e81dc528",
+    "title": "1st Term Exams Preparations",
+    "description": "submission of examinations to examination panel",
+    "start_date": "2026-05-08",
+    "end_date": "2026-05-08",
+    "visibility": "Exam",
+    "eventType": "Exam",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T10:40:33.254180+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4dfbccdf321b4fcf4d92d"
+    },
+    "id": "a6d1bef3-7609-449a-9488-542b980b6433",
+    "title": "1st Term Examination Preparations",
+    "description": "typing , copying and submitting to the Academic Office",
+    "start_date": "2026-05-12",
+    "end_date": "2026-05-12",
+    "visibility": "Exam",
+    "eventType": "Exam",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T10:43:08.629272+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4e032cdf321b4fcf4d92e"
+    },
+    "id": "4ea6735a-d31b-4d45-8497-a8db7686c14a",
+    "title": "Short Break",
+    "description": "Closing School for Eid el Adha",
+    "start_date": "2026-05-22",
+    "end_date": "2026-05-22",
+    "visibility": "Holiday",
+    "eventType": "Holiday",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T10:45:06.055751+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4e077cdf321b4fcf4d92f"
+    },
+    "id": "2dee5f4b-8b95-4810-bdc9-cc9dc04d6113",
+    "title": "Back to School",
+    "description": "opening school",
+    "start_date": "2026-06-01",
+    "end_date": "2026-06-01",
+    "visibility": "Other",
+    "eventType": "Other",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T10:46:15.788323+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4e0a9cdf321b4fcf4d930"
+    },
+    "id": "287b4da7-0643-411d-8de2-642391bd8f69",
+    "title": "Examinations",
+    "description": "1st Term Examinations",
+    "start_date": "2026-06-08",
+    "end_date": "2026-06-08",
+    "visibility": "Exam",
+    "eventType": "Exam",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T10:47:05.703070+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4e109cdf321b4fcf4d931"
+    },
+    "id": "ce63abab-7ebe-4f82-8a86-9d805927911c",
+    "title": "Short Break",
+    "description": "closing school for the first term break",
+    "start_date": "2026-06-26",
+    "end_date": "2026-06-26",
+    "visibility": "Holiday",
+    "eventType": "Holiday",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T10:48:41.864447+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4e18bcdf321b4fcf4d933"
+    },
+    "id": "3583fa79-2c48-4146-9344-1fa00cfeae63",
+    "title": "Islamic",
+    "description": "Madrasa Event",
+    "start_date": "2026-07-11",
+    "end_date": "2026-07-11",
+    "visibility": "Activity",
+    "eventType": "Activity",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T10:50:51.358036+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4e1b6cdf321b4fcf4d934"
+    },
+    "id": "d6b162cb-6157-4d43-b34a-96b77b9d3098",
+    "title": "Leisure",
+    "description": "School Trip",
+    "start_date": "2026-07-25",
+    "end_date": "2026-07-25",
+    "visibility": "Activity",
+    "eventType": "Activity",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T10:51:34.163774+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4e1fecdf321b4fcf4d935"
+    },
+    "id": "d544ce7d-9aef-4ef8-9058-aac0258c58ef",
+    "title": "2nd midterm examination preparation",
+    "description": "submitting examinations to Academic Office",
+    "start_date": "2026-08-07",
+    "end_date": "2026-08-07",
+    "visibility": "Exam",
+    "eventType": "Exam",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T10:52:46.221341+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4e232cdf321b4fcf4d936"
+    },
+    "id": "f74d40a2-6228-40b2-82ad-31c4bc5019fe",
+    "title": "2nd midterm examination preparation",
+    "description": "typing , copying and submitting to the Academic office",
+    "start_date": "2026-08-14",
+    "end_date": "2026-08-14",
+    "visibility": "Exam",
+    "eventType": "Exam",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T10:53:38.602953+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4e416cdf321b4fcf4d938"
+    },
+    "id": "c5922731-5214-4214-ba26-f8285a9af03b",
+    "title": "Examination",
+    "description": "2nd midterm test",
+    "start_date": "2026-09-02",
+    "end_date": "2026-09-02",
+    "visibility": "Exam",
+    "eventType": "Exam",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T11:01:42.302286+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4e4becdf321b4fcf4d939"
+    },
+    "id": "a76ba4e6-1c5d-4def-a3fb-9e6d8f23d0f3",
+    "title": "Result",
+    "description": "result day",
+    "start_date": "2026-09-26",
+    "end_date": "2026-09-26",
+    "visibility": "Other",
+    "eventType": "Other",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T11:04:30.705784+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4e5dbcdf321b4fcf4d93a"
+    },
+    "id": "697d8f92-737a-4b8e-85b1-fe2ae3085c25",
+    "title": "Final Examination Preparation",
+    "description": "submission of examinations to examination to Panel",
+    "start_date": "2026-10-09",
+    "end_date": "2026-10-09",
+    "visibility": "Exam",
+    "eventType": "Exam",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T11:09:15.698527+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4e5f9cdf321b4fcf4d93b"
+    },
+    "id": "659a75ee-7995-444a-bd36-d52323989503",
+    "title": "National",
+    "description": "Nyerere Day",
+    "start_date": "2026-10-14",
+    "end_date": "2026-10-14",
+    "visibility": "Holiday",
+    "eventType": "Holiday",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T11:09:45.434529+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4e62ccdf321b4fcf4d93c"
+    },
+    "id": "3f03a567-ed60-48e6-9378-cf277f3b68a6",
+    "title": "Final Examination Preparation",
+    "description": "typing , copying and submitting to Academic Office",
+    "start_date": "2026-10-16",
+    "end_date": "2026-10-16",
+    "visibility": "Exam",
+    "eventType": "Exam",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T11:10:36.753337+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4e65ccdf321b4fcf4d93d"
+    },
+    "id": "583b90ee-1718-4991-8951-d122a22ccb34",
+    "title": "Final Examination Day",
+    "description": "Last term Examination",
+    "start_date": "2026-11-11",
+    "end_date": "2026-11-11",
+    "visibility": "Exam",
+    "eventType": "Exam",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T11:11:24.532206+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4e68ecdf321b4fcf4d93e"
+    },
+    "id": "5ddd434d-35f1-4ec5-bdfc-2eb3ff507c8a",
+    "title": "End of ACADEMIC Year 2026",
+    "description": "Closing school",
+    "start_date": "2026-11-27",
+    "end_date": "2026-11-27",
+    "visibility": "Holiday",
+    "eventType": "Holiday",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T11:12:14.761359+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69d4e6a4cdf321b4fcf4d93f"
+    },
+    "id": "bd8e1b69-02c1-47a2-8c31-7c1a6f2f2364",
+    "title": "Result",
+    "description": "Result Day",
+    "start_date": "2026-11-28",
+    "end_date": "2026-11-28",
+    "visibility": "Other",
+    "eventType": "Other",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-04-07T11:12:36.141975+00:00",
+    "chain": "DUP"
+  },
+  {
+    "_id": {
+      "$oid": "69fc391fcc88937a95f141fe"
+    },
+    "id": "fd589fe9-944e-4b15-a38d-58b0ccadc6e5",
+    "title": "fruit day with closing of school for ramadhan break",
+    "description": "",
+    "start_date": "2026-02-17",
+    "end_date": "2026-02-17",
+    "visibility": "Holiday",
+    "eventType": "Holiday",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:02:55.484669+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc3987cc88937a95f141ff"
+    },
+    "id": "a270e298-500e-4598-ad0f-824f363bae46",
+    "title": "school opening",
+    "description": "opening of school after ramadhan break.",
+    "start_date": "2026-03-30",
+    "end_date": "2026-03-30",
+    "visibility": "Other",
+    "eventType": "Other",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:04:39.350625+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc39e2cc88937a95f14200"
+    },
+    "id": "43cdecf9-7d03-4039-ae59-401d6a660863",
+    "title": "GOOD FRIDAY",
+    "description": "SCHOOL CLOSED TILL 8/4",
+    "start_date": "2026-04-03",
+    "end_date": "2026-04-03",
+    "visibility": "Holiday",
+    "eventType": "Holiday",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:06:10.501870+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc39f7cc88937a95f14201"
+    },
+    "id": "b1e2b671-7615-476b-b347-5d5aa44db7a9",
+    "title": "EASTER MONDAY",
+    "description": "",
+    "start_date": "2026-04-06",
+    "end_date": "2026-04-06",
+    "visibility": "Holiday",
+    "eventType": "Holiday",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:06:31.142106+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc3a10cc88937a95f14202"
+    },
+    "id": "492e480a-38b9-4c17-a7a2-e8f9ad380816",
+    "title": "KARUME DAY",
+    "description": "SCHOOL CLOSED",
+    "start_date": "2026-04-07",
+    "end_date": "2026-04-07",
+    "visibility": "Holiday",
+    "eventType": "Holiday",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:06:56.630525+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc3a3acc88937a95f14203"
+    },
+    "id": "7ce6e1a0-8fd6-4439-a372-920e380e1134",
+    "title": "UNION DAY",
+    "description": "",
+    "start_date": "2026-04-26",
+    "end_date": "2026-04-26",
+    "visibility": "Holiday",
+    "eventType": "Holiday",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:07:38.153197+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc3a64cc88937a95f14204"
+    },
+    "id": "390b2b7a-21f9-44ae-bb0c-8141bc4098bd",
+    "title": "LABOUR DAY",
+    "description": "SCHOOL CLOSED",
+    "start_date": "2026-05-01",
+    "end_date": "2026-05-01",
+    "visibility": "Holiday",
+    "eventType": "Holiday",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:08:20.450103+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc3a9bcc88937a95f14205"
+    },
+    "id": "f263be45-493e-4a40-936f-2d1c9a5c8b4d",
+    "title": "MOTHERS DAY",
+    "description": "HAPPY MOTHERS DAY TO ALL MOTHERS OUT THERE",
+    "start_date": "2026-05-10",
+    "end_date": "2026-05-10",
+    "visibility": "Other",
+    "eventType": "Other",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:09:15.239408+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc3ac3cc88937a95f14206"
+    },
+    "id": "4668e9c3-fbb1-4347-a05f-62277ce3c51f",
+    "title": "EID AL HAJJ",
+    "description": "TENTATIVE",
+    "start_date": "2026-05-27",
+    "end_date": "2026-05-27",
+    "visibility": "Holiday",
+    "eventType": "Holiday",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:09:55.598844+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc3af0cc88937a95f14207"
+    },
+    "id": "67457478-d1eb-4208-880a-a67a2c7e3660",
+    "title": "MID TERM TEST STARTS",
+    "description": "",
+    "start_date": "2026-05-11",
+    "end_date": "2026-05-11",
+    "visibility": "Exam",
+    "eventType": "Exam",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:10:40.267574+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc3b19cc88937a95f14208"
+    },
+    "id": "25080545-fc0f-4842-befe-958f7a6804ac",
+    "title": "MID TERM TESTS ENDS",
+    "description": "",
+    "start_date": "2026-05-13",
+    "end_date": "2026-05-13",
+    "visibility": "Exam",
+    "eventType": "Exam",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:11:21.301833+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc3b2ccc88937a95f14209"
+    },
+    "id": "243227d1-4be4-40c7-add0-4fefcfffb2cd",
+    "title": "MADRASSA EXAMS STARTS",
+    "description": "",
+    "start_date": "2026-05-04",
+    "end_date": "2026-05-04",
+    "visibility": "Exam",
+    "eventType": "Exam",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:11:40.987594+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc3b3ecc88937a95f1420a"
+    },
+    "id": "3ffcb7db-84bd-4cc9-a1b2-63689f4fe331",
+    "title": "MADRASSA EXAMS END",
+    "description": "",
+    "start_date": "2026-05-08",
+    "end_date": "2026-05-08",
+    "visibility": "Exam",
+    "eventType": "Exam",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:11:58.343461+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc3b79cc88937a95f1420b"
+    },
+    "id": "b7bc3f64-86e1-4c5b-9c7d-a0ddb340b270",
+    "title": "FIRST TERM EXAMS STARTS",
+    "description": "",
+    "start_date": "2026-06-17",
+    "end_date": "2026-06-17",
+    "visibility": "Exam",
+    "eventType": "Exam",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:12:57.629933+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc3bc3cc88937a95f1420c"
+    },
+    "id": "cdf8d345-2c73-4590-8dd6-1c8212accf08",
+    "title": "FIRST TERM EXAMS ENDS",
+    "description": "",
+    "start_date": "2026-06-25",
+    "end_date": "2026-06-25",
+    "visibility": "Exam",
+    "eventType": "Exam",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:14:11.394204+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc3bf5cc88937a95f1420d"
+    },
+    "id": "a0413441-4f3b-4c4f-8408-ea9e6f8fbde5",
+    "title": "FATHERS DAY",
+    "description": "HAPPY FATHERS DAY TO ALL HEROS OUT THERE",
+    "start_date": "2026-06-21",
+    "end_date": "2026-06-21",
+    "visibility": "Other",
+    "eventType": "Other",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:15:01.498952+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc3d2fcc88937a95f1420e"
+    },
+    "id": "c0e01ab0-18d6-47ac-b94a-6dce7e5a33a9",
+    "title": "EID BREAK STARTS",
+    "description": "SCHOOL CLOSED",
+    "start_date": "2026-05-25",
+    "end_date": "2026-05-25",
+    "visibility": "Holiday",
+    "eventType": "Holiday",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:20:15.683656+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc3d73cc88937a95f1420f"
+    },
+    "id": "52efbfd5-e386-42f6-9493-77f8d2303030",
+    "title": "EID BREAK ENDS",
+    "description": "SCHOOL REOPENS",
+    "start_date": "2026-06-01",
+    "end_date": "2026-06-01",
+    "visibility": "Holiday",
+    "eventType": "Holiday",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:21:23.548021+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc3dc4cc88937a95f14210"
+    },
+    "id": "e1ff65d4-4969-412c-8535-ab9c72109758",
+    "title": "FIRST TERM HOLIDAYS",
+    "description": "SCHOOL CLOSED FOR FIRST TERM HOLIDAYS",
+    "start_date": "2026-06-29",
+    "end_date": "2026-06-29",
+    "visibility": "Holiday",
+    "eventType": "Holiday",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:22:44.442692+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc3e11cc88937a95f14211"
+    },
+    "id": "04c48e53-dca1-4ae6-b65a-3b6f4f0e8da1",
+    "title": "FIRST TERM HLIDAY ENDS",
+    "description": "SCHOOL RESUMES",
+    "start_date": "2026-07-06",
+    "end_date": "2026-07-06",
+    "visibility": "Holiday",
+    "eventType": "Holiday",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:24:01.331521+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc3e3acc88937a95f14212"
+    },
+    "id": "a9b0e187-ee16-498e-bd76-77cf5c62157d",
+    "title": "SABA SABA",
+    "description": "HOLIDAY",
+    "start_date": "2026-07-07",
+    "end_date": "2026-07-07",
+    "visibility": "Holiday",
+    "eventType": "Holiday",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:24:42.959002+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc3e68cc88937a95f14213"
+    },
+    "id": "39688dd6-2e16-4ccf-8190-f54134a2acec",
+    "title": "COOKING DAY",
+    "description": "SCHOOL EVENT",
+    "start_date": "2026-07-31",
+    "end_date": "2026-07-31",
+    "visibility": "Activity",
+    "eventType": "Activity",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:25:28.577860+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc3e88cc88937a95f14214"
+    },
+    "id": "22766cc2-1e66-4552-9123-2f163588ad10",
+    "title": "MAULID DAY",
+    "description": "",
+    "start_date": "2026-08-26",
+    "end_date": "2026-08-26",
+    "visibility": "Holiday",
+    "eventType": "Holiday",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:26:00.981079+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc3ec2cc88937a95f14215"
+    },
+    "id": "eeabe802-c3fb-44d3-8a53-51984b7eb757",
+    "title": "SECOND MID TERM EXAMS STARTS",
+    "description": "",
+    "start_date": "2026-09-09",
+    "end_date": "2026-09-09",
+    "visibility": "Exam",
+    "eventType": "Exam",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:26:58.876353+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc3eefcc88937a95f14216"
+    },
+    "id": "4a17b3c1-6aa0-4111-8c4d-81a43d26d977",
+    "title": "SECOND MIDTERM EXAMS ENDS",
+    "description": "",
+    "start_date": "2026-09-17",
+    "end_date": "2026-09-17",
+    "visibility": "Activity",
+    "eventType": "Activity",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:27:43.651004+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc3f1ecc88937a95f14217"
+    },
+    "id": "1963b891-59c1-4898-8a2c-cacd8f7a9df9",
+    "title": "SPELLING BEE",
+    "description": "SPELLING BEE COMPETITION TO ALL STUDENTS",
+    "start_date": "2026-09-21",
+    "end_date": "2026-09-21",
+    "visibility": "Activity",
+    "eventType": "Activity",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:28:30.618547+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc3f39cc88937a95f14218"
+    },
+    "id": "b9b7075b-f000-4ed7-8e34-c757fefdc71a",
+    "title": "NYERERE DAY",
+    "description": "SCHOOL CLOSED",
+    "start_date": "2026-10-14",
+    "end_date": "2026-10-14",
+    "visibility": "Holiday",
+    "eventType": "Holiday",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:28:57.143729+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc3fb8cc88937a95f14219"
+    },
+    "id": "f033157d-8a52-4042-aa37-51add6130b82",
+    "title": "GRADE NATIONAL ASSESSMENTS ",
+    "description": "EXAMS STARTS",
+    "start_date": "2026-10-12",
+    "end_date": "2026-10-12",
+    "visibility": "Exam",
+    "eventType": "Exam",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:31:04.971368+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc408dcc88937a95f1421a"
+    },
+    "id": "42308696-5d8c-47d6-9d0b-635030cfe978",
+    "title": "END TERM EXAMS",
+    "description": "FINAL EXAM",
+    "start_date": "2026-09-22",
+    "end_date": "2026-09-22",
+    "visibility": "Exam",
+    "eventType": "Exam",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:34:37.628067+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc40f1cc88937a95f1421b"
+    },
+    "id": "5a99aa73-50cc-496f-a329-f4a6a4107d13",
+    "title": "SCHOOL TRIP",
+    "description": "",
+    "start_date": "2026-09-26",
+    "end_date": "2026-09-26",
+    "visibility": "Activity",
+    "eventType": "Activity",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:36:17.205351+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc412bcc88937a95f1421e"
+    },
+    "id": "986609a3-f6df-4358-8a05-587de28851ce",
+    "title": "ANNUAL HOLIDAY",
+    "description": "SCHOOL CLOSED FOR ANNUAL HOLIDAY\n",
+    "start_date": "2026-11-30",
+    "end_date": "2026-11-30",
+    "visibility": "Holiday",
+    "eventType": "Holiday",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:37:15.726677+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc415ccc88937a95f1421f"
+    },
+    "id": "df075aa2-85fc-4f65-93e0-48432c4492b4",
+    "title": "END OF ANNUAL HOLIDAY",
+    "description": "SCHOOL REOPENS ",
+    "start_date": "2026-12-31",
+    "end_date": "2026-12-31",
+    "visibility": "Holiday",
+    "eventType": "Holiday",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-07T07:38:04.569260+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a04435b7ff5ad1ef2edd5c3"
+    },
+    "id": "b6b3eb06-60e0-47de-a5ff-0ecea57b9116",
+    "title": "QURBAN",
+    "description": "''FESTIVSL OF SACRIFICE''.IT COMMEMORATES PROPHET IBRAHIM'S WILLINGNESS TO SACRIFICE HIS SON ISMAIL(A.S) IN OBEDIENCE TO ALLAH (S.A) AND ALLAH'S PROVISION OF A RAM TO SACRIFICE INSTEAD.",
+    "start_date": "2026-05-21",
+    "end_date": "2026-05-21",
+    "visibility": "Activity",
+    "eventType": "Activity",
+    "chain": "LALE",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-13T09:24:43.946310+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0443c57ff5ad1ef2edd5c4"
+    },
+    "id": "46ba0baa-06d6-4e1e-b55d-a9199a0eb97b",
+    "title": "GARDENING",
+    "description": "KIDS LEARN ALL ABOUT GARDENING, TOOLS, VEGETABLES, FRUITS ETC",
+    "start_date": "2026-05-22",
+    "end_date": "2026-05-22",
+    "visibility": "Activity",
+    "eventType": "Activity",
+    "chain": "LALE",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-05-13T09:26:29.051502+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a3cba074033f7f72fdf8bad"
+    },
+    "id": "e13f2af7-a636-4a51-b796-84fca1673474",
+    "title": "Back to school",
+    "description": "Start of the Second term ",
+    "start_date": "2026-07-08",
+    "end_date": "2026-07-08",
+    "visibility": "Other",
+    "eventType": "Other",
+    "chain": null,
+    "created_by": null,
+    "created_by_role": null,
+    "created_at": "2026-06-25T05:17:59.384168+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a6c6ae5cffdf6b9c19d0ed6"
+    },
+    "id": "9bc6ec31-7fae-4df1-9834-808c083ca2e9",
+    "title": "SCHOOL TRIP",
+    "description": "",
+    "start_date": "2026-09-19",
+    "end_date": "2026-09-19",
+    "visibility": "Other",
+    "eventType": "Other",
+    "chain": "DLP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-07-31T09:29:09.859319+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a8a764eefde14e3715728dc"
+    },
+    "id": "9ce96521-a675-43d3-ae63-b5de0a2df305",
+    "title": "Maulid Day",
+    "description": "National holiday",
+    "start_date": "2026-08-25",
+    "end_date": "2026-08-25",
+    "visibility": "Holiday",
+    "eventType": "Holiday",
+    "chain": "DUP",
+    "created_by": null,
+    "created_by_role": "principal",
+    "created_at": "2026-08-23T04:25:50.582293+00:00"
+  }
+]

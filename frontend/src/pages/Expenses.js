@@ -69,8 +69,8 @@ function Expenses() {
   const userRole = currentUser?.role?.toLowerCase();
   const isPrincipal = userRole === 'principal';
   const isDirectorOrCoordinator = ['director', 'coordinator'].includes(userRole);
-  // Only principals can edit/delete expenses
-  const canEditExpenses = isPrincipal;
+  // Principals and coordinators can edit/delete expenses
+  const canEditExpenses = isPrincipal || userRole === 'coordinator';
   // Directors and coordinators can add expenses
   const canAddExpenses = isPrincipal || isDirectorOrCoordinator;
   // Principals see only their chain, directors/coordinators can filter

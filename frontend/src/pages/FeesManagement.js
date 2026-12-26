@@ -32,10 +32,18 @@ function FeesManagement() {
   
     const [selectedChain, setSelectedChain] = useState('');
   
+  // Academic year the payment belongs to. This is what the Financial Report /
+  // Fees Management year filter matches on, so it MUST be sent when recording
+  // a payment — otherwise the backend defaults it to the current year and the
+  // payment can never be found under any other year.
+  const currentYear = new Date().getFullYear();
+  const PAYMENT_YEAR_OPTIONS = Array.from({ length: 10 }, (_, i) => String(2035 - i));
+
   const [paymentForm, setPaymentForm] = useState({
     fee_structure_id: '', amount: '', payment_method: 'cash', reference_no: '', notes: '',
-    uniform_fee: '', admission_fee: ''
+    uniform_fee: '', admission_fee: '', academic_year: String(currentYear)
   });
+
 
   const [editingPayment, setEditingPayment] = useState(null);
   const [showEditPaymentModal, setShowEditPaymentModal] = useState(false);
@@ -46,6 +54,15 @@ function FeesManagement() {
   const [pagination, setPagination] = useState({ page: 1, page_size: 20, total: 0, total_pages: 0 });
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
+  // Year filter for the "All Students" fee table. '' = all years. When a year
+  // is selected the backend only counts payments/fees belonging to that year,
+  // so the Paid / Outstanding / Status columns reflect that year's activity.
+  // Fixed academic-year range: 2026 → 2035 (newest first). '' = all years.
+  const YEAR_OPTIONS = ['', ...Array.from({ length: 10 }, (_, i) => String(2035 - i))];
+  // Default to the CURRENT year (not "All Years") so we don't fire an
+  // expensive all-years query on every open. The user can still pick
+  // "All Years" explicitly.
+  const [yearFilter, setYearFilter] = useState(String(currentYear));
   const [activeTab, setActiveTab] = useState(
     ['secretary', 'principal', 'director'].includes(currentUser?.role?.toLowerCase()) ? 'payments' : 'all-students'
   ); // 'payments' or 'all-students'
@@ -266,14 +283,18 @@ function FeesManagement() {
           uniform_fee_details: paymentForm.uniform_fee,
           admission_fee_details: paymentForm.admission_fee,
           chain: selectedStudent.chain,
-          received_by: currentUser?.id || 'unknown'
+          received_by: currentUser?.id || 'unknown',
+          // Tag the payment with the selected academic year so the year
+          // filter in the Financial Report / All Students table can find it.
+          academic_year: parseInt(paymentForm.academic_year, 10) || currentYear
         })
       });
       
       if (response.ok) {
         toast.success('Payment recorded');
         setShowPaymentModal(false);
-        setPaymentForm({ fee_structure_id: '', amount: '', payment_method: 'cash', reference_no: '', notes: '', uniform_fee: '', admission_fee: '' });
+        setPaymentForm({ fee_structure_id: '', amount: '', payment_method: 'cash', reference_no: '', notes: '', uniform_fee: '', admission_fee: '', academic_year: String(currentYear) });
+
         handleSelectStudent(selectedStudent);
         loadData();
       } else {
@@ -700,6 +721,11 @@ function FeesManagement() {
       if (selectedChain) {
         params.set('chain', selectedChain);
       }
+      // Year filter: only count payments/fees belonging to the selected year.
+      if (yearFilter) {
+        params.set('year', yearFilter);
+        params.set('fee_year', yearFilter);
+      }
       const url = `${API_URL}/api/all-student-fees?${params.toString()}`;
       const response = await fetch(url, { headers: getAuthHeaders() });
       if (!response.ok) {
@@ -746,7 +772,7 @@ function FeesManagement() {
       setCurrentPage(1);
       loadAllStudentFees(1, pageSize);
     }
-  }, [activeTab, selectedChain]);
+  }, [activeTab, selectedChain, yearFilter]);
 
   const exportToCSV = () => {
     if (!allStudentFees || allStudentFees.length === 0) {
@@ -1084,12 +1110,24 @@ function FeesManagement() {
                         </div>
                         <div className="fee-stat-label">Paid</div>
                       </div>
-                      <div className="fee-stat">
-                        <div className="fee-stat-value" style={{ color: '#ef4444' }}>
-                          TZS {studentFeeData.balance?.toLocaleString()}
+                      {/* Balance = collectible debt only. If the student paid
+                          MORE than their fee, show a green "+Overpaid" credit
+                          instead of a negative balance. */}
+                      {studentFeeData.balance < 0 ? (
+                        <div className="fee-stat">
+                          <div className="fee-stat-value" style={{ color: '#16a34a' }}>
+                            +TZS {Math.abs(studentFeeData.balance).toLocaleString()}
+                          </div>
+                          <div className="fee-stat-label">Overpaid</div>
                         </div>
-                        <div className="fee-stat-label">Balance</div>
-                      </div>
+                      ) : (
+                        <div className="fee-stat">
+                          <div className="fee-stat-value" style={{ color: '#ef4444' }}>
+                            TZS {studentFeeData.balance?.toLocaleString()}
+                          </div>
+                          <div className="fee-stat-label">Balance</div>
+                        </div>
+                      )}
                     </div>
                     
                     <div style={{ textAlign: 'center', marginBottom: '1rem' }}>
@@ -1252,6 +1290,28 @@ function FeesManagement() {
           <div className="panel-header">
             <div className="panel-title"><Users size={16} /> All Students Fee Status</div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              {/* Year filter: re-queries the backend so Paid / Outstanding /
+                  Status reflect only the selected year's payments. */}
+              <select
+                value={yearFilter}
+                onChange={(e) => setYearFilter(e.target.value)}
+                title="Filter payments and fees by year"
+                data-testid="fees-year-filter"
+                style={{
+                  background: 'rgba(15, 23, 42, 0.6)',
+                  border: '1px solid rgba(51, 65, 85, 0.5)',
+                  borderRadius: '0.5rem',
+                  padding: '0.4rem 0.6rem',
+                  color: '#f8fafc',
+                  fontSize: '0.8rem',
+                  outline: 'none',
+                  cursor: 'pointer'
+                }}
+              >
+                {YEAR_OPTIONS.map(y => (
+                  <option key={y || 'all'} value={y}>{y ? `Year ${y}` : 'All Years'}</option>
+                ))}
+              </select>
               {/* Search input for filtering by name or admission number */}
               <div style={{ position: 'relative' }}>
                 <Search size={14} style={{ position: 'absolute', left: '0.5rem', top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} />
@@ -1369,6 +1429,9 @@ function FeesManagement() {
                       <td style={{ padding: '0.75rem 0.5rem', textAlign: 'right', color: '#16a34a', fontWeight: 600, borderRight: '1px solid #e2e8f0' }}>
                         TZS {item.total_paid?.toLocaleString() || '0'}
                       </td>
+                      {/* Balance = collectible debt only. If the student paid
+                          MORE than their fee, show a green "+Overpaid" credit
+                          instead of a negative balance. */}
                       <td style={{ 
                         padding: '0.75rem 0.5rem', 
                         textAlign: 'right', 
@@ -1376,7 +1439,9 @@ function FeesManagement() {
                         fontWeight: 600,
                         borderRight: '1px solid #e2e8f0'
                       }}>
-                        TZS {item.balance?.toLocaleString() || '0'}
+                        {item.balance < 0
+                          ? `+TZS ${Math.abs(item.balance).toLocaleString()}`
+                          : `TZS ${(item.balance || 0).toLocaleString()}`}
                       </td>
                       <td style={{ padding: '0.75rem 0.5rem', textAlign: 'center' }}>
                         {getStatusBadge(item.status, item.student_status)}
@@ -1701,14 +1766,30 @@ function FeesManagement() {
                   </div>
                 </div>
 
-                <div className="form-group">
-                  <label className="form-label">Reference No.</label>
-                  <input
-                    type="text"
-                    className="form-input"
-                    value={paymentForm.reference_no}
-                    onChange={(e) => setPaymentForm({...paymentForm, reference_no: e.target.value})}
-                  />
+                <div className="form-row">
+                  <div className="form-group">
+                    <label className="form-label">Academic Year *</label>
+                    <select
+                      className="form-select"
+                      value={paymentForm.academic_year}
+                      onChange={(e) => setPaymentForm({...paymentForm, academic_year: e.target.value})}
+                      data-testid="payment-academic-year"
+                      title="Year this payment belongs to (used by the year filter)"
+                    >
+                      {PAYMENT_YEAR_OPTIONS.map(y => (
+                        <option key={y} value={y}>{y}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label">Reference No.</label>
+                    <input
+                      type="text"
+                      className="form-input"
+                      value={paymentForm.reference_no}
+                      onChange={(e) => setPaymentForm({...paymentForm, reference_no: e.target.value})}
+                    />
+                  </div>
                 </div>
                 
                 <div className="form-group">
@@ -1729,6 +1810,7 @@ function FeesManagement() {
                 <button type="submit" className="btn btn-success">
                   <CreditCard size={16} /> Record Payment
                 </button>
+
               </div>
             </form>
           </div>

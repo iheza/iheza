@@ -1,0 +1,138 @@
+[
+  {
+    "_id": {
+      "$oid": "6a3a6aded33b5924bef87a9d"
+    },
+    "title": "The Whispering Woods",
+    "author": "IHEZA Education",
+    "category": "literature",
+    "description": "A captivating story about the magical Whispering Woods, perfect for Grade 4 students.",
+    "grade_level": "Grade 4",
+    "subject": "English",
+    "file_url": "/uploads/ebooks/the-whispering-woods-playbook.html",
+    "chain": "DUP",
+    "uploaded_by": "system",
+    "uploaded_at": "2026-06-22T17:57:16.940955+00:00",
+    "created_at": "2026-06-23T11:15:42.240783+00:00",
+    "locked": true
+  },
+  {
+    "_id": {
+      "$oid": "6a3a6b35d33b5924bef87aa0"
+    },
+    "title": "The Magical Paintbrush",
+    "author": "IHEZA Education",
+    "category": "literature",
+    "description": "A heartwarming story about a boy named Leo who discovers a magical paintbrush and learns that the greatest magic of all is a kind heart. Perfect for Grade 4 students.",
+    "grade_level": "Grade 4",
+    "subject": "English",
+    "file_url": "/uploads/ebooks/the-magical-paintbrush.html",
+    "chain": "DUP",
+    "uploaded_by": "system",
+    "uploaded_at": "2026-06-23T08:39:36.073930+00:00",
+    "created_at": "2026-06-23T11:17:09.757099+00:00",
+    "locked": true
+  },
+  {
+    "_id": {
+      "$oid": "6a3a6b35d33b5924bef87aa2"
+    },
+    "title": "Oliver Twist",
+    "author": "Charles Dickens (Adapted for Grade 6)",
+    "category": "literature",
+    "description": "The classic tale of Oliver Twist, adapted for Grade 6 students. Follow Oliver's journey through Victorian London as he finds friendship and discovers his true identity.",
+    "grade_level": "Grade 6",
+    "subject": "English",
+    "file_url": "/uploads/ebooks/oliver-twist.html",
+    "chain": "DUP",
+    "uploaded_by": "system",
+    "uploaded_at": "2026-06-23T09:42:50.722279+00:00",
+    "created_at": "2026-06-23T11:17:09.856849+00:00",
+    "locked": true
+  },
+  {
+    "_id": {
+      "$oid": "6a3a6b35d33b5924bef87aa4"
+    },
+    "title": "Oliver: The Boy Who Found Balance",
+    "author": "IHEZA Education",
+    "category": "literature",
+    "description": "A heartwarming story about Oliver, a boy who loves food more than anything, and his journey to find balance and health. Perfect for Grade 6 students.",
+    "grade_level": "Grade 6",
+    "subject": "English",
+    "file_url": "/uploads/ebooks/oliver-the-boy-who-found-balance.html",
+    "chain": "DUP",
+    "uploaded_by": "system",
+    "uploaded_at": "2026-06-23T09:48:16.552411+00:00",
+    "created_at": "2026-06-23T11:17:09.958979+00:00",
+    "locked": true
+  },
+  {
+    "_id": {
+      "$oid": "6a3a6b8dd33b5924bef87aa6"
+    },
+    "title": "Against the Tides",
+    "author": "IHEZA Education",
+    "category": "literature",
+    "description": "A powerful story about Liam, a teenager who learns to respect the ocean the hard way. When he sees a young boy drowning, he must overcome his fears and find the courage to help. Perfect for Grade 5 students.",
+    "grade_level": "Grade 5",
+    "subject": "English",
+    "file_url": "/uploads/ebooks/against-the-tides.html",
+    "chain": "DUP",
+    "uploaded_by": "system",
+    "uploaded_at": "2026-06-23T09:52:15.829756+00:00",
+    "created_at": "2026-06-23T11:18:37.741406+00:00",
+    "locked": false
+  },
+  {
+    "_id": {
+      "$oid": "6a3a6b8dd33b5924bef87aa8"
+    },
+    "title": "The Magic of Numbers",
+    "author": "IHEZA Education",
+    "category": "literature",
+    "description": "A heartwarming play in three acts about Jason, a 12-year-old who struggles with math. With the help of his teacher Mr. Sam, he discovers that math is like a language, a mystery, and a game. Jason goes from hating fractions to winning the Math Challenge! Perfect for Grade 5 students.",
+    "grade_level": "Grade 5",
+    "subject": "English",
+    "file_url": "/uploads/ebooks/the-magic-of-numbers.html",
+    "chain": "DUP",
+    "uploaded_by": "system",
+    "uploaded_at": "2026-06-23T09:55:42.428787+00:00",
+    "created_at": "2026-06-23T11:18:37.816695+00:00",
+    "locked": true
+  },
+  {
+    "_id": {
+      "$oid": "6a3a6b8dd33b5924bef87aaa"
+    },
+    "title": "The Dreamer",
+    "author": "IHEZA Education",
+    "category": "literature",
+    "description": "A story about Fakihi, a 12-year-old boy from Mwanza, Tanzania, who dreams of becoming a football superstar. Despite poverty and mockery, he trains with a tattered ball, finds a mentor in Mzee Juma, and journeys to Dar es Salaam for a tournament that changes his life. A tale of determination, hard work, and never giving up.",
+    "grade_level": "Grade 7",
+    "subject": "English",
+    "file_url": "/uploads/ebooks/the-dreamer.html",
+    "chain": "DUP",
+    "uploaded_by": "system",
+    "uploaded_at": "2026-06-23T09:58:06.727042+00:00",
+    "created_at": "2026-06-23T11:18:37.910912+00:00",
+    "locked": true
+  },
+  {
+    "_id": {
+      "$oid": "6a3a6b8dd33b5924bef87aac"
+    },
+    "title": "The Weight of Envy",
+    "author": "IHEZA Education",
+    "category": "literature",
+    "description": "Emma and Clara are best friends until jealousy tears them apart. Clara's envy of Emma's academic brilliance leads to bullying, sabotage, and heartbreak. But when Emma's spirit is nearly broken, Clara must confront her actions and find a path to redemption. A powerful story about jealousy, forgiveness, and the strength of true friendship.",
+    "grade_level": "Grade 7",
+    "subject": "English",
+    "file_url": "/uploads/ebooks/the-weight-of-envy.html",
+    "chain": "DUP",
+    "uploaded_by": "system",
+    "uploaded_at": "2026-06-23T09:58:06.727058+00:00",
+    "created_at": "2026-06-23T11:18:37.993697+00:00",
+    "locked": false
+  }
+]

@@ -137,6 +137,9 @@ async def main():
                 'balance': amount,
                 'status': 'pending',
                 'fee_type': 'tuition',
+                # Tag with the academic year so the year filter can find it
+                # without falling back to a created_at range scan.
+                'academic_year': now.year,
                 'created_at': now.isoformat(),
                 'updated_at': now.isoformat(),
             })
@@ -188,6 +191,9 @@ async def main():
                 'fee_type': 'tuition',
                 'payment_method': rng.choice(['cash', 'mobile', 'bank']),
                 'reference_no': f"SEED-{str(uuid.uuid4())[:8].upper()}",
+                # Tag with the academic year of the payment date so the year
+                # filter can find it without a created_at range scan.
+                'academic_year': pay_date.year,
                 'created_at': pay_date.isoformat(),
             })
             pay_created += 1

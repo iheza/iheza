@@ -587,6 +587,16 @@
   background: #7f8c8d;
 }
 
+.clear-btn {
+  background: #e74c3c;
+  color: white;
+}
+
+.clear-btn:hover {
+  background: #c0392b;
+}
+
+
 /* ========================================
    SUBJECT EVALUATION STYLES
    ======================================== */

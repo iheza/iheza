@@ -1,13 +1,28 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useSelector } from 'react-redux';
 import { selectCurrentUser } from '../store/slices/authSlice';
+import { API_URL } from '../config/api';
 
 function UniformReport() {
   const currentUser = useSelector(selectCurrentUser);
   const currentUserName = currentUser?.name || currentUser?.first_name || 'User';
+  // Only the Coordinator may edit the uniform report. Everyone else is
+  // read-only (but can still download the stock movement history).
+  const isCoordinator = (currentUser?.role || '').toLowerCase() === 'coordinator';
+  const canEdit = isCoordinator;
   const [savedMsg, setSavedMsg] = useState('');
   const [lastSaved, setLastSaved] = useState(null);
+  const [loading, setLoading] = useState(true);
   const sheetRef = useRef(null);
+
+  // Auth headers for backend persistence
+  const getAuthHeaders = () => {
+    const token = localStorage.getItem('sessionToken');
+    return {
+      'Content-Type': 'application/json',
+      ...(token && { 'Authorization': `Bearer ${token}` }),
+    };
+  };
 
 
   // Product → sizes mapping (per-size stock tracking — one row per size)
@@ -22,6 +37,32 @@ function UniformReport() {
     { name: "Deniz Upper Long-Sleeve Sports Dress", sizes: ["XS", "S", "M", "L", "XL", "XXL", "XXXL", "2XL", "3XL", "4XL"] },
   ];
 
+  // Fixed unit prices per product (TZS). These are NOT entered manually — they
+  // are the standard uniform prices used to derive revenue analytics from the
+  // Products & Sizes stock and the Stock Exit movements.
+  const PRICES = {
+    "Girls' T-Shirt": 25000,
+    "Boys' T-Shirt": 25000,
+    "Girls' Skirt": 35000,
+    "Boys' Trousers": 35000,
+    "Sports T-Shirt": 15000,
+    "Deniz Upper Long-Sleeve Sports Dress": 15000,
+    "Sports Tracksuit": 25000,
+  };
+  const priceOf = (product) => PRICES[product] || 0;
+  // Format a number as TZS currency, e.g. 1,250,000 TZS
+  const fmtTZS = (v) => `${Math.round(Number(v) || 0).toLocaleString('en-US')} TZS`;
+
+
+  // Editable sizes per product — the SOURCE OF TRUTH for size numbers.
+  // Initialised from PRODUCTS but can be edited in the Products & Sizes table;
+  // the Stock Exit table renders its Size column from this same state.
+  const buildInitialSizes = () => {
+    const m = {};
+    PRODUCTS.forEach(p => { m[p.name] = [...p.sizes]; });
+    return m;
+  };
+  const [sizes, setSizes] = useState(buildInitialSizes);
 
   // Build initial per-size stock object (keyed by "Product__Size").
   // All values start at 0 — the Products & Sizes table is the source of truth
@@ -40,6 +81,16 @@ function UniformReport() {
   const [history, setHistory] = useState([]);
   // Track last processed exit quantity per row to avoid duplicate history entries
   const lastExitQtyRef = useRef({});
+  // Per-row exit status keyed by "Product__Size": '' (empty) | 'pending' | 'recorded'
+  const [exitStatus, setExitStatus] = useState({});
+
+  // Per-size "last updated" timestamps (keyed by "Product__Size")
+  const [lastUpdated, setLastUpdated] = useState({});
+  const lastUpdatedFor = (product, size) => lastUpdated[stockKey(product, size)] || '';
+
+  // Stock Movement History filters: by exact date (YYYY-MM-DD) and/or month (YYYY-MM)
+  const [historyDateFilter, setHistoryDateFilter] = useState('');
+  const [historyMonthFilter, setHistoryMonthFilter] = useState('');
 
 
 
@@ -49,7 +100,9 @@ function UniformReport() {
   const productTotal = (product) => {
     const p = PRODUCTS.find(x => x.name === product);
     if (!p) return 0;
-    return p.sizes.reduce((sum, sz) => sum + (stock[stockKey(product, sz)] || 0), 0);
+    // Use the editable `sizes` state (source of truth) so totals reflect edits
+    const sizeList = sizes[product] || p.sizes;
+    return sizeList.reduce((sum, sz) => sum + (stock[stockKey(product, sz)] || 0), 0);
   };
 
 
@@ -87,23 +140,89 @@ function UniformReport() {
   const barClass = (v) => (v < 20 ? 'low' : v < 50 ? 'medium' : 'high');
   const barColor = (v) => (v < 20 ? '#c0392b' : v < 50 ? '#856404' : '#1a7a3a');
 
-  // Load saved edits from localStorage on mount
+  // ─── REVENUE ANALYTICS (derived from stock + stock-exit movements only) ───
+  // Units SOLD per product = total quantity that has left via Stock Exit
+  // movements (history entries of type 'Stock Exit'). Units REMAINING per
+  // product = current stock in the Products & Sizes table. Expected revenue
+  // if all remaining uniforms are sold = remaining units × unit price.
+  const soldUnitsByProduct = {};
+  history.forEach((h) => {
+    if (h.type !== 'Stock Exit') return;
+    const q = Math.abs(Number(h.qty) || 0);
+    soldUnitsByProduct[h.product] = (soldUnitsByProduct[h.product] || 0) + q;
+  });
+
+  const revenueRows = PRODUCTS.map((p) => {
+    const price = priceOf(p.name);
+    const remainingUnits = productTotal(p.name);
+    const soldUnits = soldUnitsByProduct[p.name] || 0;
+    const soldRevenue = soldUnits * price;
+    const remainingRevenue = remainingUnits * price;
+    return {
+      name: p.name,
+      price,
+      remainingUnits,
+      soldUnits,
+      soldRevenue,
+      remainingRevenue,
+      totalRevenue: soldRevenue + remainingRevenue,
+    };
+  });
+
+  const totalSoldRevenue = revenueRows.reduce((s, r) => s + r.soldRevenue, 0);
+  const totalRemainingRevenue = revenueRows.reduce((s, r) => s + r.remainingRevenue, 0);
+  const totalExpectedRevenue = totalSoldRevenue + totalRemainingRevenue;
+  const totalSoldUnits = revenueRows.reduce((s, r) => s + r.soldUnits, 0);
+  const totalRemainingUnits = revenueRows.reduce((s, r) => s + r.remainingUnits, 0);
+  const maxRevenue = Math.max(1, ...revenueRows.map((r) => r.totalRevenue));
+  const revBarHeight = (v) => Math.max(6, Math.round((v / maxRevenue) * 100));
+
+  // Load saved inventory from the BACKEND on mount (falls back to localStorage
+  // if the backend is unreachable, so the page still works offline).
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem('iheza_uniform_edits');
-      if (saved) {
-        const data = JSON.parse(saved);
-        setLastSaved(data.savedAt || null);
-        if (data.stock) {
-          setStock(data.stock);
+    let cancelled = false;
+    const load = async () => {
+      // First apply any local cache so the UI renders instantly
+      try {
+        const saved = localStorage.getItem('iheza_uniform_edits');
+        if (saved) {
+          const data = JSON.parse(saved);
+          if (data.sizes) setSizes(prev => ({ ...prev, ...data.sizes }));
+          if (data.stock) setStock(prev => ({ ...buildInitialStock(), ...data.stock }));
+          if (data.history && Array.isArray(data.history)) setHistory(data.history);
+          if (data.lastUpdated) setLastUpdated(data.lastUpdated);
+          if (data.savedAt) setLastSaved(data.savedAt);
         }
-        if (data.history && Array.isArray(data.history)) {
-          setHistory(data.history);
-        }
+      } catch (e) {
+        // ignore
       }
-    } catch (e) {
-      // ignore
-    }
+
+      // Then fetch the authoritative copy from the backend database
+      try {
+        const res = await fetch(`${API_URL}/api/uniform-inventory`, {
+          headers: getAuthHeaders(),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (cancelled) return;
+          if (data.sizes && Object.keys(data.sizes).length > 0) {
+            setSizes(prev => ({ ...prev, ...data.sizes }));
+          }
+          if (data.stock && Object.keys(data.stock).length > 0) {
+            setStock(prev => ({ ...buildInitialStock(), ...data.stock }));
+          }
+          if (Array.isArray(data.history)) setHistory(data.history);
+          if (data.lastUpdated) setLastUpdated(data.lastUpdated);
+          if (data.savedAt) setLastSaved(data.savedAt);
+        }
+      } catch (e) {
+        // Backend unreachable — keep the local cache
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+    load();
+    return () => { cancelled = true; };
   }, []);
 
   // Persist stock movement history to localStorage whenever it changes
@@ -140,7 +259,13 @@ function UniformReport() {
         const name = (tds[1]?.textContent || '').trim();
         if (name) currentProduct = name;
         const size = (tds[2]?.textContent || '').trim();
-        const val = parseInt((tds[3]?.textContent || '').replace(/[^\d-]/g, ''), 10) || 0;
+        // The stock cell is a controlled <input>, so its value lives in
+        // .value (textContent is empty). Fall back to textContent for any
+        // legacy contentEditable cells.
+        const stockCell = tds[3];
+        const inputEl = stockCell?.querySelector('input');
+        const rawVal = inputEl ? inputEl.value : (stockCell?.textContent || '');
+        const val = parseInt(String(rawVal).replace(/[^\d-]/g, ''), 10) || 0;
         if (currentProduct && size) {
           newStock[stockKey(currentProduct, size)] = val;
         }
@@ -188,6 +313,85 @@ function UniformReport() {
     return next;
   };
 
+  // LIVE stock entry: when the user types a number into a size's "Current Stock"
+  // input, update that product+size's stock immediately and record the timestamp.
+  const handleStockInput = (productName, size, rawValue) => {
+    if (!canEdit) return;
+    const val = Math.max(0, parseInt(rawValue, 10) || 0);
+    const key = stockKey(productName, size);
+    setStock(prev => ({ ...prev, [key]: val }));
+    setLastUpdated(prev => ({ ...prev, [key]: new Date().toLocaleString() }));
+  };
+
+  // EDITABLE SIZE: when the user edits a size number in the Products & Sizes
+  // table, update the `sizes` state (the source of truth). The Stock Exit table
+  // renders its Size column from this same state, so it updates automatically.
+  // We also migrate the stock value from the old size key to the new one.
+  const handleSizeInput = (productName, sizeIndex, rawValue) => {
+    if (!canEdit) return;
+    const newSize = String(rawValue).trim();
+    setSizes(prev => {
+      const list = [...(prev[productName] || [])];
+      const oldSize = list[sizeIndex];
+      list[sizeIndex] = newSize;
+      // Migrate stock value to the new key so counts aren't lost
+      if (oldSize !== undefined && oldSize !== newSize) {
+        setStock(prevStock => {
+          const next = { ...prevStock };
+          const oldKey = stockKey(productName, oldSize);
+          const newKey = stockKey(productName, newSize);
+          if (oldKey in next) {
+            next[newKey] = next[oldKey];
+            delete next[oldKey];
+          }
+          return next;
+        });
+      }
+      return { ...prev, [productName]: list };
+    });
+  };
+
+  // ADD ROW: append a new (empty) size row to a product. Because BOTH the
+  // Products & Sizes table and the Stock Exit table render from the same
+  // `sizes` state (mapped by index), the new row automatically appears in
+  // BOTH tables at the exact same position. We also initialise its stock key
+  // to 0 so the Current Stock input and exit deductions work immediately.
+  const addRow = (productName) => {
+    if (!canEdit) return;
+    setSizes(prev => {
+      const list = [...(prev[productName] || [])];
+      // Use a unique placeholder size so the stock key doesn't collide with an
+      // existing row. The user can then type the real size number.
+      let n = list.length + 1;
+      let placeholder = `New ${n}`;
+      const existing = new Set(list);
+      while (existing.has(placeholder)) { n += 1; placeholder = `New ${n}`; }
+      list.push(placeholder);
+      // Initialise stock for the new size key
+      setStock(prevStock => ({ ...prevStock, [stockKey(productName, placeholder)]: 0 }));
+      return { ...prev, [productName]: list };
+    });
+  };
+
+  // REMOVE ROW: remove a size row from a product (and its stock key). Both
+  // tables update together since they share the `sizes` state.
+  const removeRow = (productName, sizeIndex) => {
+    if (!canEdit) return;
+    setSizes(prev => {
+      const list = [...(prev[productName] || [])];
+      const removed = list[sizeIndex];
+      list.splice(sizeIndex, 1);
+      if (removed !== undefined) {
+        setStock(prevStock => {
+          const next = { ...prevStock };
+          delete next[stockKey(productName, removed)];
+          return next;
+        });
+      }
+      return { ...prev, [productName]: list };
+    });
+  };
+
 
 
 
@@ -196,6 +400,7 @@ function UniformReport() {
   // to the matching product + size in the Products & Sizes table, and add a
   // transaction to the Stock Movement History.
   const handleExitInput = (e) => {
+    if (!canEdit) return;
     const td = e.target.closest('td');
     if (!td) return;
     const tr = td.closest('tr');
@@ -221,34 +426,83 @@ function UniformReport() {
     }
     const size = (tds[2]?.textContent || '').trim();
     const qty = parseInt((tds[3]?.textContent || '').replace(/[^\d-]/g, ''), 10) || 0;
-    if (!productName || !size || qty <= 0) return;
+    if (!productName || !size) return;
 
     // Track previous quantity for this row to deduct only the difference
     const rowKey = `${productName}__${size}`;
     const prevQty = lastExitQtyRef.current[rowKey] || 0;
+    const isPending = exitStatus[rowKey] === 'pending';
+
+    // ─── CLEARED / EMPTY QUANTITY ───
+    // If the user deletes the number from a row that is still PENDING (typed
+    // but not yet saved), fully undo the quick record: restore the stock that
+    // was deducted, remove the pending history entry, and clear the status.
+    // This prevents a phantom "-N" movement / stock deduction from persisting
+    // when the user simply clears the quantity before hitting Update.
+    if (qty <= 0) {
+      if (isPending && prevQty > 0) {
+        // Restore the previously deducted stock
+        setStock(prev => applyQty(prev, productName, size, prevQty));
+        // Remove the pending history entry for this product+size+date
+        setHistory(prevHist => prevHist.filter(
+          (h) => !(h.pending === true && h.product === productName && h.size === size && h.date === today)
+        ));
+        // Clear the status back to '—'
+        setExitStatus(prev => {
+          const next = { ...prev };
+          delete next[rowKey];
+          return next;
+        });
+      }
+      // Reset the tracked quantity for this row
+      lastExitQtyRef.current[rowKey] = 0;
+      return;
+    }
+
     const diff = qty - prevQty;
     if (diff === 0) return;
 
     // Apply the deduction difference to the specific product + size
     lastExitQtyRef.current[rowKey] = qty;
-    setStock(prev => applyQty(prev, productName, size, -diff));
-
-    // Add/update a transaction in the Stock Movement History
-    const recipient = (tds[4]?.textContent || '').trim();
-    const runningBalance = getStock(productName, size) - qty;
-    setHistory(prev => {
-      const existing = prev.filter(h => !(h.product === productName && h.size === size));
-      return [...existing, {
-        date: today,
-        product: productName,
-        size,
-        type: 'Stock Exit',
-        qty: -qty,
-        user: currentUserName,
-        recipient,
-        runningBalance: Math.max(0, runningBalance),
-
-      }];
+    // Mark this row as "pending" (typed but not yet saved)
+    setExitStatus(prev => ({ ...prev, [rowKey]: 'pending' }));
+    setStock(prev => {
+      const next = applyQty(prev, productName, size, -diff);
+      // Record the movement in history using the NEW running balance.
+      // We APPEND (not replace) so movements across different dates are all
+      // tracked. We update the most-recent PENDING entry for this same
+      // product+size on the same day (so re-typing a qty doesn't create
+      // duplicates), but never touch older days' or already-recorded movements.
+      const recipient = (tds[4]?.textContent || '').trim();
+      const newBalance = next[stockKey(productName, size)] || 0;
+      setHistory(prevHist => {
+        const entry = {
+          date: today,
+          product: productName,
+          size,
+          type: 'Stock Exit',
+          qty: -qty,
+          user: currentUserName,
+          recipient,
+          runningBalance: Math.max(0, newBalance),
+          pending: true,
+        };
+        // Find the last PENDING entry for this product+size on the same date
+        let lastIdx = -1;
+        for (let i = prevHist.length - 1; i >= 0; i--) {
+          if (prevHist[i].pending === true && prevHist[i].product === productName && prevHist[i].size === size && prevHist[i].date === today) {
+            lastIdx = i;
+            break;
+          }
+        }
+        if (lastIdx >= 0) {
+          const copy = prevHist.slice();
+          copy[lastIdx] = entry;
+          return copy;
+        }
+        return [...prevHist, entry];
+      });
+      return next;
     });
   };
 
@@ -260,88 +514,246 @@ function UniformReport() {
 
 
 
+  // ─── HISTORY FILTERING ───
+  // History entries store `date` as DD/MM/YYYY (en-GB). Convert to YYYY-MM-DD
+  // so it can be compared against <input type="date"> / <input type="month">.
+  const toISODate = (dmy) => {
+    if (!dmy) return '';
+    const parts = String(dmy).split('/');
+    if (parts.length === 3) {
+      const [d, m, y] = parts;
+      return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
+    }
+    return '';
+  };
+
+  const filteredHistory = history.filter((h) => {
+    const iso = toISODate(h.date);
+    if (historyDateFilter && iso !== historyDateFilter) return false;
+    if (historyMonthFilter && !iso.startsWith(historyMonthFilter)) return false;
+    return true;
+  });
+
+  // ─── EXCEL EXPORT (SpreadsheetML 2003 — opens natively in Excel) ───
+  const exportHistoryToExcel = () => {
+    const rows = filteredHistory.length > 0 ? filteredHistory : history;
+    const AMP = String.fromCharCode(38) + 'amp;';
+    const LT = String.fromCharCode(38) + 'lt;';
+    const GT = String.fromCharCode(38) + 'gt;';
+    const QUOT = String.fromCharCode(38) + 'quot;';
+    const esc = (v) => String(v == null ? '' : v)
+      .replace(/&/g, AMP).replace(/</g, LT).replace(/>/g, GT)
+      .replace(/"/g, QUOT);
+
+    const headerCells = ['Date', 'Product', 'Size', 'Transaction Type', 'Quantity', 'User', 'Recipient / Purpose', 'Running Balance']
+      .map((h) => `<Cell ss:StyleID="hdr"><Data ss:Type="String">${esc(h)}</Data></Cell>`).join('');
+
+    const bodyRows = rows.map((h) => {
+      const cells = [
+        `<Cell><Data ss:Type="String">${esc(h.date)}</Data></Cell>`,
+        `<Cell><Data ss:Type="String">${esc(h.product)}</Data></Cell>`,
+        `<Cell><Data ss:Type="String">${esc(h.size)}</Data></Cell>`,
+        `<Cell><Data ss:Type="String">${esc(h.type)}</Data></Cell>`,
+        `<Cell><Data ss:Type="Number">${Number(h.qty) || 0}</Data></Cell>`,
+        `<Cell><Data ss:Type="String">${esc(h.user)}</Data></Cell>`,
+        `<Cell><Data ss:Type="String">${esc(h.recipient)}</Data></Cell>`,
+        `<Cell><Data ss:Type="Number">${Number(h.runningBalance) || 0}</Data></Cell>`,
+      ].join('');
+      return `<Row>${cells}</Row>`;
+    }).join('');
+
+    const xml = `<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Styles>
+  <Style ss:ID="hdr"><Font ss:Bold="1"/><Interior ss:Color="#DCE6F4" ss:Pattern="Solid"/></Style>
+ </Styles>
+ <Worksheet ss:Name="Stock Movement History">
+  <Table>
+   <Row>${headerCells}</Row>
+   ${bodyRows}
+  </Table>
+ </Worksheet>
+</Workbook>`;
+
+    const blob = new Blob([xml], { type: 'application/vnd.ms-excel' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const stamp = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = `stock-movement-history-${stamp}.xls`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
+  // ─── EXCEL EXPORT: Stock Distribution & Revenue by Product ───
+  // Exports the "Stock Distribution & Revenue by Product" card: per-product
+  // stock distribution, revenue summary, and the per-product revenue table.
+  // Filename: "iheza uniform <YYYY-MM-DD>.xls" (date of download).
+  const exportRevenueToExcel = () => {
+    const AMP = String.fromCharCode(38) + 'amp;';
+    const LT = String.fromCharCode(38) + 'lt;';
+    const GT = String.fromCharCode(38) + 'gt;';
+    const QUOT = String.fromCharCode(38) + 'quot;';
+    const esc = (v) => String(v == null ? '' : v)
+      .replace(/&/g, AMP).replace(/</g, LT).replace(/>/g, GT)
+      .replace(/"/g, QUOT);
+
+    const strCell = (v, style) => `<Cell${style ? ` ss:StyleID="${style}"` : ''}><Data ss:Type="String">${esc(v)}</Data></Cell>`;
+    const numCell = (v, style) => `<Cell${style ? ` ss:StyleID="${style}"` : ''}><Data ss:Type="Number">${Number(v) || 0}</Data></Cell>`;
+    const titleRow = (text) => `<Row><Cell ss:StyleID="title" ss:MergeAcross="6"><Data ss:Type="String">${esc(text)}</Data></Cell></Row>`;
+    const blankRow = '<Row></Row>';
+
+    // Section 1: Stock Distribution by Product
+    const distHeader = ['Product', 'Stock (units)', 'Share of Total (%)']
+      .map((h) => strCell(h, 'hdr')).join('');
+    const distRows = PRODUCTS.map((p) => {
+      const total = productTotal(p.name);
+      return `<Row>${strCell(p.name)}${numCell(total)}${numCell(pct(total))}</Row>`;
+    }).join('');
+
+    // Section 2: Revenue summary
+    const summaryRows = [
+      `<Row>${strCell('Revenue from Sold', 'lbl')}${numCell(totalSoldRevenue)}${strCell(`(${totalSoldUnits} units)`)}</Row>`,
+      `<Row>${strCell('Expected if Remaining Sold', 'lbl')}${numCell(totalRemainingRevenue)}${strCell(`(${totalRemainingUnits} units)`)}</Row>`,
+      `<Row>${strCell('Total Expected Revenue', 'lbl')}${numCell(totalExpectedRevenue)}${strCell('Sold + remaining')}</Row>`,
+    ].join('');
+
+    // Section 3: Per-product revenue table
+    const revHeader = ['Product', 'Unit Price (TZS)', 'Sold (units)', 'Sold Revenue (TZS)', 'Remaining (units)', 'Remaining Revenue (TZS)', 'Total Revenue (TZS)']
+      .map((h) => strCell(h, 'hdr')).join('');
+    const revRows = revenueRows.map((r) => `<Row>${
+      strCell(r.name) + numCell(r.price) + numCell(r.soldUnits) + numCell(r.soldRevenue) +
+      numCell(r.remainingUnits) + numCell(r.remainingRevenue) + numCell(r.totalRevenue)
+    }</Row>`).join('');
+    const revTotalRow = `<Row>${
+      strCell('TOTAL', 'tot') + strCell('—', 'tot') + numCell(totalSoldUnits, 'tot') + numCell(totalSoldRevenue, 'tot') +
+      numCell(totalRemainingUnits, 'tot') + numCell(totalRemainingRevenue, 'tot') + numCell(totalExpectedRevenue, 'tot')
+    }</Row>`;
+
+    const xml = `<?xml version="1.0"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Styles>
+  <Style ss:ID="title"><Font ss:Bold="1" ss:Size="14"/></Style>
+  <Style ss:ID="hdr"><Font ss:Bold="1"/><Interior ss:Color="#DCE6F4" ss:Pattern="Solid"/></Style>
+  <Style ss:ID="lbl"><Font ss:Bold="1"/></Style>
+  <Style ss:ID="tot"><Font ss:Bold="1"/><Interior ss:Color="#EEF4FC" ss:Pattern="Solid"/></Style>
+ </Styles>
+ <Worksheet ss:Name="Stock Distribution & Revenue">
+  <Table>
+   ${titleRow('IHEZA UNIFORM — Stock Distribution & Revenue by Product')}
+   ${titleRow(`Downloaded: ${new Date().toLocaleString()}`)}
+   ${blankRow}
+   ${titleRow('Stock Distribution by Product')}
+   <Row>${distHeader}</Row>
+   ${distRows}
+   ${blankRow}
+   ${titleRow('Revenue Analytics (TZS)')}
+   ${summaryRows}
+   ${blankRow}
+   ${titleRow('Revenue by Product')}
+   <Row>${revHeader}</Row>
+   ${revRows}
+   ${revTotalRow}
+  </Table>
+ </Worksheet>
+</Workbook>`;
+
+    const blob = new Blob([xml], { type: 'application/vnd.ms-excel' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const stamp = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = `iheza uniform ${stamp}.xls`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
   const handleUpdate = () => {
 
+    if (!canEdit) return;
     if (!sheetRef.current) return;
     const cells = sheetRef.current.querySelectorAll('td[contenteditable="true"]');
     const values = Array.from(cells).map(c => c.textContent);
 
+    // The Products & Sizes stock is the SOURCE OF TRUTH and is already kept
+    // up-to-date live by handleExitInput (which deducts the exact exit amount
+    // as you type). So here we simply read the current stock values and persist
+    // them — we must NOT subtract the exit rows again (that caused the
+    // double-deduction / "drops to zero" bug).
     let newStock = readStockFromTable() || stock;
 
-    // Process Stock Exit rows (subtract from stock) — per product + size
-    // Product name only appears on the first row of each product group,
-    // so track the current product as we iterate through rows.
-    const exitRowsEl = sheetRef.current.querySelectorAll('tr[data-rowtype="exit"]');
-    let currentExitProduct = null;
-    const newHistory = [];
-    exitRowsEl.forEach((tr) => {
-      const tds = tr.querySelectorAll('td');
-      if (tds.length >= 4) {
-        const name = (tds[1]?.textContent || '').trim();
-        if (name) currentExitProduct = name;
-        const size = (tds[2]?.textContent || '').trim();
-        const qty = parseInt((tds[3]?.textContent || '').replace(/[^\d-]/g, ''), 10) || 0;
-        if (currentExitProduct && size && qty > 0) {
-          newStock = applyQty(newStock, currentExitProduct, size, -qty);
-          const recipient = (tds[4]?.textContent || '').trim();
-          newHistory.push({
-            date: today,
-            product: currentExitProduct,
-            size,
-            type: 'Stock Exit',
-            qty: -qty,
-            user: currentUserName,
-            recipient,
-            runningBalance: Math.max(0, newStock[stockKey(currentExitProduct, size)] || 0),
+    // NOTE: The Products & Sizes stock cells are controlled <input>s bound to
+    // the `stock` state, so calling setStock(newStock) below is enough to
+    // refresh them. We must NOT write textContent into those cells (that would
+    // wipe the <input> and make the value appear to reset to 0).
 
-          });
-        }
-      }
-    });
-    if (newHistory.length > 0) setHistory(newHistory);
-
-
-
-
-
-    // Update the Products & Sizes table stock cells to reflect the new stock (per size)
-    if (sheetRef.current) {
-      const productRows = sheetRef.current.querySelectorAll('table[data-section="products"] tbody tr');
-      let currentProduct = null;
-      productRows.forEach((tr) => {
-        const tds = tr.querySelectorAll('td');
-        if (tds.length >= 4) {
-          const name = (tds[1]?.textContent || '').trim();
-          if (name) currentProduct = name;
-          const size = (tds[2]?.textContent || '').trim();
-          if (currentProduct && size) {
-            tds[3].textContent = newStock[stockKey(currentProduct, size)] || 0;
-          }
-        }
-      });
-    }
-
-
-
-
+    // Commit any pending exit movements: once the user hits Update, the
+    // "quick records" become permanent audit-trail entries. We flip
+    // `pending: true` → `pending: false` so they can no longer be auto-reversed
+    // by clearing the quantity cell (that only applies to unsaved rows).
+    const finalHistory = history.map((h) =>
+      h.pending === true ? { ...h, pending: false } : h
+    );
     const payload = {
       cells: values,
+      sizes,
       stock: newStock,
-      history: newHistory.length > 0 ? newHistory : history,
+      history: finalHistory,
+      lastUpdated,
       savedAt: new Date().toLocaleString(),
     };
+    // Reflect the committed history in local state so the UI matches what we save
+    setHistory(finalHistory);
 
+    // Always update local state + localStorage cache immediately
     try {
       localStorage.setItem('iheza_uniform_edits', JSON.stringify(payload));
       setStock(newStock);
       setLastSaved(payload.savedAt);
-      setSavedMsg('✅ Changes saved! Stock exits applied to inventory.');
-
-      setTimeout(() => setSavedMsg(''), 3000);
     } catch (e) {
-      setSavedMsg('❌ Failed to save changes.');
-      setTimeout(() => setSavedMsg(''), 3000);
+      // ignore local cache errors
     }
+
+    // Persist to the REAL backend database (MongoDB) so it survives across
+    // devices/sessions. localStorage is only an offline cache.
+    const saveToBackend = async () => {
+      try {
+        const res = await fetch(`${API_URL}/api/uniform-inventory`, {
+          method: 'PUT',
+          headers: getAuthHeaders(),
+          body: JSON.stringify({
+            sizes,
+            stock: newStock,
+            history: finalHistory,
+            lastUpdated,
+            savedAt: payload.savedAt,
+          }),
+        });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        // Mark all pending exit rows as "recorded" now that they're saved
+        setExitStatus(prev => {
+          const next = { ...prev };
+          Object.keys(next).forEach(k => { if (next[k] === 'pending') next[k] = 'recorded'; });
+          return next;
+        });
+        setSavedMsg('✅ Saved to database! Stock exits applied to inventory.');
+      } catch (e) {
+        setSavedMsg('⚠️ Saved locally, but could not reach the server. Will retry on next save.');
+      } finally {
+        setTimeout(() => setSavedMsg(''), 3500);
+      }
+    };
+    saveToBackend();
   };
 
 
@@ -478,6 +890,90 @@ function UniformReport() {
           max-height: 0;
           opacity: 0;
           margin: 0;
+        }
+
+        /* ─── TWO-COLUMN LAYOUT: Stock Inventory (left) + Stock Exit (right) ─── */
+        .uniform-inventory-page .two-col-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 1.25rem;
+          align-items: start;
+        }
+
+        .uniform-inventory-page .two-col-grid > .col {
+          min-width: 0; /* allow grid children to shrink so tables fit */
+        }
+
+        /* Inside the two-column layout, tables must fit their column without
+           horizontal scroll — shrink font/padding and let cells wrap. */
+        .uniform-inventory-page .two-col-grid .table-wrap {
+          overflow-x: visible;
+          margin-bottom: 0;
+        }
+
+        .uniform-inventory-page .two-col-grid .timetable {
+          width: 100%;
+          table-layout: fixed;
+          font-size: 0.62rem;
+        }
+
+        .uniform-inventory-page .two-col-grid .timetable th,
+        .uniform-inventory-page .two-col-grid .timetable td {
+          padding: 0.25rem 0.12rem;
+          white-space: normal;
+          word-break: break-word;
+          overflow-wrap: anywhere;
+        }
+
+        /* Force identical row heights in BOTH tables so the Stock Exit rows
+           line up exactly with the Products & Sizes rows (same row count). */
+        .uniform-inventory-page .two-col-grid .timetable tbody tr {
+          height: 40px;
+        }
+
+        .uniform-inventory-page .two-col-grid .timetable tbody td {
+          height: 40px;
+          vertical-align: middle;
+        }
+
+        .uniform-inventory-page .two-col-grid .timetable th {
+          font-size: 0.52rem;
+          letter-spacing: 0.1px;
+        }
+
+        .uniform-inventory-page .two-col-grid .timetable input {
+          max-width: 100%;
+          box-sizing: border-box;
+        }
+
+        /* Reduce font size of ALL columns in both tables — but never below 12px */
+        .uniform-inventory-page .two-col-grid .timetable td,
+        .uniform-inventory-page .two-col-grid .timetable th {
+          font-size: 12px;
+        }
+
+        /* ...EXCEPT Size, Current Stock and Quantity — keep these larger/readable.
+           Products & Sizes table: Size = col 3, Current Stock = col 4
+           Stock Exit table:       Size = col 3, Quantity     = col 4 */
+        .uniform-inventory-page .two-col-grid .timetable td:nth-child(3),
+        .uniform-inventory-page .two-col-grid .timetable td:nth-child(4),
+        .uniform-inventory-page .two-col-grid .timetable th:nth-child(3),
+        .uniform-inventory-page .two-col-grid .timetable th:nth-child(4) {
+          font-size: 14px;
+        }
+
+        /* Keep the editable inputs (Size / Current Stock / Quantity) at a
+           comfortable, readable size regardless of the column font shrink. */
+        .uniform-inventory-page .two-col-grid .timetable td:nth-child(3) input,
+        .uniform-inventory-page .two-col-grid .timetable td:nth-child(4) input {
+          font-size: 14px;
+        }
+
+        /* Stack the two columns on narrow screens (phones) */
+        @media (max-width: 700px) {
+          .uniform-inventory-page .two-col-grid {
+            grid-template-columns: 1fr;
+          }
         }
 
 
@@ -773,26 +1269,40 @@ function UniformReport() {
             <small>Control System · 2026</small>
           </h1>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-            <button
-              onClick={handleUpdate}
-              style={{
-                background: '#1a7a3a',
-                color: 'white',
-                border: 'none',
-                padding: '0.45rem 1.4rem',
+            {canEdit ? (
+              <button
+                onClick={handleUpdate}
+                style={{
+                  background: '#1a7a3a',
+                  color: 'white',
+                  border: 'none',
+                  padding: '0.45rem 1.4rem',
+                  borderRadius: '40px',
+                  fontWeight: 700,
+                  fontSize: '0.8rem',
+                  cursor: 'pointer',
+                  boxShadow: '0 2px 8px rgba(26,122,58,0.3)',
+                  transition: 'transform 0.1s ease',
+                }}
+                onMouseDown={(e) => (e.currentTarget.style.transform = 'scale(0.96)')}
+                onMouseUp={(e) => (e.currentTarget.style.transform = 'scale(1)')}
+                onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
+              >
+                💾 Update
+              </button>
+            ) : (
+              <span style={{
+                background: '#eef4fc',
+                color: '#2c4a6a',
+                border: '1px solid #b8d0ea',
+                padding: '0.4rem 1.1rem',
                 borderRadius: '40px',
                 fontWeight: 700,
-                fontSize: '0.8rem',
-                cursor: 'pointer',
-                boxShadow: '0 2px 8px rgba(26,122,58,0.3)',
-                transition: 'transform 0.1s ease',
-              }}
-              onMouseDown={(e) => (e.currentTarget.style.transform = 'scale(0.96)')}
-              onMouseUp={(e) => (e.currentTarget.style.transform = 'scale(1)')}
-              onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
-            >
-              💾 Update
-            </button>
+                fontSize: '0.75rem',
+              }}>
+                👁️ View only — Coordinator edits
+              </span>
+            )}
           </div>
         </div>
 
@@ -902,8 +1412,22 @@ function UniformReport() {
 
 
           <div style={{ background: 'white', borderRadius: '12px', border: '1px solid #d8e2f0', padding: '1rem', marginBottom: '1.5rem' }}>
-            <div style={{ fontWeight: 600, fontSize: '0.8rem', color: '#0b1e33', marginBottom: '0.8rem' }}>📊 Stock Distribution by Product</div>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '0.8rem' }}>
+              <div style={{ fontWeight: 600, fontSize: '0.8rem', color: '#0b1e33' }}>📊 Stock Distribution & Revenue by Product</div>
+              <button
+                onClick={exportRevenueToExcel}
+                style={{
+                  background: '#1a7a3a', color: 'white', border: 'none', borderRadius: '20px',
+                  padding: '0.3rem 1rem', fontSize: '0.7rem', fontWeight: 700, cursor: 'pointer',
+                  boxShadow: '0 2px 6px rgba(26,122,58,0.25)', whiteSpace: 'nowrap',
+                }}
+              >
+                ⬇️ Download Excel
+              </button>
+            </div>
             <div className="mini-bar-container">
+
+
               <div className="bar-wrapper">
                 <div className="mini-bar-value" style={{ color: barColor(productTotal("Boys' Trousers")) }}>{productTotal("Boys' Trousers")}</div>
                 <div className={`mini-bar ${barClass(productTotal("Boys' Trousers"))}`} style={{ height: `${barHeight(productTotal("Boys' Trousers"))}px` }}></div>
@@ -941,14 +1465,94 @@ function UniformReport() {
               </div>
             </div>
 
+            {/* ─── REVENUE ANALYTICS (derived from stock + stock-exit movements) ─── */}
+            <div style={{ borderTop: '1px dashed #d8e2f0', marginTop: '1rem', paddingTop: '0.9rem' }}>
+              <div style={{ fontWeight: 600, fontSize: '0.85rem', color: '#0b1e33', marginBottom: '0.2rem' }}>💰 Revenue Analytics (TZS)</div>
+              <div style={{ fontSize: '0.65rem', color: '#5a6f8a', marginBottom: '0.9rem' }}>
+                Auto-calculated from Products & Sizes stock and Stock Exit movements — no manual price entry.
+              </div>
 
+            {/* Summary cards */}
+            <div className="dashboard-grid" style={{ marginBottom: '1rem' }}>
 
+              <div className="stat-card success">
+                <div className="number" style={{ fontSize: '1.05rem' }}>{fmtTZS(totalSoldRevenue)}</div>
+                <div className="label">💵 Revenue from Sold ({totalSoldUnits} units)</div>
+                <div className="trend up">📤 From Stock Exit movements</div>
+              </div>
+              <div className="stat-card info">
+                <div className="number" style={{ fontSize: '1.05rem' }}>{fmtTZS(totalRemainingRevenue)}</div>
+                <div className="label">📦 Expected if Remaining Sold ({totalRemainingUnits} units)</div>
+                <div className="trend">🏷️ Current stock × unit price</div>
+              </div>
+              <div className="stat-card warning">
+                <div className="number" style={{ fontSize: '1.05rem' }}>{fmtTZS(totalExpectedRevenue)}</div>
+                <div className="label">🎯 Total Expected Revenue</div>
+                <div className="trend warning">Sold + remaining</div>
+              </div>
+            </div>
 
+            {/* Stacked bar graph: sold vs remaining revenue per product */}
+            <div style={{ fontWeight: 600, fontSize: '0.72rem', color: '#0b1e33', marginBottom: '0.5rem' }}>
+              📊 Revenue by Product — <span style={{ color: '#1a7a3a' }}>■ Sold</span> vs <span style={{ color: '#3a74b0' }}>■ Remaining</span>
+            </div>
+            <div className="mini-bar-container" style={{ height: '150px', alignItems: 'flex-end' }}>
+              {revenueRows.map((r) => (
+                <div className="bar-wrapper" key={`rev-${r.name}`} title={`${r.name}: Sold ${fmtTZS(r.soldRevenue)} · Remaining ${fmtTZS(r.remainingRevenue)}`}>
+                  <div className="mini-bar-value" style={{ fontSize: '0.6rem' }}>{fmtTZS(r.totalRevenue)}</div>
+                  <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', height: `${revBarHeight(r.totalRevenue)}px`, width: '50px' }}>
+                    <div style={{ background: '#3a74b0', height: `${r.totalRevenue > 0 ? (r.remainingRevenue / r.totalRevenue) * 100 : 0}%`, borderRadius: '6px 6px 0 0' }}></div>
+                    <div style={{ background: '#1a7a3a', height: `${r.totalRevenue > 0 ? (r.soldRevenue / r.totalRevenue) * 100 : 0}%` }}></div>
+                  </div>
+                  <div className="mini-bar-label" style={{ fontSize: '0.55rem', maxWidth: '70px' }}>{r.name.replace('Deniz Upper Long-Sleeve Sports Dress', 'Deniz Dress')}</div>
+                </div>
+              ))}
+            </div>
 
-          </div>
+            {/* Per-product revenue table */}
+            <div className="table-wrap" style={{ marginTop: '1rem', marginBottom: 0 }}>
+              <table className="timetable">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Unit Price</th>
+                    <th>Sold (units)</th>
+                    <th>Sold Revenue</th>
+                    <th>Remaining (units)</th>
+                    <th>Remaining Revenue</th>
+                    <th>Total Revenue</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {revenueRows.map((r) => (
+                    <tr key={`revrow-${r.name}`}>
+                      <td style={{ fontWeight: 700, textAlign: 'left' }}>{r.name}</td>
+                      <td>{fmtTZS(r.price)}</td>
+                      <td style={{ color: '#1a7a3a', fontWeight: 700 }}>{r.soldUnits}</td>
+                      <td style={{ color: '#1a7a3a', fontWeight: 700 }}>{fmtTZS(r.soldRevenue)}</td>
+                      <td style={{ color: '#3a74b0', fontWeight: 700 }}>{r.remainingUnits}</td>
+                      <td style={{ color: '#3a74b0', fontWeight: 700 }}>{fmtTZS(r.remainingRevenue)}</td>
+                      <td style={{ fontWeight: 700 }}>{fmtTZS(r.totalRevenue)}</td>
+                    </tr>
+                  ))}
+                  <tr style={{ background: '#eef4fc', fontWeight: 700 }}>
+                    <td style={{ textAlign: 'left' }}>TOTAL</td>
+                    <td>—</td>
+                    <td>{totalSoldUnits}</td>
+                    <td style={{ color: '#1a7a3a' }}>{fmtTZS(totalSoldRevenue)}</td>
+                    <td>{totalRemainingUnits}</td>
+                    <td style={{ color: '#3a74b0' }}>{fmtTZS(totalRemainingRevenue)}</td>
+                    <td>{fmtTZS(totalExpectedRevenue)}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            </div>{/* END REVENUE ANALYTICS wrapper */}
+          </div>{/* END Stock Distribution & Revenue card */}
 
 
           <div className="table-wrap">
+
             <table className="timetable">
               <thead>
                 <tr>
@@ -1015,8 +1619,11 @@ function UniformReport() {
         </div>
 
 
-        {/* ─── SECTION: PRODUCTS & SIZES ─── */}
+        {/* ─── TWO-COLUMN: Stock Inventory (left) + Stock Exit (right) ─── */}
+        <div className="two-col-grid">
 
+        {/* LEFT COLUMN: PRODUCTS & SIZES (Stock Inventory) */}
+        <div className="col">
         <div className="section-title">
           <div className="section-header" onClick={() => toggleSection('products')}>
             <div className="section-label">📦 Products & Sizes<span className="section-sub">Source of truth · one row per size</span></div>
@@ -1038,16 +1645,95 @@ function UniformReport() {
 
               <tbody>
                 {PRODUCTS.map((p, pi) => (
-                  p.sizes.map((sz, si) => (
-                    <tr key={`${p.name}-${sz}`}>
-                      <td>{si === 0 ? pi + 1 : ''}</td>
-                      <td contentEditable="true" style={si === 0 ? { fontWeight: 700 } : {}}>{si === 0 ? p.name : ''}</td>
-                      <td contentEditable="true">{sz}</td>
-                      <td contentEditable="true"><span style={{ color: getStock(p.name, sz) < 20 ? '#c0392b' : '#16416b', fontWeight: 700 }}>{getStock(p.name, sz)}</span></td>
-                      <td contentEditable="true">{si === 0 ? '' : ''}</td>
+                  <React.Fragment key={`grp-${p.name}`}>
+                    {(sizes[p.name] || p.sizes).map((sz, si) => (
+                      <tr key={`${p.name}-${si}`}>
+                        <td>{si === 0 ? pi + 1 : ''}</td>
+                        <td style={si === 0 ? { fontWeight: 700 } : {}}>{si === 0 ? p.name : ''}</td>
+                        {/* Size is EDITABLE — this is the source of truth for size numbers */}
+                        <td>
+                          <input
+                            type="text"
+                            value={sz}
+                            disabled={!canEdit}
+                            onChange={(e) => handleSizeInput(p.name, si, e.target.value)}
+                            style={{
+                              width: '60px',
+                              padding: '4px 6px',
+                              textAlign: 'center',
+                              fontWeight: 600,
+                              color: '#16416b',
+                              border: '1px solid #cbd5e1',
+                              borderRadius: '6px',
+                              background: canEdit ? '#fff' : '#f4f7fb',
+                              cursor: canEdit ? 'text' : 'not-allowed',
+                            }}
+                          />
+                        </td>
+                        <td>
+                          <input
+                            type="number"
+                            min="0"
+                            value={getStock(p.name, sz)}
+                            disabled={!canEdit}
+                            onChange={(e) => handleStockInput(p.name, sz, e.target.value)}
+                            style={{
+                              width: '80px',
+                              padding: '4px 6px',
+                              textAlign: 'center',
+                              fontWeight: 700,
+                              color: getStock(p.name, sz) < 20 ? '#c0392b' : '#16416b',
+                              border: '1px solid #cbd5e1',
+                              borderRadius: '6px',
+                              background: canEdit ? '#fff' : '#f4f7fb',
+                              cursor: canEdit ? 'text' : 'not-allowed',
+                            }}
+                          />
+                        </td>
+                        <td>
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}>
+                            <span style={{ fontSize: '10px' }}>{lastUpdatedFor(p.name, sz) || ''}</span>
+                            {canEdit && (
+                              <button
+                                type="button"
+                                title="Remove this size row"
+                                onClick={() => removeRow(p.name, si)}
+                                style={{
+                                  background: '#ffebee', color: '#c0392b', border: '1px solid #f5c6cb',
+                                  borderRadius: '6px', width: '20px', height: '20px', lineHeight: '1',
+                                  fontSize: '11px', fontWeight: 700, cursor: 'pointer', flexShrink: 0,
+                                }}
+                              >
+                                ✕
+                              </button>
+                            )}
+                          </div>
+                        </td>
 
-                    </tr>
-                  ))
+                      </tr>
+                    ))}
+                    {/* ADD ROW button — one per product, appended after its size rows.
+                        Because the Stock Exit table renders from the same `sizes`
+                        state, the new row appears in BOTH tables at the same spot. */}
+                    {canEdit && (
+                      <tr key={`add-${p.name}`}>
+                        <td colSpan="5" style={{ padding: '2px', background: '#f4f7fb' }}>
+                          <button
+                            type="button"
+                            onClick={() => addRow(p.name)}
+                            style={{
+                              width: '100%', background: '#e8f0fb', color: '#2c5a8a',
+                              border: '1px dashed #9bb8d8', borderRadius: '6px',
+                              padding: '3px 8px', fontSize: '11px', fontWeight: 700,
+                              cursor: 'pointer',
+                            }}
+                          >
+                            ➕ Add Row — {p.name}
+                          </button>
+                        </td>
+                      </tr>
+                    )}
+                  </React.Fragment>
                 ))}
               </tbody>
 
@@ -1056,10 +1742,10 @@ function UniformReport() {
             </table>
           </div>
         </div>
+        </div>{/* END LEFT COLUMN */}
 
-
-        {/* ─── SECTION: STOCK EXIT ─── */}
-
+        {/* RIGHT COLUMN: STOCK EXIT */}
+        <div className="col">
         <div className="section-title">
           <div className="section-header" onClick={() => toggleSection('exit')}>
             <div className="section-label">📤 Stock Exit<span className="section-sub">Record issued items · auto-deducts stock</span></div>
@@ -1083,16 +1769,26 @@ function UniformReport() {
 
               <tbody>
                 {PRODUCTS.map((p, pi) => (
-                  p.sizes.map((sz, si) => (
-                    <tr key={`exit-${p.name}-${sz}`} data-rowtype="exit" style={{ background: '#fdf0f0' }}>
+                  (sizes[p.name] || p.sizes).map((sz, si) => (
+                    <tr key={`exit-${p.name}-${si}`} data-rowtype="exit" style={{ background: '#fdf0f0' }}>
                       <td style={{ fontWeight: 600 }}>{today}</td>
                       <td style={si === 0 ? { fontWeight: 700 } : {}}>{si === 0 ? p.name : ''}</td>
-                      <td contentEditable="true" suppressContentEditableWarning>{sz}</td>
-                      <td contentEditable="true" suppressContentEditableWarning style={{ color: '#c0392b', fontWeight: 700 }}></td>
-                      <td contentEditable="true" suppressContentEditableWarning></td>
+                      {/* Size is READ-ONLY — it comes from the source of truth (Products & Sizes) */}
+                      <td style={{ fontWeight: 600, color: '#16416b', background: '#f4f7fb' }}>{sz}</td>
+                      <td contentEditable={canEdit ? 'true' : 'false'} suppressContentEditableWarning style={{ color: '#c0392b', fontWeight: 700, background: canEdit ? undefined : '#f4f7fb' }}></td>
+                      <td contentEditable={canEdit ? 'true' : 'false'} suppressContentEditableWarning style={{ background: canEdit ? undefined : '#f4f7fb' }}></td>
                       <td style={{ fontWeight: 700, color: '#16416b', background: '#fdf0f0' }}>{currentUserName}</td>
-
-                      <td style={{ background: '#ffebee', color: '#c0392b', fontWeight: 600 }}>⏳ Pending</td>
+                      {/* Status is derived from the exit quantity typed in this row */}
+                      <td style={{
+                        fontWeight: 600,
+                        background: exitStatus[`${p.name}__${sz}`] === 'recorded' ? '#e8f5e9'
+                          : exitStatus[`${p.name}__${sz}`] === 'pending' ? '#fff3cd' : '#f4f7fb',
+                        color: exitStatus[`${p.name}__${sz}`] === 'recorded' ? '#1a7a3a'
+                          : exitStatus[`${p.name}__${sz}`] === 'pending' ? '#856404' : '#9aa7b8',
+                      }}>
+                        {exitStatus[`${p.name}__${sz}`] === 'recorded' ? '✅ Recorded'
+                          : exitStatus[`${p.name}__${sz}`] === 'pending' ? '⏳ Pending' : '—'}
+                      </td>
                     </tr>
                   ))
                 ))}
@@ -1100,14 +1796,17 @@ function UniformReport() {
             </table>
           </div>
         </div>
+        </div>{/* END RIGHT COLUMN */}
+
+        </div>{/* END TWO-COLUMN GRID */}
 
 
-
-
-
-        {/* ─── SECTION: PHYSICAL STOCK COUNT ─── */}
+        {/* ─── SECTION: PHYSICAL STOCK COUNT (hidden for now) ─── */}
+        {false && (
+        <>
         <div className="section-title">
           <div className="section-header" onClick={() => toggleSection('physical')}>
+
             <div className="section-label">🔍 Physical Stock Count<span className="section-sub">Actual warehouse count · compare to system</span></div>
             <button className="section-toggle-btn">{openSections.physical ? '▲ Close' : '▼ Open'}</button>
           </div>
@@ -1171,8 +1870,11 @@ function UniformReport() {
             </table>
           </div>
         </div>
+        </>
+        )}
 
         {/* ─── SECTION: STOCK MOVEMENT HISTORY ─── */}
+
         <div className="section-title">
           <div className="section-header" onClick={() => toggleSection('history')}>
             <div className="section-label">📜 Stock Movement History<span className="section-sub">Full audit trail</span></div>
@@ -1180,6 +1882,56 @@ function UniformReport() {
           </div>
         </div>
         <div className={`section-body ${openSections.history ? '' : 'closed'}`}>
+          {/* Filter + Export toolbar */}
+          <div style={{
+            display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.75rem',
+            background: '#f4f7fb', border: '1px solid #d8e2f0', borderRadius: '10px',
+            padding: '0.6rem 0.9rem', marginBottom: '0.75rem',
+          }}>
+            <span style={{ fontWeight: 700, fontSize: '0.72rem', color: '#0b1e33' }}>🔎 Filter:</span>
+            <label style={{ fontSize: '0.68rem', color: '#2c4a6a', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+              By Date
+              <input
+                type="date"
+                value={historyDateFilter}
+                onChange={(e) => setHistoryDateFilter(e.target.value)}
+                style={{ padding: '3px 6px', border: '1px solid #cbd5e1', borderRadius: '6px', fontSize: '0.7rem' }}
+              />
+            </label>
+            <label style={{ fontSize: '0.68rem', color: '#2c4a6a', display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+              By Month
+              <input
+                type="month"
+                value={historyMonthFilter}
+                onChange={(e) => setHistoryMonthFilter(e.target.value)}
+                style={{ padding: '3px 6px', border: '1px solid #cbd5e1', borderRadius: '6px', fontSize: '0.7rem' }}
+              />
+            </label>
+            {(historyDateFilter || historyMonthFilter) && (
+              <button
+                onClick={() => { setHistoryDateFilter(''); setHistoryMonthFilter(''); }}
+                style={{ background: '#e2e8f0', color: '#334155', border: 'none', borderRadius: '20px', padding: '0.2rem 0.8rem', fontSize: '0.65rem', fontWeight: 700, cursor: 'pointer' }}
+              >
+                ✕ Clear
+              </button>
+            )}
+            <span style={{ fontSize: '0.65rem', color: '#5a6f8a', marginLeft: 'auto' }}>
+              Showing {filteredHistory.length} of {history.length} movement(s)
+            </span>
+            <button
+              onClick={exportHistoryToExcel}
+              disabled={history.length === 0}
+              style={{
+                background: history.length === 0 ? '#9bb7a5' : '#1a7a3a',
+                color: 'white', border: 'none', borderRadius: '20px',
+                padding: '0.3rem 1rem', fontSize: '0.7rem', fontWeight: 700,
+                cursor: history.length === 0 ? 'not-allowed' : 'pointer',
+                boxShadow: '0 2px 6px rgba(26,122,58,0.25)',
+              }}
+            >
+              ⬇️ Download Excel
+            </button>
+          </div>
           <div className="table-wrap">
             <table className="timetable">
               <thead>
@@ -1194,12 +1946,16 @@ function UniformReport() {
                 </tr>
               </thead>
               <tbody>
-                {history.length === 0 ? (
+                {filteredHistory.length === 0 ? (
                   <tr style={{ background: '#f9f9f9', fontStyle: 'italic', color: '#888' }}>
-                    <td colSpan="7" style={{ textAlign: 'center', padding: '0.3rem' }}>📊 Complete transaction history — answers "Where did this stock go?"</td>
+                    <td colSpan="7" style={{ textAlign: 'center', padding: '0.3rem' }}>
+                      {history.length === 0
+                        ? '📊 Complete transaction history — answers "Where did this stock go?"'
+                        : '🔎 No movements match the selected date/month filter.'}
+                    </td>
                   </tr>
                 ) : (
-                  history.map((h, i) => (
+                  filteredHistory.map((h, i) => (
                     <tr key={`hist-${i}`} style={{ background: h.type === 'Stock Exit' ? '#fdf0f0' : '#f0f8f0' }}>
                       <td style={{ fontWeight: 600 }}>{h.date}</td>
                       <td style={{ fontWeight: 600 }}>{h.product}</td>

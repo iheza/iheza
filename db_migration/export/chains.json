@@ -1,0 +1,32 @@
+[
+  {
+    "_id": {
+      "$oid": "69ef16dfd0940dcf1ffc5a5c"
+    },
+    "id": "ee4a9ded-f04a-438e-bc9b-9edcfed26502",
+    "code": "DLP",
+    "name": "DENIZ   LOWER   PRIMARY",
+    "type": "school",
+    "location": "MPENDAE-ZANZIBAR",
+    "description": "EVERYONE IS AN ACHIEVER",
+    "status": "active",
+    "created_by": "DUP/PRINCIPAL/0002/2021",
+    "created_at": "2026-04-27T07:57:19.140021+00:00",
+    "updated_at": "2026-04-27T07:57:19.140045+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fcd453cc88937a95f144d1"
+    },
+    "id": "64ec4bb5-17f2-4bf4-9093-fda4cdade14f",
+    "code": "LALE",
+    "name": "LALE BUSTANI CHILDREN'S ACADEMY",
+    "type": "school",
+    "location": "MPENDAE-ZANZIBAR",
+    "description": "EVERY ONE IS AN ACHIEVER",
+    "status": "active",
+    "created_by": "DUP/PRINCIPAL/0002/2021",
+    "created_at": "2026-05-07T18:05:07.513165+00:00",
+    "updated_at": "2026-05-07T18:05:07.513182+00:00"
+  }
+]

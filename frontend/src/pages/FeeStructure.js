@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { selectCurrentUser } from '../store/slices/authSlice';
 import { ArrowLeft, Phone, Mail, MapPin, CreditCard } from 'lucide-react';
@@ -74,11 +74,13 @@ Contact: 0748 555525 / 0776101088`;
           font-size: 1.75rem;
           font-weight: 700;
           margin: 0 0 0.5rem;
+          color: #ffffff;
         }
         .fee-subtitle {
           font-size: 1.125rem;
           opacity: 0.9;
           margin: 0 0 1rem;
+          color: #ffffff;
         }
         .header-actions {
           display: flex;
@@ -562,11 +564,13 @@ Email: denizprimary@gmail.com`;
           font-size: 1.75rem;
           font-weight: 700;
           margin: 0 0 0.5rem;
+          color: #ffffff;
         }
         .fee-subtitle {
           font-size: 1.125rem;
           opacity: 0.9;
           margin: 0 0 1rem;
+          color: #ffffff;
         }
         .school-info {
           font-size: 0.875rem;
@@ -575,6 +579,7 @@ Email: denizprimary@gmail.com`;
           flex-wrap: wrap;
           justify-content: center;
           gap: 1rem;
+          color: #ffffff;
         }
         .header-actions {
           display: flex;
@@ -1427,11 +1432,103 @@ UNIFORMS: SKIRT 35,000, PINK T-SHIRT 25,000, TROUSER 35,000, BLUE T-SHIRT 25,000
   );
 };
 
+// Chain options available to the Director and Coordinator for toggling
+// between fee structures. Each chain has its own independent fee structure:
+//   LALE -> Lale Bustani (Baby/Pre/KG)
+//   DLP  -> Deniz Lower Primary
+//   DUP  -> Deniz Upper Primary
+const DIRECTOR_FEE_CHAINS = [
+  { value: 'LALE', label: 'LALE', color: '#e91e63' },
+  { value: 'DLP', label: 'DLP', color: '#22c55e' },
+  { value: 'DUP', label: 'DUP', color: '#3b82f6' },
+];
+
+// Toggle bar shown to the Director and Coordinator so they can switch
+// between the LALE, DLP and DUP fee structures without leaving the page.
+const FeeStructureToggle = ({ selectedChain, onChainChange }) => {
+  return (
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: '0.75rem',
+        marginBottom: '1.5rem',
+        padding: '0.75rem 1rem',
+        background: 'white',
+        borderRadius: '0.75rem',
+        boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
+        flexWrap: 'wrap',
+      }}
+    >
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '0.5rem',
+          color: '#64748b',
+          fontWeight: '600',
+          fontSize: '0.875rem',
+        }}
+      >
+        <CreditCard size={16} />
+        <span>Fee Structure:</span>
+      </div>
+
+      <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+        {DIRECTOR_FEE_CHAINS.map((chain) => {
+          const isActive = selectedChain === chain.value;
+          return (
+            <button
+              key={chain.value}
+              onClick={() => onChainChange(chain.value)}
+              style={{
+                padding: '0.5rem 1.1rem',
+                borderRadius: '0.5rem',
+                border: isActive ? `2px solid ${chain.color}` : '1px solid #e2e8f0',
+                background: isActive ? `${chain.color}15` : 'white',
+                color: isActive ? chain.color : '#64748b',
+                fontWeight: isActive ? '700' : '500',
+                cursor: 'pointer',
+                fontSize: '0.85rem',
+                transition: 'all 0.2s',
+              }}
+            >
+              {chain.label}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
 // Main FeeStructure Component - Routes to chain-specific structure
 const FeeStructure = () => {
   const navigate = useNavigate();
   const currentUser = useSelector(selectCurrentUser);
   const userChain = currentUser?.chain?.toUpperCase();
+  const userRole = currentUser?.role?.toLowerCase();
+
+  // Directors and Coordinators can toggle between the LALE, DLP and DUP
+  // fee structures.
+  const canToggleChains = ['director', 'coordinator'].includes(userRole);
+  const [selectedChain, setSelectedChain] = useState(
+    ['LALE', 'DLP', 'DUP'].includes(userChain) ? userChain : 'LALE'
+  );
+
+  if (canToggleChains) {
+    return (
+      <div>
+        <FeeStructureToggle
+          selectedChain={selectedChain}
+          onChainChange={setSelectedChain}
+        />
+        {selectedChain === 'DUP' && <DUPFeeStructure navigate={navigate} />}
+        {selectedChain === 'DLP' && <DLPFeeStructure navigate={navigate} />}
+        {selectedChain === 'LALE' && <LALEFeeStructure navigate={navigate} />}
+      </div>
+    );
+  }
 
   // Show LALE fee structure for LALE chain users
   if (userChain === 'LALE') {

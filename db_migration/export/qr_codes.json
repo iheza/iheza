@@ -1,0 +1,50 @@
+[
+  {
+    "_id": {
+      "$oid": "69c51719d5a999bfd288d746"
+    },
+    "id": "08B68908",
+    "code": "IHEZA-QR-08B68908",
+    "school_name": "DENIZ UPPER PRIMARY",
+    "chain": "DUP",
+    "duration_days": 365,
+    "expiry_date": "2027-03-26T11:23:05.616351+00:00",
+    "created_by": "79219142-cdea-4ef8-a0fa-49086c65c020",
+    "created_by_name": "Unknown",
+    "notes": "SCAN   FOR   ATTENDANCE",
+    "status": "active",
+    "created_at": "2026-03-26T11:23:05.616364+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69e87264d1a37ea7a52e1a3f"
+    },
+    "id": "FA12C8EE",
+    "code": "IHEZA-QR-FA12C8EE",
+    "school_name": "DENIZ LOWER PRIMARY",
+    "chain": "DLP",
+    "duration_days": 365,
+    "expiry_date": "2027-04-22T07:01:56.453088+00:00",
+    "created_by": "e3b419ae-058f-45ed-a06b-7364d9f696fc",
+    "created_by_name": "Unknown",
+    "notes": "SCAN  FOR  ATTENDANCE",
+    "status": "active",
+    "created_at": "2026-04-22T07:01:56.453109+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a041fcf7ff5ad1ef2edd543"
+    },
+    "id": "27B24894",
+    "code": "IHEZA-QR-27B24894",
+    "school_name": "LALE BUSTANI CHILDREN'S ACADEMY",
+    "chain": "LALE",
+    "duration_days": 365,
+    "expiry_date": "2027-05-13T06:53:03.073426+00:00",
+    "created_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "created_by_name": "Unknown",
+    "notes": "SCAN HERE",
+    "status": "active",
+    "created_at": "2026-05-13T06:53:03.073449+00:00"
+  }
+]

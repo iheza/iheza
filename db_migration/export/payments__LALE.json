@@ -1,0 +1,3283 @@
+[
+  {
+    "_id": {
+      "$oid": "69fd8e64cc88937a95f14571"
+    },
+    "id": "c0d62641-64a4-439f-b38c-b839ecb44b81",
+    "student_id": "7347687e-e02f-4e9a-9b0b-824aedb76218",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 1975000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260508071900-20679B",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "2 tshirts, 3 skirt",
+    "admission_fee_details": "",
+    "created_at": "2026-05-08T07:19:00.759705+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a043fe77ff5ad1ef2edd5c2"
+    },
+    "id": "390f16c8-ccb6-468a-99ba-b0ed480acbca",
+    "student_id": "1b1fff71-a92f-4abd-a634-91e21c4c9735",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1185000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260513084141-050FF4",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-13T09:09:59.439973+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a056cfc7ff5ad1ef2edd681"
+    },
+    "id": "88ad734d-5d1f-4bba-8f7c-37afc3ea9210",
+    "student_id": "19fff574-c41b-4cd3-87d2-0998e4628ce3",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 700000.0,
+    "payment_method": "cash",
+    "reference_no": "PAY-20260514063436-CCF4DA",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T06:34:36.568238+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0578cb7ff5ad1ef2edd687"
+    },
+    "id": "4e5698a4-d196-45bc-ba58-77988fd19f10",
+    "student_id": "f8e9c02e-b48a-4716-a0fb-4921e31e03fe",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514072459-012D3B",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T07:24:59.995701+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0578f37ff5ad1ef2edd688"
+    },
+    "id": "95f1c264-9420-4f2e-a384-b12f1fa68e14",
+    "student_id": "f8e9c02e-b48a-4716-a0fb-4921e31e03fe",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1135000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514072539-E54A66",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T07:25:39.178799+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0579507ff5ad1ef2edd68a"
+    },
+    "id": "341a8ec9-2706-46d8-9df7-f8de219082d6",
+    "student_id": "48447607-ece4-4d77-b53f-a11d7eefbf63",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514072712-0AF293",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T07:27:12.926430+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0579917ff5ad1ef2edd68b"
+    },
+    "id": "d73853fb-88d3-482c-80cc-dbc10e5d90fa",
+    "student_id": "48447607-ece4-4d77-b53f-a11d7eefbf63",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1160000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514072817-A142B1",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "HAS A DISCOUNT OF 70000 IN THE SECOND INSTALMENT",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T07:28:17.881890+00:00",
+    "updated_at": "2026-05-18T07:04:28.066064+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a057bf57ff5ad1ef2edd68d"
+    },
+    "id": "e0329854-e315-48ad-bcb2-86be4ce46a7e",
+    "student_id": "570fc38b-d9a4-45d1-91f8-f06b12be9bdf",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514073829-A43202",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T07:38:29.885742+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a057c0c7ff5ad1ef2edd68e"
+    },
+    "id": "46b42797-f07f-4d27-9fdc-f25260b584c2",
+    "student_id": "570fc38b-d9a4-45d1-91f8-f06b12be9bdf",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1160000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514073852-DBA97D",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "HAS A DISCOUNT OF 80000 IN THE SECOND INSTALMENT",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T07:38:52.815137+00:00",
+    "updated_at": "2026-05-18T07:02:59.785843+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a057ced7ff5ad1ef2edd6a1"
+    },
+    "id": "ee8c08c1-2b65-455a-b78f-b46f2cc1e649",
+    "student_id": "b53e65d1-b3fb-45d1-8a25-b8286989a660",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514074237-F7732C",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T07:42:37.709094+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a057d057ff5ad1ef2edd6a2"
+    },
+    "id": "db44733a-e9d7-4cc2-a2e9-406ca658f17a",
+    "student_id": "b53e65d1-b3fb-45d1-8a25-b8286989a660",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1135000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514074301-022621",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T07:43:01.138960+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a057d327ff5ad1ef2edd6a4"
+    },
+    "id": "ecfaeafa-8e88-40da-ac9e-5d0dca1c2729",
+    "student_id": "d2812c7a-04fa-458f-b941-24aeee529526",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 285000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514074346-1F0306",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T07:43:46.456177+00:00",
+    "updated_at": "2026-07-21T08:48:28.204375+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a057d647ff5ad1ef2edd6a5"
+    },
+    "id": "64b7354a-547c-4920-91b6-b3ebdda1f8a0",
+    "student_id": "d2812c7a-04fa-458f-b941-24aeee529526",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1000000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514074436-1773E4",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T07:44:36.097550+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a057fdd7ff5ad1ef2edd6a7"
+    },
+    "id": "d939a475-0b09-43d6-957b-245100b2316a",
+    "student_id": "9164fe0f-465c-445e-ab54-64472cf9db17",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1915000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514075509-040FEA",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T07:55:09.594096+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a05804d7ff5ad1ef2edd6bc"
+    },
+    "id": "69c45e88-e8b2-41c9-9edf-0c6f58fbe7e8",
+    "student_id": "9164fe0f-465c-445e-ab54-64472cf9db17",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514075701-E86ECE",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T07:57:01.573422+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0581937ff5ad1ef2edd6be"
+    },
+    "id": "0898f813-9382-4ddc-856b-fb310697fb44",
+    "student_id": "06cde5c0-7bb5-4ed2-984a-ddd1d620ed45",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1285000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514080227-29DE8F",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T08:02:27.362737+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0581d77ff5ad1ef2edd6c0"
+    },
+    "id": "509693f2-8b92-4a96-bcea-62c5e72c7ad1",
+    "student_id": "81617389-c9c7-4bf7-80db-0c0c72f5c0e3",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1285000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514080335-8FF9EB",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T08:03:35.131393+00:00",
+    "updated_at": "2026-05-18T07:10:02.932893+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a05820d7ff5ad1ef2edd6c2"
+    },
+    "id": "f89133e9-a608-4250-931c-44419674652a",
+    "student_id": "41916025-ffb9-4b95-86f3-8fd69daf5260",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1275000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514080429-82AEFC",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "HAS A 70000 DISCOUNT IN THE SECOND INSTALMENT",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T08:04:29.540159+00:00",
+    "updated_at": "2026-05-18T07:16:53.032417+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0582497ff5ad1ef2edd6c4"
+    },
+    "id": "f34bc707-ac27-4094-8932-036e253a08f1",
+    "student_id": "d5f1f9d8-0cd0-4b18-a302-229ff58de763",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1185000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514080529-704FEA",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "HAS A 50000 DISCOUNT IN THE SECOND INSTALMENT",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T08:05:29.894123+00:00",
+    "updated_at": "2026-05-18T07:21:12.233852+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a05827b7ff5ad1ef2edd6c6"
+    },
+    "id": "d84f64d2-5356-4789-8ed1-207aeb790519",
+    "student_id": "035d178a-b239-4914-bc72-a42c41add16b",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514080619-0F87F5",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T08:06:19.346361+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a05828d7ff5ad1ef2edd6c7"
+    },
+    "id": "c357b66f-d641-4b91-84dd-df71f0ececf6",
+    "student_id": "035d178a-b239-4914-bc72-a42c41add16b",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 500000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514080637-DCF806",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T08:06:37.296279+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0582b97ff5ad1ef2edd6c8"
+    },
+    "id": "8bf17ef3-8af1-4bf2-887a-bd18b9053e65",
+    "student_id": "035d178a-b239-4914-bc72-a42c41add16b",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 385000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514080721-49D5F7",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "HAS A 70000 DISCOUNT IN THE SECOND INSTALMENT",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T08:07:21.681310+00:00",
+    "updated_at": "2026-05-18T07:24:31.238633+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0583517ff5ad1ef2edd6ca"
+    },
+    "id": "03088143-18cc-436d-961d-ad005e387672",
+    "student_id": "498432b6-4ed8-4fab-8805-65530bfb38a8",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1235000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514080953-E7805B",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T08:09:53.541523+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a05846e7ff5ad1ef2edd6cd"
+    },
+    "id": "bacab967-c825-4796-a956-115248b92e0e",
+    "student_id": "cf66c8fa-e829-4759-b08e-c6623e5ac3ab",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514081438-C9DB2A",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T08:14:38.197027+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0584867ff5ad1ef2edd6ce"
+    },
+    "id": "7131dff1-57eb-4440-ba36-1d69b1e2310a",
+    "student_id": "cf66c8fa-e829-4759-b08e-c6623e5ac3ab",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1285000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514081502-1D7A77",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "HAS A 50000 DISCOUNT IN THE SECOND INSTALMENT",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T08:15:02.187515+00:00",
+    "updated_at": "2026-05-18T07:30:04.486067+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0584d27ff5ad1ef2edd6d0"
+    },
+    "id": "6eb0a6fa-6f13-4169-bbb0-341b9190804f",
+    "student_id": "be357175-76cf-41fd-a8bc-3805d4496c68",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 700000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514081618-927AE2",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "HAS A 50% DISCOUNT",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T08:16:18.654274+00:00",
+    "updated_at": "2026-05-18T07:35:57.965897+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a05853d7ff5ad1ef2edd6d2"
+    },
+    "id": "12a3c343-df72-410b-9224-df54c499adc3",
+    "student_id": "11a1b8f2-0055-457a-a0a1-216dd38244e6",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1285000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514081805-B1CFC3",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "HAS A 50000 DISCOUNT IN THE SECOND INSTALMENT",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T08:18:05.592969+00:00",
+    "updated_at": "2026-05-18T08:19:13.818148+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a05856b7ff5ad1ef2edd6d4"
+    },
+    "id": "3163c6f8-bbc1-4242-bc67-9e6e88ed12df",
+    "student_id": "dfbd1385-9ecf-4f45-8534-28052236d3e2",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1000000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514081851-BE628D",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T08:18:51.187419+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a05859e7ff5ad1ef2edd6d6"
+    },
+    "id": "4096ff69-d8db-4e65-a6ef-09f7736a1980",
+    "student_id": "2042a73a-cce9-44f6-8836-23b2e377029a",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 500000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514081942-7B8107",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T08:19:42.109255+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0585c47ff5ad1ef2edd6d7"
+    },
+    "id": "957b0ac5-cb88-40ab-aed9-aae6ae620903",
+    "student_id": "2042a73a-cce9-44f6-8836-23b2e377029a",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 500000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514082020-EFBC61",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T08:20:20.453729+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0585fc7ff5ad1ef2edd6d9"
+    },
+    "id": "2f13299d-3fbb-4b46-b622-58916627b95a",
+    "student_id": "5d16bbef-4d3e-470e-9e11-ee832a72d67f",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1285000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514082116-B15AAD",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T08:21:16.070231+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0586547ff5ad1ef2edd6db"
+    },
+    "id": "1ea5a7a5-c407-428c-97b5-894a82c08bb1",
+    "student_id": "e2b6f119-ce1f-4a73-90ec-2a47bb84686d",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1285000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514082244-FB6FE9",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T08:22:44.426772+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0586ad7ff5ad1ef2edd6dd"
+    },
+    "id": "8122d3aa-ac45-4352-a061-a02357990675",
+    "student_id": "aaf66d37-dcc2-4cdd-99f0-073985dee523",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1035000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514082413-7C9F2D",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T08:24:13.663964+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0588ff7ff5ad1ef2edd6df"
+    },
+    "id": "c4e74c1a-833f-4970-80a4-fd2af137692a",
+    "student_id": "0c24e287-674d-4c63-bf8c-4d4eceb96f3c",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1035000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514083407-3585C7",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T08:34:07.086266+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a058cd47ff5ad1ef2edd6e1"
+    },
+    "id": "4b214096-e65a-40ff-a350-f23e7830001a",
+    "student_id": "d0a7cdf1-8f5e-4d01-ab25-c548afeb43d1",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 600000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514085028-85F800",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-14T08:50:28.908033+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06ccb6f8ba667a1147218c"
+    },
+    "id": "fb7c66b5-6275-4366-b0d7-8759c426ca61",
+    "student_id": "70137c5d-e56e-4012-b880-e3fc75733b09",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515073518-1E83E0",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T07:35:18.341719+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06cf5df8ba667a1147218d"
+    },
+    "id": "bf7df07d-b356-4fbb-87ba-53ebda9f6b01",
+    "student_id": "70137c5d-e56e-4012-b880-e3fc75733b09",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1300000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515074637-90BE95",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T07:46:37.814417+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06d14af8ba667a1147218f"
+    },
+    "id": "54e342ff-be2f-4059-8059-a466dc2fca14",
+    "student_id": "84425e1d-b2b4-4cd2-8405-386d31ddb4cb",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 2095000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515075450-522E0F",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T07:54:50.807087+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06d317f8ba667a11472191"
+    },
+    "id": "47e2a900-dac0-4c40-8e63-40c1e566c3dc",
+    "student_id": "3d470061-2173-416f-a07a-5345e8c24ef3",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515080231-CCC88C",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T08:02:31.128622+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06d331f8ba667a11472192"
+    },
+    "id": "1fb99b21-6de1-43e2-b517-407d557d9bcf",
+    "student_id": "3d470061-2173-416f-a07a-5345e8c24ef3",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515080257-A5A992",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T08:02:57.948292+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06d3a4f8ba667a11472195"
+    },
+    "id": "75b1a77d-eb0a-48c2-a5b3-52db22eea10d",
+    "student_id": "7c804590-446b-466e-b76a-c79361a9663a",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 2155000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515080452-39321C",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "2095000 FEE 60000 EXTRA UNIFORM",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T08:04:52.944137+00:00",
+    "updated_at": "2026-05-15T08:10:21.676329+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06d685f8ba667a11472197"
+    },
+    "id": "ff10ca80-eed1-46ed-aba5-7527d68556a7",
+    "student_id": "18d546e8-09f5-4c2a-b6b7-103c7cd754fe",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515081709-9D2FD7",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T08:17:09.221213+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06d6a2f8ba667a11472198"
+    },
+    "id": "ab4bd5d0-60b3-413a-8567-8c6d829ad883",
+    "student_id": "18d546e8-09f5-4c2a-b6b7-103c7cd754fe",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515081738-294573",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T08:17:38.902637+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06d6d7f8ba667a1147219a"
+    },
+    "id": "875a94a1-4e00-408c-935e-d8a0afa8161e",
+    "student_id": "21345082-75ad-45c5-813b-d00eccbfbfbb",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1300000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515081831-C62BC1",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T08:18:31.053389+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06d6fff8ba667a1147219d"
+    },
+    "id": "add4e08f-febc-40e7-9bc7-912518f26152",
+    "student_id": "19281faa-5640-4379-b00f-c71b43e0e352",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1225000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515081911-32AE0F",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "HASNT PAID MADRASA",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T08:19:11.489178+00:00",
+    "updated_at": "2026-05-18T08:28:41.858104+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06d74ff8ba667a1147219f"
+    },
+    "id": "058badf8-e256-4a12-ab96-4b63ddbf5525",
+    "student_id": "acd3fd81-78c9-46ba-8f84-4a84ca139555",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1300000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515082031-4D6EA0",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T08:20:31.252071+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06d7acf8ba667a114721a3"
+    },
+    "id": "9587aba3-de53-4bad-b37f-98dd4d791670",
+    "student_id": "d7e7f058-46e3-44fa-a96d-181af5f89b84",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1300000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515082204-935ADC",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T08:22:04.470648+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06d7e4f8ba667a114721a5"
+    },
+    "id": "bf660303-3837-4717-9ef9-c04002bb4180",
+    "student_id": "e1c17829-5976-4699-b002-102bd214eb95",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1300000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515082300-836673",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T08:23:00.285360+00:00",
+    "updated_at": "2026-07-20T09:41:20.885262+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06d814f8ba667a114721bb"
+    },
+    "id": "6574f765-51d7-4dce-99cb-4f3d378b05fd",
+    "student_id": "6e797119-4235-4b94-b26b-a65d1aef3c35",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 250000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515082348-ED3502",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T08:23:48.463897+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06d833f8ba667a114721bd"
+    },
+    "id": "15fd2646-183d-40e7-a275-ea9b68f57657",
+    "student_id": "cb5d50ff-3cc2-484b-a4b5-50c3696e32b8",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 250000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515082419-E48B2E",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T08:24:19.647010+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06d857f8ba667a114721bf"
+    },
+    "id": "2982111f-012f-41b8-bf86-805728d5216f",
+    "student_id": "f55549d6-b825-4ca3-9716-94fe9b39eef2",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 800000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515082455-799313",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "HAS A 70000 DISCOUNT IN THE SECOND INSTALMENT",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T08:24:55.860236+00:00",
+    "updated_at": "2026-05-18T08:38:30.540771+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06d956f8ba667a114721c1"
+    },
+    "id": "0fe50658-9b88-4f7c-9b00-36250047ba81",
+    "student_id": "190ee65e-b266-41cc-af71-14bb69ca72f1",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1845000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515082910-D1C30E",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T08:29:10.816674+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06dc06f8ba667a114721c3"
+    },
+    "id": "86cefe2c-f1ce-4bb6-a375-f04a19d82356",
+    "student_id": "9d2f09b4-1431-442e-9629-6413adceb86f",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1050000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515084038-72E50C",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T08:40:38.349234+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06dc28f8ba667a114721c5"
+    },
+    "id": "0068d82c-0b45-44be-8fce-57340c3f8ff1",
+    "student_id": "2534cf6e-bc7a-4e04-b2e9-a85ba9af86f9",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1050000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515084112-CECB8D",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T08:41:12.547053+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06dc55f8ba667a114721c7"
+    },
+    "id": "111b93a3-cb77-4dcc-b486-553e8ba6d20d",
+    "student_id": "019875b1-cf76-4d86-a4b4-91b1003e0a0f",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1060000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515084157-46BF14",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T08:41:57.864323+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06dcd2f8ba667a114721c9"
+    },
+    "id": "4dd3e0f1-6e58-4f0b-b835-8c580416e068",
+    "student_id": "2172bdad-92ca-46e4-af50-88e0f9742784",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1060000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515084402-280911",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T08:44:02.299808+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06f9c2f8ba667a114721cc"
+    },
+    "id": "e54fac2b-80a0-46ff-8580-5af3901ceb4d",
+    "student_id": "de5c9da8-938c-4271-9afb-ad54880a61f9",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 200000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515104730-CDEEE0",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T10:47:30.371976+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06f9d4f8ba667a114721cd"
+    },
+    "id": "5ac6cf04-d4c3-40c8-a6e1-2057ca878820",
+    "student_id": "de5c9da8-938c-4271-9afb-ad54880a61f9",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 800000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515104748-9FF0A1",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "HAS A 50000 DISCOUNT IN THE SECOND INSTALMENT",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T10:47:48.234027+00:00",
+    "updated_at": "2026-05-18T08:52:45.857475+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06fa12f8ba667a114721cf"
+    },
+    "id": "8d5ee95f-8079-414c-84e4-c957c6ced2ab",
+    "student_id": "cdd8b0a2-f8f3-447f-98ad-45734c4675aa",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515104850-12A230",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T10:48:50.905309+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06fa57f8ba667a114721d2"
+    },
+    "id": "88c8ecdd-c2b8-4097-94ca-3cc055413452",
+    "student_id": "1a3bacf1-f182-45ae-8cf4-91935413a46a",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1000000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515104959-211B2C",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T10:49:59.954242+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06fa8cf8ba667a114721d4"
+    },
+    "id": "39e4cae6-6989-4ded-a349-0c6933b03692",
+    "student_id": "e463c405-bbc1-42b9-8e03-0af6bcfb79a1",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 500000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515105052-F86F0F",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T10:50:52.693760+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06faa2f8ba667a114721d5"
+    },
+    "id": "8f2d19ee-bea3-4f98-80dd-0f42761de9fc",
+    "student_id": "e463c405-bbc1-42b9-8e03-0af6bcfb79a1",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 550000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515105114-00039F",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "HAS A 50000 DISCOUNT IN THE SECOND INSTALMENT",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T10:51:14.570555+00:00",
+    "updated_at": "2026-05-18T08:55:34.007470+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06facdf8ba667a114721d7"
+    },
+    "id": "3819328b-343b-4037-83e3-c2a429a95279",
+    "student_id": "92efb3b5-1b41-4b4d-81d5-9b138d35eb67",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 940000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515105157-D83F74",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T10:51:57.122830+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06fb28f8ba667a114721da"
+    },
+    "id": "bbb47281-d061-4efe-8c4b-beda9f802c5a",
+    "student_id": "b1379456-79a6-49b7-a03a-0cdf17236eb6",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 500000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515105328-2C34F1",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T10:53:28.698373+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06fb4df8ba667a114721dc"
+    },
+    "id": "a67582cc-7ae7-4f31-a352-704389ea9fd4",
+    "student_id": "6c495d95-ee51-4df9-84da-5ead3e1eac1e",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 720000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515105405-0BDEF1",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T10:54:05.656428+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06fbc6f8ba667a114721dd"
+    },
+    "id": "fd8ff856-ef72-4897-9c17-a5c41532a1cd",
+    "student_id": "ef6ede18-ace0-4de7-9bc7-46cd57a84b6c",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1285000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515105606-53B1F3",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T10:56:06.170450+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06fc38f8ba667a114721df"
+    },
+    "id": "cbe913ee-3f23-4c01-9ce0-b32fa16c0b28",
+    "student_id": "c51be9af-b02b-4ce9-9515-aa3aaf793e8c",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1000000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515105800-7F8151",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T10:58:00.014180+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06fc6af8ba667a114721e1"
+    },
+    "id": "f72a49d8-53c5-4ca3-936d-fdb0540059eb",
+    "student_id": "a52a110c-2ee6-48c8-a43c-1d6f7e6b60ca",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515105850-F71948",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T10:58:50.189399+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06fc81f8ba667a114721e2"
+    },
+    "id": "2a8d5fb1-12ba-48f7-84c8-913ba377d7ed",
+    "student_id": "a52a110c-2ee6-48c8-a43c-1d6f7e6b60ca",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1160000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515105913-A5DF68",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T10:59:13.282715+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06fcbdf8ba667a114721e4"
+    },
+    "id": "ff55eb91-c1ae-40f4-9506-bc595be5444e",
+    "student_id": "b9905782-06af-4ea0-9055-f966aa3b6f52",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1310000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515110013-000E2E",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:00:13.080332+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06fd07f8ba667a114721e7"
+    },
+    "id": "63248ae7-bc56-4d27-af76-4d07673df62d",
+    "student_id": "06683059-6811-4430-b3b2-d8f199eb9241",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1060000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515110127-C1CA2E",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:01:27.148502+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06fd30f8ba667a114721e9"
+    },
+    "id": "57407143-ebe2-4746-b94a-69033f5ac99a",
+    "student_id": "18819e6e-6bdd-48c8-8191-05f5472d90cf",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1060000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515110208-93DCAA",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:02:08.253242+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06fd4ff8ba667a114721ea"
+    },
+    "id": "f039909e-02cd-4d8c-83fb-5216676f1bb4",
+    "student_id": "18819e6e-6bdd-48c8-8191-05f5472d90cf",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 795000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515110239-F83F16",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:02:39.650112+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06fd7cf8ba667a114721ec"
+    },
+    "id": "02cf51e0-21c3-49cd-8a7d-265e4e9c74c0",
+    "student_id": "c04a2c0f-0135-4513-aced-681ae8b7e3f1",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1050000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515110324-1A6B5A",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:03:24.925797+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06fdabf8ba667a114721ee"
+    },
+    "id": "8747157a-01da-4dce-9210-e68c65dd6664",
+    "student_id": "0be6f7a2-5f9f-43a8-a23e-833c334f5bea",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1060000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515110411-367A9C",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:04:11.605949+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06fdf5f8ba667a114721f0"
+    },
+    "id": "58f22a3c-8727-400b-8908-d7078f657f8a",
+    "student_id": "84d0f7ff-a496-46a6-896d-7208c53a6c4d",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1060000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515110525-1314D2",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:05:25.940759+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06fe1cf8ba667a114721f2"
+    },
+    "id": "37d2b477-6be1-460c-a29a-9f816da11222",
+    "student_id": "b7364ad9-c516-42e8-9be6-0d1338454b44",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 795000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515110604-FECA70",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "HAS A DISCOUNT OF 70000 IN THE SECOND INSTALMENT",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:06:04.274829+00:00",
+    "updated_at": "2026-05-18T09:32:19.449914+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06fe60f8ba667a114721f4"
+    },
+    "id": "e5916b88-fa95-467f-b990-8567644186ad",
+    "student_id": "725c8f39-b2bb-4901-bf7c-ff08f8740c4f",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1855000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515110712-4FF7A2",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:07:12.352638+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06feb5f8ba667a114721f6"
+    },
+    "id": "e775c926-f144-4bce-926e-536003a83f10",
+    "student_id": "34072dfa-c4c0-4196-bf26-0677efe4843a",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 500000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515110837-4A1D9E",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:08:37.936585+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06feccf8ba667a114721f7"
+    },
+    "id": "e4806625-9194-42bb-a7e3-ea1c4e985c4e",
+    "student_id": "34072dfa-c4c0-4196-bf26-0677efe4843a",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 500000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515110900-944C74",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "HAS A DISCOUNT OF 50000 I N THE SECOND INSTALMENT",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:09:00.787660+00:00",
+    "updated_at": "2026-05-18T09:34:04.933878+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06ff15f8ba667a114721f9"
+    },
+    "id": "40103cef-dd94-4ab5-bfe9-c35cdfb58e1c",
+    "student_id": "7da73578-f016-4814-8f67-54b953f27130",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1300000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515111013-478E07",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:10:13.692045+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06ff48f8ba667a114721fb"
+    },
+    "id": "8444e111-ea9c-4394-adad-3438c4ed50a8",
+    "student_id": "3ed37f55-98d8-4a9e-9537-d4d6f20a5d59",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 600000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515111104-A93C99",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:11:04.259695+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06ff63f8ba667a114721fc"
+    },
+    "id": "d2f3379b-5d29-4ee3-a754-a337fb986c20",
+    "student_id": "3ed37f55-98d8-4a9e-9537-d4d6f20a5d59",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 460000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515111131-F1793C",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:11:31.298371+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06ffc1f8ba667a114721fe"
+    },
+    "id": "bc22ae17-fb2a-4370-9f78-2cdf76c3e0dd",
+    "student_id": "63c40174-13ac-47bc-96bd-bf4e277229e9",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1060000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515111305-E30478",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:13:05.104508+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a06ffe2f8ba667a11472200"
+    },
+    "id": "7dda8634-b614-49fd-b29c-38a894d16f03",
+    "student_id": "622282af-d22b-4df9-8d72-d946c68ff496",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1060000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515111338-08C1F1",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:13:38.709963+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a070002f8ba667a11472201"
+    },
+    "id": "2ab44ec9-7ce7-4255-b03d-92ea7a5fe43c",
+    "student_id": "622282af-d22b-4df9-8d72-d946c68ff496",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 795000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515111410-9875DD",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:14:10.773240+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a070042f8ba667a11472203"
+    },
+    "id": "16491b4f-6ba1-48b4-999c-19ef9e8877cc",
+    "student_id": "82ca036c-c12d-4291-895d-6f969d5f0c6e",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 200000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515111514-639F01",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:15:14.560197+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a07005bf8ba667a11472204"
+    },
+    "id": "a1a19145-3f98-4a36-92c2-ac78c6ae00bd",
+    "student_id": "82ca036c-c12d-4291-895d-6f969d5f0c6e",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515111539-565E5B",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:15:39.142049+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a070084f8ba667a11472206"
+    },
+    "id": "7a0ac40d-d290-4b0a-9b57-858517153fa2",
+    "student_id": "0b1b62f2-0ba5-4c7a-a5ed-ab229a563692",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 300000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515111620-DF73DA",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:16:20.540484+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0700aff8ba667a11472208"
+    },
+    "id": "2ff3a25d-a3cf-48f0-9a27-4b23344e8c34",
+    "student_id": "73826cdb-8c83-4c20-aef3-e9859fdc0719",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1060000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515111703-6CB773",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:17:03.928319+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a070106f8ba667a1147220a"
+    },
+    "id": "f7ad5a1c-0e9e-4f55-8dfc-ecf5d87451e4",
+    "student_id": "4f3afd7a-a461-475e-95a4-436c768161d7",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1060000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515111830-2A76E3",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:18:30.283971+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a07015cf8ba667a1147220c"
+    },
+    "id": "d62fd4a7-24be-4a8a-ab45-ea0fe09fff6c",
+    "student_id": "c0bf4b98-a278-4c63-90dd-5e2fd3db42c4",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1060000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515111956-2BCE59",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:19:56.548687+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a070191f8ba667a1147220e"
+    },
+    "id": "c0427e0b-8b3c-4c11-9358-5d94119c5a01",
+    "student_id": "e8f03754-06ca-48e3-9cf8-8990d977997b",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1060000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515112049-4C0E68",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:20:49.793753+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0701ccf8ba667a11472210"
+    },
+    "id": "42993439-784b-4fd0-bf6e-17ee0cf641dc",
+    "student_id": "2049b8ce-3131-4d6b-bb72-4f62fba8c5c3",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1060000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515112148-B2B48F",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:21:48.411918+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a070207f8ba667a11472213"
+    },
+    "id": "5ab005f5-4d83-49d7-a3ab-a1389079d447",
+    "student_id": "9654d2ba-c5ac-492a-a7d6-6f9752c3f0d3",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 400000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515112247-0B3CA7",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:22:47.443201+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a070215f8ba667a11472214"
+    },
+    "id": "4ddb46bc-7237-47f0-b9d0-15a3cfb67a74",
+    "student_id": "9654d2ba-c5ac-492a-a7d6-6f9752c3f0d3",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 360000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515112301-45FE07",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:23:01.788736+00:00",
+    "updated_at": "2026-05-18T10:24:42.412974+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a070294f8ba667a11472219"
+    },
+    "id": "5e8b6ac9-e44e-42ef-99bd-0e62596ff8a1",
+    "student_id": "27d2cbbd-11a4-4f93-94b2-25e98be84513",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1060000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515112508-B89F96",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:25:08.093479+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0702e3f8ba667a1147221d"
+    },
+    "id": "3ecd496e-11b7-48ac-8cf8-a0f42565ef12",
+    "student_id": "1235a8d9-8f53-4cdf-b50a-83dcb8d1c5f0",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1000000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515112627-E5652B",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:26:27.708600+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a07030ff8ba667a1147221f"
+    },
+    "id": "e4f929db-e93c-4f42-bf99-5e3ee69b09bf",
+    "student_id": "38667736-58ca-474e-9499-7426d4095535",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 500000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515112711-2BC545",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:27:11.867142+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a07031ef8ba667a11472220"
+    },
+    "id": "9afc0212-99f9-4c74-ad51-e2651fc1f94e",
+    "student_id": "38667736-58ca-474e-9499-7426d4095535",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 400000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515112726-F158E5",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:27:26.856239+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a070348f8ba667a11472222"
+    },
+    "id": "4ac5e77b-3a28-4c86-8b13-a469b136cefd",
+    "student_id": "54926142-9d2b-4592-9f87-ff870d7506e5",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1400000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515112808-A7FA86",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:28:08.353912+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a07039cf8ba667a11472225"
+    },
+    "id": "4620f891-1cae-40dd-88b7-85a68e6e5834",
+    "student_id": "f1930b55-31ce-4193-9c4f-c507c98402d9",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1310000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515112932-CDBC56",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "HAS A 50000 DISCOUNT ON SECOND INSTALMENT",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:29:32.457972+00:00",
+    "updated_at": "2026-05-18T10:46:54.847032+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a07040ef8ba667a11472229"
+    },
+    "id": "ac3c2a26-60af-4adf-afd5-7443eee8eee3",
+    "student_id": "e7e0ffdf-2da9-4200-9566-bad084f68a43",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1060000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515113126-1BB652",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:31:26.919937+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a070424f8ba667a1147222a"
+    },
+    "id": "f9df5279-314a-4429-957b-ab215be7a362",
+    "student_id": "e7e0ffdf-2da9-4200-9566-bad084f68a43",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 795000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515113148-E4B542",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:31:48.791124+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a070453f8ba667a1147222c"
+    },
+    "id": "55f7d881-1e66-4488-83e7-6fd4463214db",
+    "student_id": "df24fb0b-095c-435b-814e-d8dac499ca1a",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1060000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515113235-2B637B",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:32:35.621235+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a070473f8ba667a1147222e"
+    },
+    "id": "9c08e3ef-26e4-444b-81f4-a09f4bea666a",
+    "student_id": "80ebc1b6-c0ac-45b3-95e3-6af92288d74e",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1100000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515113307-45E2D5",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:33:07.240374+00:00",
+    "updated_at": "2026-05-18T10:45:00.132068+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a07049ef8ba667a11472230"
+    },
+    "id": "17e5b5ab-aaf0-4409-b3cb-7a2cca68d775",
+    "student_id": "678f0acb-2639-4075-9917-27add261a682",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1010000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515113350-ECFD0E",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "HAS 50000 DISCOUNT SECOND INSTALMENT",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:33:50.150507+00:00",
+    "updated_at": "2026-05-18T10:46:11.654429+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a070537f8ba667a11472233"
+    },
+    "id": "0ff16139-73d8-48a2-aa71-84b2dab04c8b",
+    "student_id": "8ac73833-5290-4e70-9828-c35432f141f6",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1100000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515113623-17218E",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:36:23.829976+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a070584f8ba667a11472235"
+    },
+    "id": "ef09dfbc-52e4-4e6d-a64e-e07a4725cfdf",
+    "student_id": "d06f397b-8ca5-44e7-99bd-7d8a18575ebb",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1100000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515113740-A64B27",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-15T11:37:40.501061+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0acaf3425da882ab257af3"
+    },
+    "id": "e34bdaad-8682-4803-9a21-caf4146eb08b",
+    "student_id": "d0a7cdf1-8f5e-4d01-ab25-c548afeb43d1",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 300000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260514081618-927AE2",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-18T08:16:51.644455+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0ad0c3425da882ab257af4"
+    },
+    "id": "05bb1b8c-a77d-441d-9ce4-9cd074c046f9",
+    "student_id": "f55549d6-b825-4ca3-9716-94fe9b39eef2",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 300000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515082455-799313",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "HAS A 70000 DISCOUNT IN THE SECOND INSTALMENT",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-18T08:41:39.725594+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0ad534425da882ab257af7"
+    },
+    "id": "993df43b-9daf-4678-8439-aef4c12dbd27",
+    "student_id": "b1379456-79a6-49b7-a03a-0cdf17236eb6",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 800000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260518090036-A62EF2",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-18T09:00:36.140399+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0ae7f5425da882ab257af9"
+    },
+    "id": "ae3849e1-6a63-4f34-8eaa-b3c5b94a6890",
+    "student_id": "0b1b62f2-0ba5-4c7a-a5ed-ab229a563692",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 600000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260518102037-7B1392",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-18T10:20:37.720294+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0ae95a425da882ab257afa"
+    },
+    "id": "cb54039a-325f-4cbf-ae52-d7852a5240dd",
+    "student_id": "9ad851bc-1293-4205-8d42-f4942e3529a5",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1060000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260515112343-E943BD",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-18T10:26:34.510132+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0ae9ba425da882ab257b23"
+    },
+    "id": "42fd3fbb-7065-40e3-a737-b4e291110980",
+    "student_id": "2de314f0-25fe-44ec-bb6f-6f866eb6f117",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1060000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260518102810-DD8F25",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-18T10:28:10.914140+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a0aec3d425da882ab257b24"
+    },
+    "id": "56eeea56-052d-48b7-addf-667601018763",
+    "student_id": "7bc4c4ab-d960-49e4-b2cb-8dc52015f9e4",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1060000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260518103853-E8F35B",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-05-18T10:38:53.701781+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a1d61256f39e7aab13d1a2e"
+    },
+    "id": "eaab216e-5da4-4adc-8256-758986b802c7",
+    "student_id": "82ca036c-c12d-4291-895d-6f969d5f0c6e",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 450000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260601103829-ADCAFE",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-01T10:38:29.285798+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a1d65776f39e7aab13d1a2f"
+    },
+    "id": "b8f5c93e-8172-49af-9f21-d2365ab527d6",
+    "student_id": "19fff574-c41b-4cd3-87d2-0998e4628ce3",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 825000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260601105655-079139",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-01T10:56:55.659590+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a1fdb6896f1b5af639a015b"
+    },
+    "id": "71f4fc53-0593-4936-a25e-92f8c67becba",
+    "student_id": "70137c5d-e56e-4012-b880-e3fc75733b09",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 645000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260603074440-EEE6AF",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-03T07:44:40.016067+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a1fdc9e96f1b5af639a015c"
+    },
+    "id": "e98e87a2-fbe1-46ce-bf51-4ca5cf018f3f",
+    "student_id": "a52a110c-2ee6-48c8-a43c-1d6f7e6b60ca",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1000000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260603074950-15A8A2",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "Has paid extra amount",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-03T07:49:50.145578+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a1fdd5b96f1b5af639a015d"
+    },
+    "id": "38a687c4-c508-447c-839b-62cbf0436ae9",
+    "student_id": "18d546e8-09f5-4c2a-b6b7-103c7cd754fe",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1000000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260603075259-89D2C3",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "Has paid extra amount",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-03T07:52:59.205754+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a1fde3596f1b5af639a015e"
+    },
+    "id": "b05852c8-ebf5-42bc-9ac3-5c9e95c3dc92",
+    "student_id": "a3f1394a-6956-43ac-b2f1-3aba0a03a426",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 1050000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260603075637-73B5A4",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-03T07:56:37.384706+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a1fe05096f1b5af639a0174"
+    },
+    "id": "e2ecfa25-5511-4cb2-a1fd-a581f2ec7350",
+    "student_id": "f1930b55-31ce-4193-9c4f-c507c98402d9",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 495000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260603080536-066842",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-03T08:05:36.091051+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a1fe08c96f1b5af639a0175"
+    },
+    "id": "6b1aa724-2da4-4ab1-b4e8-2d8b51ca8ce3",
+    "student_id": "b34e4ffc-aed7-4106-8c3c-d558f49c3c2f",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 300000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260603080636-2851E8",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-03T08:06:36.176473+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a1fe0dd96f1b5af639a0176"
+    },
+    "id": "53090ccc-74d0-4362-9803-c7c43b69cb66",
+    "student_id": "f8e9c02e-b48a-4716-a0fb-4921e31e03fe",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 780000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260603080757-66CC61",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-03T08:07:57.878698+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a1fe13796f1b5af639a0177"
+    },
+    "id": "b8adfc63-ff29-4774-a5e8-6727f0ef8403",
+    "student_id": "d2812c7a-04fa-458f-b941-24aeee529526",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 780000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260603080927-9D26F8",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-03T08:09:27.443451+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a1fe1c596f1b5af639a0178"
+    },
+    "id": "73a36081-95e4-47a7-8899-afd17cb922f7",
+    "student_id": "41916025-ffb9-4b95-86f3-8fd69daf5260",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 780000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260603081149-FF5068",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-03T08:11:49.361166+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a229556e5e461761ab38692"
+    },
+    "id": "65f670ec-7b09-4658-b995-59fc843f54f5",
+    "student_id": "2049b8ce-3131-4d6b-bb72-4f62fba8c5c3",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 795000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260605092230-2EB620",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-05T09:22:30.355572+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a229585e5e461761ab38693"
+    },
+    "id": "bde7b151-07cc-4fb1-8582-936054fa3b6a",
+    "student_id": "2de314f0-25fe-44ec-bb6f-6f866eb6f117",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 795000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260605092317-911596",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-05T09:23:17.613880+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a22a1ebe5e461761ab38694"
+    },
+    "id": "22ba4859-f0bd-42ab-9736-74c88b0dc124",
+    "student_id": "e8f03754-06ca-48e3-9cf8-8990d977997b",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 795000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260605101611-276C14",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-05T10:16:11.972257+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a291df5a80c35e202c6179b"
+    },
+    "id": "daa47f4e-baaa-4264-9184-13010ed7f728",
+    "student_id": "0c24e287-674d-4c63-bf8c-4d4eceb96f3c",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 780000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260610081901-A46810",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-10T08:19:01.349412+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a291e25a80c35e202c6179c"
+    },
+    "id": "35f2fca6-4812-4fdc-94cc-e025af6baf38",
+    "student_id": "2172bdad-92ca-46e4-af50-88e0f9742784",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 785000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260610081949-48E30D",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-10T08:19:49.971397+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a3a42c723a3845a47f494f2"
+    },
+    "id": "2b26ebf5-8654-45aa-9807-dfb5b7adaa5c",
+    "student_id": "019875b1-cf76-4d86-a4b4-91b1003e0a0f",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 785000.0,
+    "payment_method": "cash",
+    "reference_no": "PAY-20260623082439-2A21DF",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-23T08:24:39.917871+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a3a431d23a3845a47f494f3"
+    },
+    "id": "dbc4f22e-c040-4d0c-9300-e62a5f1bfb1a",
+    "student_id": "e2b6f119-ce1f-4a73-90ec-2a47bb84686d",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 790000.0,
+    "payment_method": "cash",
+    "reference_no": "PAY-20260623082605-EB0F0F",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-23T08:26:05.592455+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a3a436423a3845a47f494f4"
+    },
+    "id": "c9690d1e-b6ca-4697-8897-bc119e104ea7",
+    "student_id": "c04a2c0f-0135-4513-aced-681ae8b7e3f1",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 805000.0,
+    "payment_method": "cash",
+    "reference_no": "PAY-20260623082716-EF3CE0",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-23T08:27:16.032547+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a3a441023a3845a47f494f5"
+    },
+    "id": "d38dad63-c567-4c7a-8b1f-703de596635b",
+    "student_id": "06683059-6811-4430-b3b2-d8f199eb9241",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 795000.0,
+    "payment_method": "cash",
+    "reference_no": "PAY-20260623083008-100625",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-23T08:30:08.089187+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a3a445a23a3845a47f494f6"
+    },
+    "id": "7075bab8-290c-4bf0-94ae-d886821c5a29",
+    "student_id": "b7364ad9-c516-42e8-9be6-0d1338454b44",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 200000.0,
+    "payment_method": "cash",
+    "reference_no": "PAY-20260623083122-C3C3FE",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-23T08:31:22.471501+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a3a449d23a3845a47f494f7"
+    },
+    "id": "51367908-be3a-46e3-aa6b-d5ef4fea8db0",
+    "student_id": "81617389-c9c7-4bf7-80db-0c0c72f5c0e3",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 780000.0,
+    "payment_method": "cash",
+    "reference_no": "PAY-20260623083229-91D7CC",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-23T08:32:29.633142+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a3a456823a3845a47f494f8"
+    },
+    "id": "760b5e79-717c-46ee-be1f-6e7908289499",
+    "student_id": "aaf66d37-dcc2-4cdd-99f0-073985dee523",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 780000.0,
+    "payment_method": "cash",
+    "reference_no": "PAY-20260623083552-8F3FAE",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-23T08:35:52.160106+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a3a459f23a3845a47f494f9"
+    },
+    "id": "036f2e36-6e0b-44a0-9669-53c686dae67e",
+    "student_id": "d0a7cdf1-8f5e-4d01-ab25-c548afeb43d1",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 200000.0,
+    "payment_method": "cash",
+    "reference_no": "PAY-20260623083647-09F1DA",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-23T08:36:47.577783+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a3a45e923a3845a47f494fa"
+    },
+    "id": "ebca2729-bd77-40ed-ab8c-08738ad27584",
+    "student_id": "b1379456-79a6-49b7-a03a-0cdf17236eb6",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 540000.0,
+    "payment_method": "cash",
+    "reference_no": "PAY-20260623083801-D38E76",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-23T08:38:01.247633+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a3cd7c8c15b6c311eaf5a63"
+    },
+    "id": "dd00e5e4-a9a2-460e-98df-a6d483622019",
+    "student_id": "92efb3b5-1b41-4b4d-81d5-9b138d35eb67",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 905000.0,
+    "payment_method": "cash",
+    "reference_no": "PAY-20260625072456-856BB5",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-25T07:24:56.424848+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a44ca654b9a86a1fe021704"
+    },
+    "id": "6cc50677-7e8e-4b08-b503-0fa25a20af2b",
+    "student_id": "035d178a-b239-4914-bc72-a42c41add16b",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 400000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260701080557-1C6654",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-01T08:05:57.990567+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a4e0ad16e3be6c812f29f25"
+    },
+    "id": "4747cc96-5c9b-4e3e-b59c-ce429394efff",
+    "student_id": "c51be9af-b02b-4ce9-9515-aa3aaf793e8c",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 300000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260708083113-1ACD98",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-08T08:31:13.486017+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a4e0b456e3be6c812f29f26"
+    },
+    "id": "890112ac-d2e5-4db3-bbcd-5f5c51da8c01",
+    "student_id": "7bc4c4ab-d960-49e4-b2cb-8dc52015f9e4",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 795000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260708083309-2C9A74",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-08T08:33:09.760378+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a4f6436cfa8a33af24b0914"
+    },
+    "id": "f8c141dd-d107-425c-a0a4-ac6cb9faf7f0",
+    "student_id": "3d470061-2173-416f-a07a-5345e8c24ef3",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 795000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260709090454-5CF28F",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-09T09:04:54.320553+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a4f64756e3be6c812f29fe3"
+    },
+    "id": "96bda30e-0bf6-4662-af71-137f01d637b7",
+    "student_id": "54926142-9d2b-4592-9f87-ff870d7506e5",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 455000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260709090557-BAE8D7",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-09T09:05:57.471758+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a4f8da4040b9bf89e5420e0"
+    },
+    "id": "6826b3bd-7989-4365-8fd1-2b8c7cadf721",
+    "student_id": "6c495d95-ee51-4df9-84da-5ead3e1eac1e",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 700000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260709120140-44C5BD",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-09T12:01:40.535229+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a50abec816e51677bfcef0a"
+    },
+    "id": "69d90eb8-8afc-4fb9-820b-da95ecd71502",
+    "student_id": "dfbd1385-9ecf-4f45-8534-28052236d3e2",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 730000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260710082308-D781C5",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-10T08:23:08.900599+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a50ac78040b9bf89e5420fe"
+    },
+    "id": "e310f0ab-01fd-4a59-a833-2298b3570ad9",
+    "student_id": "63c40174-13ac-47bc-96bd-bf4e277229e9",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 795000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260710082528-A11C96",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-10T08:25:28.344059+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a55f2515ede05d98cdd1b61"
+    },
+    "id": "95d123c6-fa98-42ee-a90d-a05e8573a3ac",
+    "student_id": "38667736-58ca-474e-9499-7426d4095535",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 400000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260714082449-C20D52",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-14T08:24:49.950818+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a55f28f5ede05d98cdd1b62"
+    },
+    "id": "4b0dfb90-4d8c-4060-9b07-4f9ae9eb8755",
+    "student_id": "b34e4ffc-aed7-4106-8c3c-d558f49c3c2f",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 460000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260714082551-FAC368",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-14T08:25:51.632046+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a5dd5bcbc947336468dcfd4"
+    },
+    "id": "e789d9f0-bdaf-4520-b771-0b7dffffe32b",
+    "student_id": "0be6f7a2-5f9f-43a8-a23e-833c334f5bea",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 795000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260720080100-1F9FB4",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-20T08:01:00.104758+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a5dd601bc947336468dcfd5"
+    },
+    "id": "c2f8f1dc-5d1d-48e9-b797-553888a4a98c",
+    "student_id": "b53e65d1-b3fb-45d1-8a25-b8286989a660",
+    "fee_structure_id": null,
+    "fee_type": "custom",
+    "amount": 780000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260720080209-1B46BE",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-20T08:02:09.476962+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a5de89dbc947336468dcfd6"
+    },
+    "id": "f95b66c4-8a02-46ef-a750-5205c3eb8e3e",
+    "student_id": "570fc38b-d9a4-45d1-91f8-f06b12be9bdf",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 675000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260720092133-F11601",
+    "received_by": "a2ac7044-30e9-4c77-a4dd-6cbabb161111",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-20T09:21:33.429310+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a5de8dfbc947336468dcfd7"
+    },
+    "id": "288fc4c1-ae2c-49fe-9b88-4cd7999a3656",
+    "student_id": "48447607-ece4-4d77-b53f-a11d7eefbf63",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 685000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260720092239-9FD9D9",
+    "received_by": "a2ac7044-30e9-4c77-a4dd-6cbabb161111",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-20T09:22:39.910633+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a5df2f9bc947336468dcfd8"
+    },
+    "id": "77471137-6e87-4159-a67a-d4a595e9e87f",
+    "student_id": "d7e7f058-46e3-44fa-a96d-181af5f89b84",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 795000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260720100545-963530",
+    "received_by": "a2ac7044-30e9-4c77-a4dd-6cbabb161111",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-20T10:05:45.774164+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a5efb1e1ad447db037c7a86"
+    },
+    "id": "5666acd1-052d-412d-a708-b82685a8e959",
+    "student_id": "7da73578-f016-4814-8f67-54b953f27130",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 555000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260721045246-8B2D9C",
+    "received_by": "a2ac7044-30e9-4c77-a4dd-6cbabb161111",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-21T04:52:46.188046+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a5f1a971ad447db037c7a96"
+    },
+    "id": "553da310-d0e6-4644-8093-86ed5616e823",
+    "student_id": "21345082-75ad-45c5-813b-d00eccbfbfbb",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 765000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260721070703-435F47",
+    "received_by": "a2ac7044-30e9-4c77-a4dd-6cbabb161111",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-21T07:07:03.578221+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a5f2b281ad447db037c7b73"
+    },
+    "id": "612cd5f4-6cec-4a80-8b53-4dd3b7870d68",
+    "student_id": "b9905782-06af-4ea0-9055-f966aa3b6f52",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 785000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260721081744-6E3D55",
+    "received_by": "a2ac7044-30e9-4c77-a4dd-6cbabb161111",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-21T08:17:44.670888+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a68322bc9c9f86b34474a91"
+    },
+    "id": "6b824a91-37ca-4665-8348-3414b3f7ebde",
+    "student_id": "c51be9af-b02b-4ce9-9515-aa3aaf793e8c",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 745000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260728043803-7BFC56",
+    "received_by": "a2ac7044-30e9-4c77-a4dd-6cbabb161111",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-28T04:38:03.060312+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a6889e153fe0f74bbd1545a"
+    },
+    "id": "05d00dce-11cc-430d-ab99-d06fa58b066c",
+    "student_id": "84d0f7ff-a496-46a6-896d-7208c53a6c4d",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 795000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260728105217-875838",
+    "received_by": "a2ac7044-30e9-4c77-a4dd-6cbabb161111",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-28T10:52:17.675499+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a6889e453fe0f74bbd1545b"
+    },
+    "id": "407f1e35-d3ea-4e31-bd7a-98efdcfb784e",
+    "student_id": "84d0f7ff-a496-46a6-896d-7208c53a6c4d",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 795000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260728105220-024B4B",
+    "received_by": "a2ac7044-30e9-4c77-a4dd-6cbabb161111",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-28T10:52:20.276862+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a6889e553fe0f74bbd1545c"
+    },
+    "id": "4974ddf2-c071-49eb-8b4b-c3369c153c12",
+    "student_id": "84d0f7ff-a496-46a6-896d-7208c53a6c4d",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 795000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260728105221-4B90B3",
+    "received_by": "a2ac7044-30e9-4c77-a4dd-6cbabb161111",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-28T10:52:21.727993+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a6889e653fe0f74bbd1545d"
+    },
+    "id": "985fd79f-627c-4ced-8d83-454a383d644e",
+    "student_id": "84d0f7ff-a496-46a6-896d-7208c53a6c4d",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 795000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260728105222-C8ADBC",
+    "received_by": "a2ac7044-30e9-4c77-a4dd-6cbabb161111",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-28T10:52:22.173569+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a6889e653fe0f74bbd1545e"
+    },
+    "id": "df84674b-91b5-4864-9236-ac3d9060174d",
+    "student_id": "84d0f7ff-a496-46a6-896d-7208c53a6c4d",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 795000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260728105222-155E04",
+    "received_by": "a2ac7044-30e9-4c77-a4dd-6cbabb161111",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-28T10:52:22.468273+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a69c6e5cfa441248c862202"
+    },
+    "id": "db082a6a-b0ed-47a6-9ba1-2e80f8b6518b",
+    "student_id": "1b1fff71-a92f-4abd-a634-91e21c4c9735",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 600000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260729092453-131DF9",
+    "received_by": "a2ac7044-30e9-4c77-a4dd-6cbabb161111",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-29T09:24:53.329983+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a69cfd30a6434dad083c3c3"
+    },
+    "id": "113d1294-5620-4300-8624-403a1586097d",
+    "student_id": "34072dfa-c4c0-4196-bf26-0677efe4843a",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 805000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260729100259-D624CD",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-29T10:02:59.328538+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a69d1210a6434dad083c3c4"
+    },
+    "id": "5e0ee863-9ca7-49e0-a847-a6f206e5aa0a",
+    "student_id": "82ca036c-c12d-4291-895d-6f969d5f0c6e",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 500000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260729100833-CDD0EF",
+    "received_by": "d4f51f6d-a791-4626-9a06-e1f3cde74279",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-29T10:08:33.474223+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a69dd13f82f7208e4c19d32"
+    },
+    "id": "981c4e2f-3ac2-44a9-b180-e0c9d689251a",
+    "student_id": "e463c405-bbc1-42b9-8e03-0af6bcfb79a1",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 245000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260729105931-6BE84D",
+    "received_by": "a2ac7044-30e9-4c77-a4dd-6cbabb161111",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-29T10:59:31.927631+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a69dd2cf82f7208e4c19d33"
+    },
+    "id": "2f58ef50-a797-4bc7-9bee-464fd17a700a",
+    "student_id": "678f0acb-2639-4075-9917-27add261a682",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 795000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260729105956-468142",
+    "received_by": "a2ac7044-30e9-4c77-a4dd-6cbabb161111",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-29T10:59:56.426529+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a6ad83a8582ff1028ba185a"
+    },
+    "id": "5bcc97aa-3c51-46be-8620-0e6412704092",
+    "student_id": "b7364ad9-c516-42e8-9be6-0d1338454b44",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 250000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260730045106-2437E5",
+    "received_by": "a2ac7044-30e9-4c77-a4dd-6cbabb161111",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-30T04:51:06.949676+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a70335f6fe2f44146ec49dc"
+    },
+    "id": "142b19d6-e5fa-4d2f-a9fd-62774c4490e1",
+    "student_id": "3ed37f55-98d8-4a9e-9537-d4d6f20a5d59",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 795000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260803062119-8B99B6",
+    "received_by": "a2ac7044-30e9-4c77-a4dd-6cbabb161111",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-03T06:21:19.872925+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a7038696fe2f44146ec49dd"
+    },
+    "id": "6e47ae34-3482-4874-ad50-2626db490554",
+    "student_id": "27d2cbbd-11a4-4f93-94b2-25e98be84513",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 795000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260803064249-941540",
+    "received_by": "a2ac7044-30e9-4c77-a4dd-6cbabb161111",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-03T06:42:49.373280+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a717c918d97967eba375508"
+    },
+    "id": "d11021b5-4819-4b9d-83b5-9880e09d7f47",
+    "student_id": "d06f397b-8ca5-44e7-99bd-7d8a18575ebb",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 755000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260804054553-90B5F0",
+    "received_by": "a2ac7044-30e9-4c77-a4dd-6cbabb161111",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-04T05:45:53.458844+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a717cd78d97967eba375509"
+    },
+    "id": "b09f960e-aefd-423c-a95f-4d9cc490fe05",
+    "student_id": "8ac73833-5290-4e70-9828-c35432f141f6",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 755000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260804054703-5466E5",
+    "received_by": "a2ac7044-30e9-4c77-a4dd-6cbabb161111",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-04T05:47:03.037564+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a71b0be36c47f2671a96b19"
+    },
+    "id": "bcb5dfdc-dab8-4c9a-b4ec-51acfa5f934e",
+    "student_id": "1a3bacf1-f182-45ae-8cf4-91935413a46a",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 500000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260804092830-BAD54C",
+    "received_by": "a2ac7044-30e9-4c77-a4dd-6cbabb161111",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-04T09:28:30.043194+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a740d7275210476085d55d5"
+    },
+    "id": "b31ca4e8-2f50-4dd3-9c5c-d5dc9084b499",
+    "student_id": "be357175-76cf-41fd-a8bc-3805d4496c68",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 330000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806042834-166F85",
+    "received_by": "a2ac7044-30e9-4c77-a4dd-6cbabb161111",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T04:28:34.816125+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a742dc17c4314e5ba361275"
+    },
+    "id": "52731130-0cdd-45c5-9216-ff5034a981ba",
+    "student_id": "498432b6-4ed8-4fab-8805-65530bfb38a8",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 780000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806064625-D39E30",
+    "received_by": "a2ac7044-30e9-4c77-a4dd-6cbabb161111",
+    "chain": "LALE",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T06:46:25.409053+00:00"
+  }
+]

@@ -26,6 +26,26 @@ const whatsNewCache = new Map(); // chain -> { data, expiresAt }
 // absorbing rapid re-mounts.
 const WHATS_NEW_TTL_MS = 10000; // 10s
 
+// Format a monetary amount in Tanzanian Shillings (TZS).
+// The school operates in Tanzania, so all dashboard money figures are shown
+// in TZS (e.g. "TZS 1,250,000") instead of a bare "$" prefix.
+function formatTZS(amount) {
+  const value = Number(amount) || 0;
+  return `TZS ${value.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
+}
+
+// Format a payment date/time for display. Falls back gracefully when the
+// value is missing or unparseable.
+function formatPaymentDate(value) {
+  if (!value) return '';
+  const d = new Date(value);
+  if (isNaN(d.getTime())) return '';
+  return d.toLocaleString('en-GB', {
+    day: '2-digit', month: 'short', year: 'numeric',
+    hour: '2-digit', minute: '2-digit'
+  });
+}
+
 
 function getCachedWhatsNew(chain) {
   const entry = whatsNewCache.get(chain);
@@ -59,6 +79,14 @@ function Dashboard() {
 
   const [activeCategory, setActiveCategory] = useState(0);
   const [slideDirection, setSlideDirection] = useState('next');
+
+  // Quick Action modal state: 'left' | 'newAdmission' | null
+  const [quickModal, setQuickModal] = useState(null);
+  const [quickModalLoading, setQuickModalLoading] = useState(false);
+  const [quickModalError, setQuickModalError] = useState(null);
+  const [quickModalItems, setQuickModalItems] = useState([]);
+  // Selected intake year for the "New Admission" modal (defaults to current year)
+  const [quickModalYear, setQuickModalYear] = useState(new Date().getFullYear());
 
 
 
@@ -278,6 +306,118 @@ function Dashboard() {
     if (path) {
       window.location.href = path;
     }
+  };
+
+  // ── Chain mini-icon helpers ──────────────────────────────────────────────
+  // Each school chain gets a distinct colour + initial so the Director can
+  // tell at a glance which school a student belongs to.
+  const CHAIN_META = {
+    LALE: { color: '#e91e63', label: 'LALE' },
+    DLP: { color: '#22c55e', label: 'DLP' },
+    DUP: { color: '#3b82f6', label: 'DUP' },
+    IHEZA: { color: '#0f4c81', label: 'IHEZA' },
+  };
+
+  // Resolve a chain from an admission/student record. Prefers the explicit
+  // `chain` field, then falls back to the prefix of the admission_no
+  // (e.g. "DLP/STU0001/2024" -> "DLP").
+  const resolveChain = (item) => {
+    const explicit = (item?.chain || '').toUpperCase();
+    if (explicit) return explicit;
+    const admNo = (item?.admission_no || '').toUpperCase();
+    const m = admNo.match(/^([A-Z]+)\//);
+    return m ? m[1] : '';
+  };
+
+  // Small coloured badge showing the chain initial (e.g. "D", "L", "DUP").
+  const ChainMiniIcon = ({ chain, size = 22 }) => {
+    const key = (chain || '').toUpperCase();
+    const meta = CHAIN_META[key] || { color: '#64748b', label: key || '?' };
+    // Use the first letter for the mini icon; full chain shown in tooltip.
+    const initial = meta.label.charAt(0);
+    return (
+      <span
+        title={meta.label}
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          width: size,
+          height: size,
+          minWidth: size,
+          borderRadius: '50%',
+          background: meta.color,
+          color: '#ffffff',
+          fontSize: size * 0.5,
+          fontWeight: 800,
+          lineHeight: 1,
+          flexShrink: 0,
+        }}
+      >
+        {initial}
+      </span>
+    );
+  };
+
+  // Extract the admission year for a record. Prefers the year embedded in the
+  // admission_no (e.g. "DLP/STU0314/2024" -> 2024), then falls back to the
+  // year of admission_date / created_at. This is the most reliable signal of
+  // when a student was actually admitted (created_at is often the bulk-import
+  // time, not the admission time).
+  const getAdmissionYear = (item) => {
+    const admNo = (item?.admission_no || '').toUpperCase();
+    const m = admNo.match(/\/STU\d+\/(\d{4})$/);
+    if (m) return parseInt(m[1], 10);
+    const dateStr = item?.admission_date || item?.created_at || '';
+    if (dateStr) {
+      const d = new Date(dateStr);
+      if (!isNaN(d.getTime())) return d.getFullYear();
+    }
+    return null;
+  };
+
+  // Open the Quick Action modal and load the relevant list.
+  //   mode === 'left'         -> students whose status is "left"
+  //   mode === 'newAdmission' -> students admitted in the selected year
+  const openQuickModal = async (mode, yearOverride) => {
+    setQuickModal(mode);
+    setQuickModalLoading(true);
+    setQuickModalError(null);
+    setQuickModalItems([]);
+    try {
+      const response = await apiClient.get('/admissions', { params: { _t: Date.now() } });
+      const all = Array.isArray(response.data) ? response.data : [];
+      let items;
+      if (mode === 'left') {
+        items = all.filter((a) => (a.status || '').toLowerCase() === 'left');
+      } else {
+        // New admissions: students admitted in the selected year (defaults to
+        // the current year), excluding left/graduated students.
+        const targetYear = yearOverride || new Date().getFullYear();
+        items = all.filter((a) => {
+          if (['left', 'graduated'].includes((a.status || '').toLowerCase())) return false;
+          return getAdmissionYear(a) === targetYear;
+        });
+      }
+      // Newest first
+      items.sort((a, b) => {
+        const da = new Date(a.created_at || a.admission_date || 0).getTime() || 0;
+        const db = new Date(b.created_at || b.admission_date || 0).getTime() || 0;
+        return db - da;
+      });
+      setQuickModalItems(items);
+    } catch (err) {
+      console.error('Failed to load quick action list:', err);
+      setQuickModalError('Failed to load students. Please try again.');
+    } finally {
+      setQuickModalLoading(false);
+    }
+  };
+
+  const closeQuickModal = () => {
+    setQuickModal(null);
+    setQuickModalItems([]);
+    setQuickModalError(null);
   };
 
 
@@ -832,6 +972,151 @@ function Dashboard() {
 
         }
 
+        /* ─── Quick Action modal (Left Students / New Admission) ─── */
+        .quick-modal-overlay {
+          position: fixed;
+          inset: 0;
+          background: rgba(15, 23, 42, 0.6);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 1000;
+          padding: 1rem;
+        }
+
+        .quick-modal {
+          background: #ffffff;
+          border-radius: 1rem;
+          width: 100%;
+          max-width: 520px;
+          max-height: 80vh;
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+          box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+        }
+
+        .quick-modal-header {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 1rem 1.25rem;
+          border-bottom: 1px solid #e2e8f0;
+          background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        }
+
+        .quick-modal-title {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          font-size: 1rem;
+          font-weight: 700;
+          color: #1e3a8a;
+          margin: 0;
+        }
+
+        .quick-modal-close {
+          background: transparent;
+          border: none;
+          font-size: 1.1rem;
+          color: #475569;
+          cursor: pointer;
+          padding: 0.25rem 0.5rem;
+          border-radius: 0.5rem;
+          line-height: 1;
+        }
+
+        .quick-modal-close:hover {
+          background: rgba(37, 99, 235, 0.1);
+          color: #1e3a8a;
+        }
+
+        .quick-modal-body {
+          padding: 1rem 1.25rem;
+          overflow-y: auto;
+        }
+
+        .quick-modal-empty {
+          text-align: center;
+          padding: 2rem 1rem;
+          color: #64748b;
+          font-size: 0.875rem;
+        }
+
+        .quick-modal-list {
+          display: flex;
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+
+        .quick-modal-item {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+          padding: 0.75rem;
+          border: 1px solid #e2e8f0;
+          border-radius: 0.75rem;
+          background: #f8fafc;
+        }
+
+        .quick-modal-item-info {
+          flex: 1;
+          min-width: 0;
+        }
+
+        .quick-modal-item-name {
+          font-weight: 600;
+          color: #0f172a;
+          font-size: 0.875rem;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .quick-modal-item-meta {
+          font-size: 0.72rem;
+          color: #64748b;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .quick-modal-item-reason {
+          margin-top: 0.25rem;
+          font-size: 0.72rem;
+          line-height: 1.35;
+          color: #b91c1c;
+          background: #fef2f2;
+          border: 1px solid #fecaca;
+          border-radius: 0.375rem;
+          padding: 0.2rem 0.45rem;
+          white-space: normal;
+          word-break: break-word;
+          overflow-wrap: anywhere;
+        }
+
+        .quick-modal-chain-tag {
+          font-size: 0.65rem;
+          font-weight: 700;
+          color: #ffffff;
+          background: #0f4c81;
+          padding: 0.15rem 0.5rem;
+          border-radius: 9999px;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+
+        .quick-modal-year {
+          font-size: 0.8rem;
+          font-weight: 600;
+          color: #1e3a8a;
+          background: #ffffff;
+          border: 1px solid #bfdbfe;
+          border-radius: 0.5rem;
+          padding: 0.25rem 0.5rem;
+          cursor: pointer;
+        }
+
       `}</style>
 
       
@@ -998,14 +1283,14 @@ function Dashboard() {
                         </div>
                         <div className="whats-new-content">
                           <div className="whats-new-title">
-                            Payment of ${p.amount || 0} {p.fee_type ? `(${p.fee_type})` : ''}
+                            Payment of {formatTZS(p.amount)} {p.fee_type ? `(${p.fee_type})` : ''}
                           </div>
                           <div className="whats-new-desc">
                             {p.payment_method || 'cash'} · {p.reference_no || 'No reference'}
                           </div>
                         </div>
-                        <div className="whats-new-time">
-                          {p.created_at ? new Date(p.created_at).toLocaleDateString() : ''}
+                        <div className="whats-new-time" title="Date recorded">
+                          {formatPaymentDate(p.created_at)}
                         </div>
                       </div>
                     ))}
@@ -1296,10 +1581,105 @@ function Dashboard() {
                 color="#f59e0b"
                 onClick={() => window.location.href = '/portal/reports'}
               />
+              <QuickAction 
+                icon={TrendingDown} 
+                label="Left Students" 
+                color="#ef4444"
+                onClick={() => openQuickModal('left')}
+              />
+              <QuickAction 
+                icon={UserPlus} 
+                label="New Admission" 
+                color="#0ea5e9"
+                onClick={() => openQuickModal('newAdmission')}
+              />
             </div>
           </div>
         </div>
       </div>
+
+      {/* Quick Action modal: Left Students / New Admission */}
+      {quickModal && (
+        <div className="quick-modal-overlay" onClick={closeQuickModal}>
+          <div className="quick-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="quick-modal-header">
+              <h3 className="quick-modal-title">
+                {quickModal === 'left' ? (
+                  <>
+                    <TrendingDown size={18} /> Left Students
+                  </>
+                ) : (
+                  <>
+                    <UserPlus size={18} /> New Admissions
+                  </>
+                )}
+              </h3>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                {quickModal === 'newAdmission' && (
+                  <select
+                    className="quick-modal-year"
+                    value={quickModalYear}
+                    onChange={(e) => {
+                      const y = parseInt(e.target.value, 10);
+                      setQuickModalYear(y);
+                      openQuickModal('newAdmission', y);
+                    }}
+                    title="Select intake year"
+                  >
+                    {Array.from({ length: 8 }, (_, i) => new Date().getFullYear() - i).map((y) => (
+                      <option key={y} value={y}>{y}</option>
+                    ))}
+                  </select>
+                )}
+                <button className="quick-modal-close" onClick={closeQuickModal} aria-label="Close">
+                  ✕
+                </button>
+              </div>
+            </div>
+            <div className="quick-modal-body">
+              {quickModalLoading ? (
+                <div className="quick-modal-empty">Loading...</div>
+              ) : quickModalError ? (
+                <div className="quick-modal-empty" style={{ color: '#dc2626' }}>{quickModalError}</div>
+              ) : quickModalItems.length === 0 ? (
+                <div className="quick-modal-empty">
+                  {quickModal === 'left'
+                    ? 'No students have left school.'
+                    : 'No new admissions yet.'}
+                </div>
+              ) : (
+                <div className="quick-modal-list">
+                  {quickModalItems.map((item, idx) => {
+                    const chain = resolveChain(item);
+                    const name = item.student_name ||
+                      `${item.first_name || ''} ${item.last_name || ''}`.trim() ||
+                      'Unnamed Student';
+                    return (
+                      <div key={item.id || item.admission_no || idx} className="quick-modal-item">
+                        <ChainMiniIcon chain={chain} size={26} />
+                        <div className="quick-modal-item-info">
+                          <div className="quick-modal-item-name">{name}</div>
+                          <div className="quick-modal-item-meta">
+                            {item.admission_no || 'No admission no'}
+                            {item.class_name ? ` · ${item.class_name}` : ''}
+                            {item.status ? ` · ${item.status}` : ''}
+                          </div>
+                          {quickModal === 'left' && item.left_reason && (
+                            <div className="quick-modal-item-reason" title={item.left_reason}>
+                              Reason: {item.left_reason}
+                            </div>
+                          )}
+                        </div>
+                        {chain && <span className="quick-modal-chain-tag">{chain}</span>}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
     </div>
   );

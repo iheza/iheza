@@ -21,6 +21,9 @@ from pywebpush import webpush, WebPushException
 
 # Import modular routes
 from routes.users import router as users_router
+from routes.scheme_drafts import router as scheme_drafts_router
+from routes.uniform_inventory import router as uniform_inventory_router
+
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -225,7 +228,8 @@ class StudentBase(BaseModel):
     class_id: Optional[str] = None
     class_name: Optional[str] = None
     admission_date: Optional[str] = None
-    status: str = "active"  # active, graduated, suspended, transferred
+    status: str = "active"  # active, graduated, suspended, transferred, left
+    left_reason: Optional[str] = None  # Reason the student left school (when status == "left")
     chain: Optional[str] = None
     metadata: Optional[Dict] = None  # Additional metadata like teacher, subject, class
     parent_name: Optional[str] = None
@@ -341,6 +345,11 @@ class Payment(BaseModel):
     uniform_fee_details: Optional[str] = None
     admission_fee_details: Optional[str] = None
     receipt_image: Optional[str] = None  # Base64 encoded receipt image
+    # Academic year the payment belongs to (e.g. 2026). Optional on input:
+    # when omitted, record_payment defaults it to the current year. Stored
+    # explicitly so the Financial Report / Fees Management can filter by year
+    # at the DATABASE level instead of downloading everything.
+    academic_year: Optional[int] = None
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 # ============ REPORT CARD MODEL ============
@@ -1204,6 +1213,90 @@ def get_chain_filter(user: dict) -> dict:
     
     return {}  # No chain filter if chain is empty
 
+async def get_left_school_identifiers(chain_filter: dict) -> set:
+    """Return a set of identifiers for students whose ADMISSION status is
+    'left' (i.e. LEFT SCHOOL).
+
+    The Admission page stores the "Left School" status in the `admissions`
+    collection. When an admission record is NOT linked to a `students` record
+    (or is linked only by admission_no / name), the corresponding student in
+    the `students` collection keeps `status: "active"`. As a result the
+    Financial Report (which only looked at `students.status`) still counted
+    those students' unpaid balances as OUTSTANDING DEBT.
+
+    This helper collects every identifier we can use to match an admission
+    record back to a student — the admission UUID `id`, the `admission_no`,
+    and a normalized "first last" name key — so the financial report can
+    exclude LEFT SCHOOL students from the outstanding/debt totals across ALL
+    chains (LALE, DLP, DUP, IHEZA).
+
+    Matching is done case-insensitively and chain-scoped so a "left" admission
+    in one chain cannot accidentally hide a same-named active student in
+    another chain.
+    """
+    identifiers = set()
+    try:
+        # Only look at admissions explicitly marked as left school.
+        left_filter = {"status": {"$regex": "^left$", "$options": "i"}}
+        # Respect the caller's chain scope (directors/coordinators see all).
+        if chain_filter.get("chain"):
+            left_filter["chain"] = chain_filter["chain"]
+
+        cursor = db.admissions.find(
+            left_filter,
+            {"_id": 0, "id": 1, "admission_no": 1, "first_name": 1,
+             "last_name": 1, "student_name": 1, "chain": 1}
+        )
+        while True:
+            batch = await cursor.to_list(200)
+            if not batch:
+                break
+            for a in batch:
+                chain = (a.get("chain") or "").upper()
+                adm_id = a.get("id")
+                adm_no = (a.get("admission_no") or "").strip().upper()
+                first = (a.get("first_name") or "").strip()
+                last = (a.get("last_name") or "").strip()
+                if not first and not last and a.get("student_name"):
+                    parts = a.get("student_name").strip().split(" ", 1)
+                    first = parts[0] if parts else ""
+                    last = parts[1] if len(parts) > 1 else ""
+                name_key = f"{first} {last}".strip().lower()
+
+                if adm_id:
+                    identifiers.add(("id", str(adm_id)))
+                if adm_no:
+                    identifiers.add(("adm", adm_no))
+                if name_key:
+                    identifiers.add(("name", f"{chain}:{name_key}"))
+            if len(batch) < 200:
+                break
+    except Exception:
+        # Never let a lookup failure break the financial report.
+        pass
+    return identifiers
+
+
+def is_left_school_student(student: dict, left_ids: set) -> bool:
+    """Return True if the given student matches a LEFT SCHOOL admission."""
+    if not left_ids:
+        return False
+    chain = (student.get("chain") or "").upper()
+    sid = student.get("id")
+    adm_no = (student.get("admission_no") or "").strip().upper()
+    first = (student.get("first_name") or "").strip()
+    last = (student.get("last_name") or "").strip()
+    name_key = f"{first} {last}".strip().lower()
+
+    if sid and ("id", str(sid)) in left_ids:
+        return True
+    if adm_no and ("adm", adm_no) in left_ids:
+        return True
+    if name_key and ("name", f"{chain}:{name_key}") in left_ids:
+        return True
+    return False
+
+
 def can_register(registrar_role: str, target_role: str) -> bool:
     """Check if a role can register another role"""
     role_info = ROLES.get(registrar_role, {})
@@ -1662,6 +1755,32 @@ async def start_fee_reminder_scheduler():
         f"Fee reminder scheduler started (single worker, first run in "
         f"{FEE_REMINDER_STARTUP_DELAY_SECONDS}s)"
     )
+
+
+@app.on_event("startup")
+async def ensure_fee_indexes():
+    """Create the indexes used by the year-filtered fee reports.
+
+    The Financial Report and Fees Management "All Students" table filter
+    payments / student_fees by `academic_year` (falling back to `created_at`
+    for legacy rows). Without indexes those queries do a full collection scan
+    on every request, which is slow once there are thousands of payments.
+
+    Index creation is idempotent and runs in the background so it never blocks
+    or crashes app startup (e.g. if the DB user lacks index privileges).
+    """
+    async def _create():
+        try:
+            await db.payments.create_index([("student_id", 1), ("academic_year", 1)])
+            await db.payments.create_index([("academic_year", 1), ("created_at", 1)])
+            await db.payments.create_index([("chain", 1), ("academic_year", 1)])
+            await db.student_fees.create_index([("student_id", 1), ("academic_year", 1)])
+            await db.student_fees.create_index([("chain", 1), ("academic_year", 1)])
+            logger.info("Fee report indexes ensured (payments, student_fees)")
+        except Exception as e:  # pragma: no cover - best effort
+            logger.warning(f"Could not create fee report indexes: {e}")
+
+    asyncio.create_task(_create())
 
 # ============ AUTH ROUTES ============
 
@@ -2334,6 +2453,7 @@ async def create_student(student: StudentCreate, current_user: dict = Depends(ge
         "class_name": student.class_name,
         "admission_date": student.admission_date or datetime.now(timezone.utc).strftime('%Y-%m-%d'),
         "status": student.status,
+        "left_reason": student.left_reason or "",
         "chain": validation['chain'],
         "parent_name": student.parent_name,
         "parent_phone": student.parent_phone,
@@ -2469,6 +2589,7 @@ async def bulk_upload_students(
                 "class_name": student_data.get('class_name', ''),
                 "admission_date": student_data.get('admission_date') or datetime.now(timezone.utc).strftime('%Y-%m-%d'),
                 "status": student_data.get('status', 'active'),
+                "left_reason": student_data.get('left_reason') or "",
                 "chain": validation['chain'],
                 "parent_name": student_data.get('parent_name'),
                 "parent_phone": student_data.get('parent_phone'),
@@ -3087,6 +3208,27 @@ async def get_grades(
 async def record_grade(grade: GradeRecord):
     grade_doc = grade.model_dump()
     grade_doc["recorded_at"] = datetime.now(timezone.utc).isoformat()
+
+    # Prevent duplicate grade rows for the same student/subject/term/year.
+    # A student should only ever have ONE grade per subject per term per year.
+    # If a record already exists, update it instead of inserting a new one.
+    dedupe_query = {
+        "student_id": grade_doc.get("student_id"),
+        "subject_id": grade_doc.get("subject_id"),
+        "term": grade_doc.get("term"),
+    }
+    academic_year = grade_doc.get("academic_year")
+    if academic_year:
+        dedupe_query["academic_year"] = academic_year
+
+    existing = await db.grades.find_one(dedupe_query, {"_id": 0, "id": 1})
+    if existing:
+        update_fields = {k: v for k, v in grade_doc.items() if k != "id"}
+        update_fields["updated_at"] = datetime.now(timezone.utc).isoformat()
+        await db.grades.update_one({"id": existing["id"]}, {"$set": update_fields})
+        updated = await db.grades.find_one({"id": existing["id"]}, {"_id": 0})
+        return serialize_doc(updated)
+
     await db.grades.insert_one(grade_doc)
     grade_doc.pop('_id', None)
     return grade_doc
@@ -3487,6 +3629,94 @@ async def delete_task(task_id: str, current_user: dict = Depends(get_current_use
     return {"success": True, "message": "Task moved to bin"}
 
 
+def _year_filter(year: Optional[int]) -> Optional[dict]:
+    """Build a MongoDB filter that matches documents belonging to `year`.
+
+    Prefers the explicit `academic_year` field (set on new writes) and falls
+    back to a `created_at` range for legacy rows that predate the field. This
+    keeps the filter correct for old data without requiring a migration before
+    the feature works.
+
+    Returns None when `year` is falsy (no filtering).
+    """
+    if not year:
+        return None
+    try:
+        y = int(year)
+    except (TypeError, ValueError):
+        return None
+    start = f"{y}-01-01"
+    end = f"{y + 1}-01-01"
+    # `academic_year` may have been stored as an int (new writes) or as a
+    # string (imports / manual edits), so match BOTH representations.
+    # Legacy rows without the field fall back to a created_at range, which
+    # works for ISO strings AND for real BSON datetimes (MongoDB compares
+    # a datetime against an ISO string lexicographically by its string form,
+    # so we also compare against datetime bounds explicitly).
+    return {
+        "$or": [
+            {"academic_year": y},
+            {"academic_year": str(y)},
+            {"academic_year": {"$exists": False},
+             "created_at": {"$gte": start, "$lt": end}},
+            {"academic_year": None,
+             "created_at": {"$gte": start, "$lt": end}},
+            {"academic_year": {"$exists": False},
+             "created_at": {"$gte": datetime(y, 1, 1, tzinfo=timezone.utc),
+                            "$lt": datetime(y + 1, 1, 1, tzinfo=timezone.utc)}},
+        ]
+    }
+
+
+
+async def recompute_student_fee_paid(student_id: str):
+    """Recompute a student's student_fees paid_amount/balance/status from the
+    `payments` collection (the single source of truth for money received).
+
+    This replaces the old read-modify-write counter (`paid_amount + amount`)
+    which drifted out of sync whenever a payment was inserted/edited/deleted
+    outside the API (imports, seeds, direct DB writes) or a partial update
+    failed. Recomputing from payments is idempotent and self-healing.
+    """
+    if not student_id:
+        return
+    # Resolve all identifiers that may reference this student so payments
+    # recorded under any of them are counted.
+    idents = {student_id}
+    student = await db.students.find_one({"id": student_id}, {"_id": 0, "id": 1, "admission_no": 1})
+    if not student:
+        student = await db.students.find_one({"admission_no": student_id}, {"_id": 0, "id": 1, "admission_no": 1})
+    if student:
+        if student.get("id"):
+            idents.add(student["id"])
+        if student.get("admission_no"):
+            idents.add(student["admission_no"])
+
+    total_paid = 0
+    async for p in db.payments.find({"student_id": {"$in": list(idents)}}, {"amount": 1}):
+        total_paid += p.get("amount") or 0
+
+    student_fee = await db.student_fees.find_one({"student_id": {"$in": list(idents)}})
+    if not student_fee:
+        return
+
+    total_fee = student_fee.get("amount") or 0
+    balance = total_fee - total_paid
+    if total_fee <= 0:
+        status = "pending"
+    elif balance <= 0:
+        status = "paid"
+    elif total_paid > 0:
+        status = "partial"
+    else:
+        status = "pending"
+
+    await db.student_fees.update_one(
+        {"_id": student_fee["_id"]},
+        {"$set": {"paid_amount": total_paid, "balance": balance, "status": status}},
+    )
+
+
 @api_router.post("/payments", response_model=Dict)
 async def record_payment(payment: Payment, current_user: dict = Depends(get_current_user)):
     if current_user and current_user.get('role') not in ['secretary', 'principal', 'coordinator']:
@@ -3494,56 +3724,89 @@ async def record_payment(payment: Payment, current_user: dict = Depends(get_curr
     
     payment_doc = payment.model_dump()
     payment_doc["created_at"] = datetime.now(timezone.utc).isoformat()
-    
+
+    # Tag the payment with the academic year it belongs to. This lets the
+    # Financial Report / Fees Management filter by year at the DATABASE level
+    # (one small query per toggle) instead of downloading everything and
+    # filtering in the browser. Defaults to the current year when not supplied.
+    if not payment_doc.get("academic_year"):
+        payment_doc["academic_year"] = datetime.now(timezone.utc).year
+
     # Generate reference number if not provided
     if not payment_doc.get("reference_no"):
         payment_doc["reference_no"] = f"PAY-{datetime.now().strftime('%Y%m%d%H%M%S')}-{str(uuid.uuid4())[:6].upper()}"
-    
+
+    # DUPLICATE GUARD: reject an identical payment submitted twice in quick
+    # succession (double-click / double-submit / retry). A "duplicate" is the
+    # same student_id + amount + payment_method recorded within the last 60
+    # seconds. This is what previously created five 795,000 rows seconds apart
+    # and inflated "Paid" / "Overpaid". Legitimate separate payments are either
+    # a different amount, a different method, or more than 60s apart.
+    _dup_sid = payment_doc.get("student_id")
+    _dup_amt = payment_doc.get("amount", 0)
+    if _dup_sid and _dup_amt and _dup_amt > 0:
+        _dup_window_start = (datetime.now(timezone.utc) - timedelta(seconds=60)).isoformat()
+        _dup_q = {
+            "student_id": _dup_sid,
+            "amount": _dup_amt,
+            "created_at": {"$gte": _dup_window_start},
+        }
+        if payment_doc.get("payment_method"):
+            _dup_q["payment_method"] = payment_doc.get("payment_method")
+        _existing_dup = await db.payments.find_one(_dup_q, {"_id": 0, "reference_no": 1})
+        if _existing_dup:
+            raise HTTPException(
+                status_code=409,
+                detail=(
+                    "Duplicate payment detected: an identical payment "
+                    f"(amount {_dup_amt:,.0f}) for this student was just recorded "
+                    f"(ref {_existing_dup.get('reference_no', 'N/A')}). "
+                    "If this is a genuine separate payment, wait a moment and retry."
+                ),
+            )
+
     await db.payments.insert_one(payment_doc)
     payment_doc.pop('_id', None)
     
-    # Update student_fees paid_amount
+    # Keep student_fees in sync by RECOMPUTING from the payments collection
+    # (the source of truth) instead of incrementing a fragile counter.
     student_id = payment_doc.get("student_id")
     payment_amount = payment_doc.get("amount", 0)
     
     if student_id and payment_amount > 0:
         # Check if student_fees record exists
         student_fee = await db.student_fees.find_one({"student_id": student_id})
-        if student_fee:
-            # Update paid_amount
-            new_paid_amount = student_fee.get("paid_amount", 0) + payment_amount
-            await db.student_fees.update_one(
-                {"student_id": student_id},
-                {"$set": {"paid_amount": new_paid_amount}}
-            )
-        else:
+        if not student_fee:
             # Get student info for chain - try id first, then admission_no (for DLP students)
             student = await db.students.find_one({"id": student_id}, {"_id": 0})
             if not student:
                 student = await db.students.find_one({"admission_no": student_id}, {"_id": 0})
             if student:
-                # Calculate total fees from payments
-                all_payments = await db.payments.find({"student_id": student_id}).to_list(100)
-                total_paid = sum(p.get("amount", 0) for p in all_payments)
-                
-                # Get fee structures
+                # Get fee structures to determine the total fee amount
                 chain = student.get("chain")
-                class_name = student.get("class_name")
                 fee_structures = await db.fee_structures.find({
                     "chain": chain,
                     "status": "active"
                 }, {"_id": 0}).to_list(50)
                 total_fees = sum(f.get("amount", 0) for f in fee_structures)
                 
-                # Create student_fees record
+                # Create student_fees record (paid_amount/balance/status are
+                # filled in correctly by recompute_student_fee_paid below)
                 await db.student_fees.insert_one({
                     "id": str(uuid.uuid4()),
                     "student_id": student_id,
                     "chain": chain,
                     "amount": total_fees,
-                    "paid_amount": total_paid,
+                    "paid_amount": 0,
+                    "balance": total_fees,
+                    "status": "pending",
+                    # Tag with the academic year so the year filter can find it
+                    # without falling back to a created_at range scan.
+                    "academic_year": payment_doc.get("academic_year") or datetime.now(timezone.utc).year,
                     "created_at": datetime.now(timezone.utc).isoformat()
                 })
+        # Recompute paid_amount/balance/status from the actual payments
+        await recompute_student_fee_paid(student_id)
     
     return payment_doc
 
@@ -3573,19 +3836,26 @@ async def update_payment(payment_id: str, payment_data: Dict, current_user: dict
         "admission_fee_details": payment_data.get("admission_fee_details"),
         "updated_at": datetime.now(timezone.utc).isoformat()
     }
+
+    # Keep the academic year explicit on every write. Prefer an explicit value
+    # from the request, then the value already stored, then the current year.
+    # This ensures edited payments stay queryable by the year filter.
+    new_year = payment_data.get("academic_year")
+    if new_year is None:
+        new_year = existing_payment.get("academic_year")
+    if new_year is None:
+        new_year = datetime.now(timezone.utc).year
+    try:
+        update_fields["academic_year"] = int(new_year)
+    except (TypeError, ValueError):
+        update_fields["academic_year"] = datetime.now(timezone.utc).year
     
     await db.payments.update_one({"id": payment_id}, {"$set": update_fields})
     
-    # Update student_fees if amount changed
-    if student_id and old_amount != new_amount:
-        amount_diff = new_amount - old_amount
-        student_fee = await db.student_fees.find_one({"student_id": student_id})
-        if student_fee:
-            new_paid_amount = student_fee.get("paid_amount", 0) + amount_diff
-            await db.student_fees.update_one(
-                {"student_id": student_id},
-                {"$set": {"paid_amount": new_paid_amount}}
-            )
+    # Keep student_fees in sync by RECOMPUTING from the payments collection
+    # (the source of truth) instead of adjusting a fragile counter.
+    if student_id:
+        await recompute_student_fee_paid(student_id)
     
     updated_payment = await db.payments.find_one({"id": payment_id}, {"_id": 0})
     return serialize_doc(updated_payment)
@@ -3654,15 +3924,10 @@ async def delete_payment(payment_id: str, current_user: dict = Depends(get_curre
     # Delete payment
     await db.payments.delete_one({"id": payment_id})
     
-    # Update student_fees to reduce paid_amount
-    if student_id and payment_amount > 0:
-        student_fee = await db.student_fees.find_one({"student_id": student_id})
-        if student_fee:
-            new_paid_amount = max(0, student_fee.get("paid_amount", 0) - payment_amount)
-            await db.student_fees.update_one(
-                {"student_id": student_id},
-                {"$set": {"paid_amount": new_paid_amount}}
-            )
+    # Keep student_fees in sync by RECOMPUTING from the payments collection
+    # (the source of truth) instead of decrementing a fragile counter.
+    if student_id:
+        await recompute_student_fee_paid(student_id)
     
     return {"message": "Payment deleted successfully", "id": payment_id}
 
@@ -3842,7 +4107,16 @@ async def update_student_total_fees(student_id: str, request: Request, current_u
         status = "partial"
     else:
         status = "pending"
-    
+
+    # Capture the PREVIOUS values BEFORE we overwrite them so we can record an
+    # audit-trail entry in `fee_edit_history`. This lets the Director/Coordinator
+    # see what the outstanding debt (and total fee) was before each edit.
+    old_total_fees = (student_fee.get("amount") if student_fee else None)
+    old_balance = (student_fee.get("balance") if student_fee else None)
+    old_paid = (student_fee.get("paid_amount") if student_fee else None)
+    if old_paid is None:
+        old_paid = total_paid
+
     if student_fee:
         # Update existing record
         await db.student_fees.update_one(
@@ -3865,11 +4139,63 @@ async def update_student_total_fees(student_id: str, request: Request, current_u
             "paid_amount": total_paid,
             "balance": balance,
             "status": status,
+            # Tag with the academic year so the year filter can find it
+            # without falling back to a created_at range scan.
+            "academic_year": datetime.now(timezone.utc).year,
             "created_at": datetime.now(timezone.utc).isoformat(),
             "updated_at": datetime.now(timezone.utc).isoformat(),
             "updated_by": current_user.get("id")
         })
-    
+
+    # Record the edit in the audit-trail collection. Wrapped in try/except so a
+    # logging failure can NEVER block or break the actual fee update.
+    try:
+        editor_id = current_user.get("sub") or current_user.get("id")
+        editor_name = None
+        editor_role = current_user.get("role")
+        if editor_id:
+            editor = await db.users.find_one(
+                {"id": editor_id},
+                {"_id": 0, "first_name": 1, "last_name": 1, "name": 1,
+                 "role": 1, "access_code": 1}
+            )
+            if editor:
+                editor_name = (
+                    editor.get("name")
+                    or f"{editor.get('first_name', '')} {editor.get('last_name', '')}".strip()
+                    or editor.get("access_code")
+                )
+                editor_role = editor.get("role") or editor_role
+        if not editor_name:
+            editor_name = current_user.get("access_code") or editor_role or "Unknown"
+
+        student_name = (
+            f"{student.get('first_name', '')} {student.get('last_name', '')}".strip()
+            or student.get("name")
+            or student.get("admission_no")
+        )
+
+        await db.fee_edit_history.insert_one({
+            "id": str(uuid.uuid4()),
+            "student_id": student_id,
+            "student_name": student_name,
+            "admission_no": student.get("admission_no"),
+            "class_name": student.get("class_name"),
+            "chain": chain,
+            "old_total_fees": old_total_fees,
+            "new_total_fees": new_total_fees,
+            "old_outstanding": old_balance,
+            "new_outstanding": balance,
+            "old_paid": old_paid,
+            "new_paid": total_paid,
+            "edited_by": editor_id,
+            "edited_by_name": editor_name,
+            "edited_by_role": editor_role,
+            "edited_at": datetime.now(timezone.utc).isoformat(),
+        })
+    except Exception as _hist_err:
+        logger.warning(f"Failed to record fee edit history for {student_id}: {_hist_err}")
+
     return {
         "message": "Total fees updated successfully",
         "student_id": student_id,
@@ -3878,6 +4204,334 @@ async def update_student_total_fees(student_id: str, request: Request, current_u
         "balance": balance,
         "status": status
     }
+
+
+@api_router.get("/fee-edit-history")
+async def get_fee_edit_history(
+    chain: Optional[str] = None,
+    page: int = 1,
+    page_size: int = 200,
+    current_user: dict = Depends(get_current_user)
+):
+    """Return the unified fee ACTIVITY history (newest first).
+
+    This is the data source for the "History" view in the Financial Report.
+    It merges TWO sources so the Director/Coordinator sees EVERYTHING that
+    happened to a student's fees — not just manual fee edits:
+
+      1. `fee_edit_history` — manual edits to a student's total fee /
+         outstanding balance (old -> new diff, who edited, when).
+      2. `payments` — every payment recorded (amount, method, reference,
+         who received it, when). This is what makes a payment like
+         "TZS 60,000 - mobile - PAY-..." show up in the history.
+
+    Each entry is tagged with `entry_type` ("fee_edit" or "payment") so the
+    UI can render the right card. Payments are resolved to their student
+    (name / admission_no / class / chain) and to the receiving user's name.
+
+    Access: secretary, principal, director, coordinator (same as the financial
+    report). Directors/Coordinators can filter by `chain`; other roles are
+    scoped to their own chain.
+    """
+    if current_user and current_user.get('role') not in ['secretary', 'principal', 'director', 'coordinator']:
+        raise HTTPException(status_code=403, detail="Only secretary, principal, director, or coordinator can view fee edit history")
+
+    role = (current_user or {}).get('role', '').lower()
+    is_hq = role in ['director', 'coordinator']
+
+    # Resolve the chain scope for this request.
+    #   - HQ roles: optional `chain` query param (None = all chains)
+    #   - Other roles: locked to their own chain
+    chain_scope = None
+    if chain and is_hq:
+        chain_scope = chain.upper().split(':')[0]
+    elif not is_hq:
+        chain_scope = (current_user or {}).get('chain')
+
+    page = max(1, page)
+    page_size = max(1, min(500, page_size))
+
+    # ---------- 1) Fee-edit entries ----------
+    edit_query = {}
+    if chain_scope:
+        edit_query["chain"] = chain_scope
+    edit_entries = await db.fee_edit_history.find(edit_query, {"_id": 0}).to_list(5000)
+    for e in edit_entries:
+        e["entry_type"] = "fee_edit"
+        e["_sort_ts"] = e.get("edited_at") or ""
+
+    # ---------- 2) Payment entries ----------
+    # Payments may have `chain: null` (recorded via the payment endpoint), so
+    # we resolve the chain from the student record. To keep this fast we first
+    # build the set of student identifiers that belong to the requested chain
+    # (or all students for HQ "all chains"), then query payments by those ids.
+    student_ident_to_info = {}  # any identifier -> {name, admission_no, class_name, chain}
+    if chain_scope:
+        student_filter = {"chain": chain_scope}
+    else:
+        student_filter = {}
+    try:
+        _scursor = db.students.find(
+            student_filter,
+            {"_id": 0, "id": 1, "admission_no": 1, "first_name": 1, "last_name": 1,
+             "name": 1, "class_name": 1, "chain": 1}
+        )
+        while True:
+            _batch = await _scursor.to_list(500)
+            if not _batch:
+                break
+            for s in _batch:
+                info = {
+                    "name": (
+                        f"{s.get('first_name', '')} {s.get('last_name', '')}".strip()
+                        or s.get("name")
+                        or s.get("admission_no")
+                    ),
+                    "admission_no": s.get("admission_no"),
+                    "class_name": s.get("class_name"),
+                    "chain": s.get("chain"),
+                }
+                for ident in (s.get("id"), s.get("admission_no")):
+                    if ident:
+                        student_ident_to_info[ident] = info
+            if len(_batch) < 500:
+                break
+    except Exception as _se:
+        logger.warning(f"fee-edit-history: failed to load students: {_se}")
+
+    payment_entries = []
+    try:
+        if chain_scope:
+            # Only payments whose student belongs to this chain.
+            allowed_ids = list(student_ident_to_info.keys())
+            if allowed_ids:
+                pay_query = {"student_id": {"$in": allowed_ids}}
+            else:
+                pay_query = None
+        else:
+            pay_query = {}
+
+        if pay_query is not None:
+            _pcursor = db.payments.find(
+                pay_query,
+                {"_id": 0, "id": 1, "student_id": 1, "amount": 1, "payment_method": 1,
+                 "reference_no": 1, "received_by": 1, "chain": 1, "fee_type": 1,
+                 "notes": 1, "created_at": 1, "academic_year": 1}
+            )
+            raw_payments = []
+            while True:
+                _pbatch = await _pcursor.to_list(500)
+                if not _pbatch:
+                    break
+                raw_payments.extend(_pbatch)
+                if len(_pbatch) < 500:
+                    break
+
+            # Resolve receiver names in one batched lookup.
+            receiver_ids = list({p.get("received_by") for p in raw_payments if p.get("received_by")})
+            receiver_names = {}
+            if receiver_ids:
+                try:
+                    _ucursor = db.users.find(
+                        {"id": {"$in": receiver_ids}},
+                        {"_id": 0, "id": 1, "first_name": 1, "last_name": 1, "name": 1,
+                         "role": 1, "access_code": 1}
+                    )
+                    for u in await _ucursor.to_list(len(receiver_ids) + 10):
+                        receiver_names[u.get("id")] = (
+                            u.get("name")
+                            or f"{u.get('first_name', '')} {u.get('last_name', '')}".strip()
+                            or u.get("access_code")
+                            or "Unknown"
+                        )
+                except Exception:
+                    pass
+
+            for p in raw_payments:
+                sid = p.get("student_id")
+                sinfo = student_ident_to_info.get(sid, {})
+                p_chain = p.get("chain") or sinfo.get("chain")
+                # If a chain scope is active, double-check the resolved chain.
+                if chain_scope and p_chain and p_chain != chain_scope:
+                    continue
+                payment_entries.append({
+                    "id": p.get("id"),
+                    "entry_type": "payment",
+                    "student_id": sid,
+                    "student_name": sinfo.get("name") or "Unknown",
+                    "admission_no": sinfo.get("admission_no"),
+                    "class_name": sinfo.get("class_name"),
+                    "chain": p_chain,
+                    "amount": p.get("amount"),
+                    "payment_method": p.get("payment_method"),
+                    "reference_no": p.get("reference_no"),
+                    "fee_type": p.get("fee_type"),
+                    "notes": p.get("notes"),
+                    "received_by": p.get("received_by"),
+                    "received_by_name": receiver_names.get(p.get("received_by")) or "Unknown",
+                    "created_at": p.get("created_at"),
+                    "_sort_ts": p.get("created_at") or "",
+                })
+    except Exception as _pe:
+        logger.warning(f"fee-edit-history: failed to load payments: {_pe}")
+
+    # ---------- 3) Merge + sort (newest first) + paginate ----------
+    all_entries = edit_entries + payment_entries
+    all_entries.sort(key=lambda e: str(e.get("_sort_ts") or ""), reverse=True)
+
+    total = len(all_entries)
+    skip = (page - 1) * page_size
+    page_entries = all_entries[skip:skip + page_size]
+
+    # Distinct chains present (for the UI to render columns).
+    chains_present = sorted({e.get("chain") for e in all_entries if e.get("chain")})
+
+    # Strip internal sort key before returning.
+    for e in page_entries:
+        e.pop("_sort_ts", None)
+
+    # ---------- 4) Per-chain outstanding snapshots (as of each activity date) ----------
+    # The coordinator/director wants to see, for each date that has activity,
+    # how much was still outstanding per chain (e.g. "TZS 80,441,134
+    # Outstanding (55 Unpaid + 35 Partial)") and how an edit changed it.
+    #
+    # We compute the outstanding "as of end of date D" by summing, per active
+    # student, (total_fee - paid_up_to_D). total_fee comes from student_fees
+    # (summed across all identifiers); paid_up_to_D comes from payments whose
+    # created_at date <= D. LEFT SCHOOL students are excluded, matching the
+    # Financial Report summary.
+    daily_snapshots = []
+    current_snapshot = {}
+    try:
+        # Active students (exclude left-school via admissions).
+        try:
+            left_ids = await get_left_school_identifiers({})
+        except Exception:
+            left_ids = set()
+
+        _students = await db.students.find(
+            {},
+            {"_id": 0, "id": 1, "admission_no": 1, "first_name": 1, "last_name": 1,
+             "chain": 1, "class_name": 1, "status": 1}
+        ).to_list(20000)
+
+        # Total fee per student identifier (sum of all student_fees records).
+        fee_totals = {}
+        _fees = await db.student_fees.find(
+            {}, {"_id": 0, "student_id": 1, "amount": 1}
+        ).to_list(50000)
+        for f in _fees:
+            sid = f.get("student_id")
+            if sid:
+                fee_totals[sid] = fee_totals.get(sid, 0) + (f.get("amount") or 0)
+
+        # All payments (for paid-up-to-date computation).
+        _all_payments = await db.payments.find(
+            {}, {"_id": 0, "student_id": 1, "amount": 1, "created_at": 1}
+        ).to_list(100000)
+
+        # Build per-student payment timeline: list of (date_str, amount).
+        pay_timeline = {}
+        for p in _all_payments:
+            sid = p.get("student_id")
+            ts = p.get("created_at")
+            if not sid or not ts:
+                continue
+            dstr = str(ts)[:10]
+            pay_timeline.setdefault(sid, []).append((dstr, p.get("amount") or 0))
+
+        # Build the list of active students with their chain + total fee.
+        active_students = []
+        for s in _students:
+            if is_left_school_student(s, left_ids):
+                continue
+            st_status = (s.get("status") or "").lower()
+            if st_status in ("graduated", "left"):
+                continue
+            sid = s.get("id") or s.get("admission_no")
+            if not sid:
+                continue
+            adm_no = s.get("admission_no")
+            total_fee = fee_totals.get(sid, 0) or (fee_totals.get(adm_no, 0) if adm_no else 0)
+            active_students.append({
+                "sid": sid,
+                "adm_no": adm_no,
+                "chain": (s.get("chain") or "").upper(),
+                "total_fee": total_fee,
+            })
+
+        # Dates that have activity (from the merged entries).
+        # NOTE: _sort_ts is popped from page_entries (same dicts as all_entries)
+        # before this block runs, so derive the date from the entry's own
+        # timestamp fields instead.
+        activity_dates = sorted({
+            str(e.get("created_at") or e.get("edited_at") or "")[:10]
+            for e in all_entries
+            if (e.get("created_at") or e.get("edited_at"))
+        })
+        activity_dates = [d for d in activity_dates if d]
+
+        def _snapshot_as_of(date_str):
+            """Return {chain: {outstanding, unpaid_count, partial_count,
+            total_expected, total_collected}} as of end of date_str."""
+            snap = {}
+            for st in active_students:
+                chain = st["chain"] or "OTHER"
+                # paid up to date_str
+                paid = 0
+                for (d, amt) in pay_timeline.get(st["sid"], []):
+                    if d <= date_str:
+                        paid += amt
+                if st["adm_no"] and st["adm_no"] != st["sid"]:
+                    for (d, amt) in pay_timeline.get(st["adm_no"], []):
+                        if d <= date_str:
+                            paid += amt
+                total_fee = st["total_fee"]
+                outstanding = total_fee - paid
+                c = snap.setdefault(chain, {
+                    "outstanding": 0, "unpaid_count": 0, "partial_count": 0,
+                    "paid_count": 0, "total_expected": 0, "total_collected": 0,
+                })
+                c["total_expected"] += total_fee
+                c["total_collected"] += paid
+                if total_fee == 0:
+                    pass
+                elif outstanding <= 0:
+                    c["paid_count"] += 1
+                elif paid > 0:
+                    c["partial_count"] += 1
+                    c["outstanding"] += outstanding
+                else:
+                    c["unpaid_count"] += 1
+                    c["outstanding"] += outstanding
+            return snap
+
+        # Compute a snapshot for each activity date (newest first).
+        for d in sorted(activity_dates, reverse=True):
+            daily_snapshots.append({
+                "date": d,
+                "chains": _snapshot_as_of(d),
+            })
+
+        # Current snapshot (as of today / latest date).
+        latest_date = activity_dates[-1] if activity_dates else datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        current_snapshot = _snapshot_as_of(latest_date)
+    except Exception as _snap_err:
+        logger.warning(f"fee-edit-history: failed to compute snapshots: {_snap_err}")
+
+    return {
+        "entries": [serialize_doc(e) for e in page_entries],
+        "chains": chains_present,
+        "daily_snapshots": daily_snapshots,
+        "current_snapshot": current_snapshot,
+        "pagination": {
+            "page": page,
+            "page_size": page_size,
+            "total": total,
+            "total_pages": max(1, (total + page_size - 1) // page_size),
+        },
+    }
+
 
 @api_router.put("/student-fees/{student_id}/receipt")
 async def upload_student_receipt(student_id: str, data: Dict, current_user: dict = Depends(get_current_user)):
@@ -3968,6 +4622,9 @@ async def upload_student_receipt(student_id: str, data: Dict, current_user: dict
             "receipt_image": receipt_image,
             "receipt_updated_at": datetime.now(timezone.utc).isoformat(),
             "receipt_updated_by": current_user.get("id"),
+            # Tag with the academic year so the year filter can find it
+            # without falling back to a created_at range scan.
+            "academic_year": datetime.now(timezone.utc).year,
             "created_at": datetime.now(timezone.utc).isoformat(),
             "updated_at": datetime.now(timezone.utc).isoformat()
         })
@@ -4023,12 +4680,23 @@ async def get_all_student_fees(
     chain: Optional[str] = None,
     page: int = 1,
     page_size: int = 50,
+    year: Optional[int] = None,
+    fee_year: Optional[int] = None,
     current_user: dict = Depends(get_current_user)
 ):
     """Get all student fee records with student details for fee management display.
     
     Supports pagination via page and page_size parameters to prevent HTTP/2 protocol errors
     from large response payloads.
+
+    YEAR FILTER (optional):
+      - `year`     : only count PAYMENTS whose academic_year == year (money received
+                     for that year). Falls back to created_at range for legacy rows
+                     that have no academic_year field.
+      - `fee_year` : only count STUDENT_FEES whose academic_year == fee_year (fees
+                     assigned for that year). Defaults to `year` when omitted.
+    Filtering happens INSIDE MongoDB so each toggle returns a SMALLER payload
+    (one request per toggle, no client-side merging, nothing can override).
     """
     if current_user and current_user.get('role') not in ['secretary', 'principal', 'director', 'coordinator']:
         raise HTTPException(status_code=403, detail="Only secretary, principal, director, or coordinator can view all fee records")
@@ -4089,36 +4757,78 @@ async def get_all_student_fees(
     
     # Build a filter that matches any of the current page's student IDs
     page_student_filter = {"student_id": {"$in": student_ids}}
-    
-    # Scale the batch lookup limit - keep it small to prevent memory overload
-    lookup_limit = min(500, page_size * 3)
-    
+
+    # YEAR FILTER (applied at the DATABASE level so each toggle returns a
+    # SMALLER payload — one request per toggle, no client-side merging).
+    #   - payments are filtered by `year` (money received for that year)
+    #   - student_fees are filtered by `fee_year` (fees assigned for that year)
+    # Legacy rows without an academic_year field fall back to created_at.
+    payment_year_filter = _year_filter(year)
+    fee_year_filter = _year_filter(fee_year if fee_year is not None else year)
+    payment_query = dict(page_student_filter)
+    if payment_year_filter:
+        payment_query = {"$and": [page_student_filter, payment_year_filter]}
+    fee_query = dict(page_student_filter)
+    if fee_year_filter:
+        fee_query = {"$and": [page_student_filter, fee_year_filter]}
+
+    # NOTE: Do NOT cap these lookups with a small fixed limit. A single student
+    # can have MANY payments (e.g. several installments), so a limit like
+    # `page_size * 3` silently truncated the payments of students that appear
+    # later in the page. That undercounted their paid total and made the Fees
+    # Management table show "Partial" even when the student had actually paid in
+    # full (e.g. Maliha Saleh Hassan, DLP/STU0443/2024). We iterate the cursor
+    # in batches so every record is counted without loading everything at once.
+
     # Get fee records for this page's students only.
     # IMPORTANT: We project OUT the receipt_image / receipt_images fields here.
     # Those base64 blobs are 1-5 MB each and are NOT needed for the table rows
     # (the full images are fetched on demand via /api/student-fees/{id}).
     # Loading them for every student on the page makes the response enormous
     # and causes Nginx proxy_read_timeout (504) / Cloudflare buffer (520) errors.
+    fee_records = []
     try:
-        fee_records = await db.student_fees.find(
-            page_student_filter,
+        _cursor = db.student_fees.find(
+            fee_query,
             {"_id": 0, "receipt_image": 0, "receipt_images": 0}
-        ).to_list(lookup_limit)
+        )
+        while True:
+            _batch = await _cursor.to_list(200)
+            if not _batch:
+                break
+            fee_records.extend(_batch)
+            if len(_batch) < 200:
+                break
     except Exception:
         fee_records = []
-    fee_map = {f["student_id"]: f for f in fee_records}
+    # A student can have MULTIPLE fee records (tuition + uniform + admission),
+    # so SUM the amounts per student — exactly like the summary loop does with
+    # `all_fee_totals`. Previously this used a dict comprehension that kept only
+    # the LAST record per student, so the table's "Total Fee" (and therefore its
+    # Outstanding column) was LOWER than the summary's, making the summary's
+    # Outstanding card disagree with the sum of the table rows.
+    fee_totals_page = {}
+    # fee_map keeps the LAST fee record per student (used for receipt lookups),
+    # while fee_totals_page holds the SUMMED amount across all of a student's
+    # fee records (tuition + uniform + admission, etc.).
+    fee_map = {}
+    for f in fee_records:
+        sid = f.get("student_id")
+        if sid:
+            fee_totals_page[sid] = fee_totals_page.get(sid, 0) + (f.get("amount") or 0)
+            fee_map[sid] = f
 
     
     # Get special details for this page's students only
     try:
-        special_details = await db.student_special_details.find(page_student_filter, {"_id": 0}).to_list(lookup_limit)
+        special_details = await db.student_special_details.find(page_student_filter, {"_id": 0}).to_list(1000)
     except Exception:
         special_details = []
     special_details_map = {sd["student_id"]: sd for sd in special_details}
     
     # Get special fees for this page's students only
     try:
-        special_fees = await db.special_fees.find(page_student_filter, {"_id": 0}).to_list(lookup_limit)
+        special_fees = await db.special_fees.find(page_student_filter, {"_id": 0}).to_list(1000)
     except Exception:
         special_fees = []
     special_fee_map = {}
@@ -4129,31 +4839,36 @@ async def get_all_student_fees(
     
     # Get payments for this page's students only.
     # IMPORTANT: We project OUT the receipt_image field here. Each payment's
-    # receipt_image is a 1-5 MB base64 blob, and with page_size=1000 the
-    # lookup_limit is 3000 — loading all of them into memory makes the response
-    # enormous and causes Nginx proxy_read_timeout (504) / Cloudflare buffer
-    # (520) errors. The table only needs student_id, amount, fee_type, and
-    # created_at. The full receipt images are fetched on demand via
-    # /api/student-fees/{id}.
-    try:
-        payments = await db.payments.find(
-            page_student_filter,
-            {"_id": 0, "receipt_image": 0}
-        ).to_list(lookup_limit)
-    except Exception:
-        payments = []
+    # receipt_image is a 1-5 MB base64 blob. The table only needs student_id,
+    # amount, fee_type, and created_at. The full receipt images are fetched on
+    # demand via /api/student-fees/{id}. We iterate the cursor in batches so no
+    # payment is dropped by a hard cap (which previously undercounted paid
+    # totals and showed "Partial" for fully-paid students).
     payment_map = {}
     paid_totals = {}
     fee_type_from_payment = {}
-    for p in payments:
-        sid = p.get("student_id")
-        if sid not in payment_map:
-            payment_map[sid] = []
-            paid_totals[sid] = 0
-        payment_map[sid].append(p)
-        paid_totals[sid] += p.get("amount", 0)
-        if p.get("fee_type"):
-            fee_type_from_payment[sid] = p.get("fee_type")
+    try:
+        _cursor = db.payments.find(
+            payment_query,
+            {"_id": 0, "receipt_image": 0}
+        )
+        while True:
+            _batch = await _cursor.to_list(200)
+            if not _batch:
+                break
+            for p in _batch:
+                sid = p.get("student_id")
+                if sid not in payment_map:
+                    payment_map[sid] = []
+                    paid_totals[sid] = 0
+                payment_map[sid].append(p)
+                paid_totals[sid] += p.get("amount", 0) or 0
+                if p.get("fee_type"):
+                    fee_type_from_payment[sid] = p.get("fee_type")
+            if len(_batch) < 200:
+                break
+    except Exception:
+        pass
 
     
     # Pre-fetch fee structures for chains that might need fallback.
@@ -4170,7 +4885,7 @@ async def get_all_student_fees(
             all_fee_structures = await db.fee_structures.find({
                 "chain": {"$in": list(chains_on_page)},
                 "status": "active"
-            }, {"_id": 0}).to_list(lookup_limit)
+            }, {"_id": 0}).to_list(500)
             # Index by (chain, class_name) for O(1) lookups
             for fs in all_fee_structures:
                 fs_chain = fs.get("chain")
@@ -4214,8 +4929,12 @@ async def get_all_student_fees(
         # Get total fee - try student_fees first, then fall back to fee structures
         total_fee = fee_record.get("amount", 0)
         
-        # If no student_fees record, fall back to fee structures (batched, no N+1)
-        if total_fee == 0:
+        # If no student_fees record, fall back to fee structures (batched, no N+1).
+        # IMPORTANT: only do this when NO year filter is active. Fee structures
+        # are generic per-chain templates with no academic_year, so using them
+        # while a year is selected would show the same "expected" amount for
+        # every year and make the year filter look like it does nothing.
+        if total_fee == 0 and not fee_year_filter:
             s_chain = student.get("chain")
             s_class = student.get("class_name")
             
@@ -4334,34 +5053,92 @@ async def get_all_student_fees(
 @api_router.get("/financial-report")
 async def get_financial_report(
     chain: Optional[str] = None,
+    year: Optional[int] = None,
+    fee_year: Optional[int] = None,
     current_user: dict = Depends(get_current_user)
 ):
-    """Get financial report with collection rates"""
+    """Get financial report with collection rates.
+
+    Optional `year` / `fee_year` (2026–2035) restricts the totals to a single
+    academic year, matching the Financial Report / Fees Management year filter.
+    """
     if current_user and current_user.get('role') not in ['secretary', 'principal', 'director', 'coordinator']:
         raise HTTPException(status_code=403, detail="Only secretary, principal, director, or coordinator can view financial reports")
-    
+
+    selected_year = year or fee_year
+
     chain_filter = get_chain_filter(current_user) if current_user else {}
     if chain:
         chain_filter["chain"] = chain
-    
+
+    # Build year-scoped filters. student_fees carry `academic_year`; payments
+    # carry `academic_year` (falling back to the year of created_at).
+    fee_filter = {**chain_filter}
+    payment_filter = {**chain_filter}
+    if selected_year:
+        fee_filter["academic_year"] = selected_year
+        payment_filter["$or"] = [
+            {"academic_year": selected_year},
+            {"academic_year": {"$exists": False},
+             "created_at": {"$regex": f"^{selected_year}-"}},
+        ]
+
     # Get all students in chain
     students = await db.students.find(chain_filter, {"_id": 0, "password_hash": 0}).to_list(1000)
     student_map = {s["id"]: s for s in students}
-    
+
+    # LEFT SCHOOL students are stored in the `admissions` collection (status
+    # "left"), NOT necessarily on the `students` record. Build the set of
+    # identifiers for those students so we can exclude their unpaid balances
+    # from the outstanding/debt totals across ALL chains (LALE, DLP, DUP, IHEZA).
+    left_school_ids = await get_left_school_identifiers(chain_filter)
+
     # Get all student fee records (individual fee assignments)
-    student_fees = await db.student_fees.find(chain_filter, {"_id": 0}).to_list(2000)
-    
+    student_fees = await db.student_fees.find(fee_filter, {"_id": 0}).to_list(2000)
+
     # Get all payments
-    payments = await db.payments.find(chain_filter, {"_id": 0}).sort("created_at", -1).to_list(2000)
+    payments = await db.payments.find(payment_filter, {"_id": 0}).sort("created_at", -1).to_list(2000)
+
+    def _fee_belongs_to_left_school(fee: dict) -> bool:
+        sid = fee.get("student_id")
+        if not sid:
+            return False
+        # Match against the student record (by id / admission_no / name).
+        student = student_map.get(sid)
+        if student is None:
+            # student_map is keyed by student id; also try admission_no lookup
+            for s in students:
+                if s.get("admission_no") == sid:
+                    student = s
+                    break
+        if student is not None:
+            return is_left_school_student(student, left_school_ids)
+        # Fallback: direct identifier match (id / admission_no)
+        return ("id", str(sid)) in left_school_ids or ("adm", str(sid).upper()) in left_school_ids
+
+    # Calculate totals from student_fees collection.
+    # IMPORTANT: total_collected is derived from the ACTUAL payments collection,
+    # NOT from the denormalized student_fees.paid_amount counter. The counter can
+    # drift out of sync (e.g. a payment was recorded/edited/deleted without the
+    # counter being updated), which made the financial report disagree with the
+    # Fees Management screen. The payments collection is the single source of
+    # truth for money actually received.
+    # LEFT SCHOOL students are excluded from the expected/outstanding totals.
+    active_student_fees = [f for f in student_fees if not _fee_belongs_to_left_school(f)]
+    total_expected = sum(f.get("amount", 0) for f in active_student_fees)
+    total_collected = sum(p.get("amount", 0) for p in payments)
     
-    # Calculate totals from student_fees collection
-    total_expected = sum(f.get("amount", 0) for f in student_fees)
-    total_collected = sum(f.get("paid_amount", 0) for f in student_fees)
-    
-    # If no student_fees records, fall back to fee structures
-    if not student_fees:
+    # If no student_fees records, fall back to fee structures.
+    # IMPORTANT: only do this when NO year filter is active. When a specific
+    # year is selected and that year has no student_fees, the correct answer is
+    # ZERO expected — falling back to the (year-agnostic) fee structures would
+    # wrongly report the full fee schedule for a year with no assignments.
+    if not student_fees and not selected_year:
         fee_structures = await db.fee_structures.find({**chain_filter, "status": "active"}, {"_id": 0}).to_list(100)
         for student in students:
+            # Skip LEFT SCHOOL students so they don't inflate expected revenue.
+            if is_left_school_student(student, left_school_ids):
+                continue
             class_name = student.get("class_name")
             applicable_fees = [f for f in fee_structures if not f.get("class_name") or f.get("class_name") == class_name]
             total_expected += sum(f.get("amount", 0) for f in applicable_fees)
@@ -4369,10 +5146,10 @@ async def get_financial_report(
     
     collection_rate = (total_collected / total_expected * 100) if total_expected > 0 else 0
     
-    # Group by payment status
-    paid_count = len([f for f in student_fees if f.get("status") == "paid"])
-    partial_count = len([f for f in student_fees if f.get("status") == "partial"])
-    unpaid_count = len([f for f in student_fees if f.get("status") == "pending"])
+    # Group by payment status (LEFT SCHOOL students excluded)
+    paid_count = len([f for f in active_student_fees if f.get("status") == "paid"])
+    partial_count = len([f for f in active_student_fees if f.get("status") == "partial"])
+    unpaid_count = len([f for f in active_student_fees if f.get("status") == "pending"])
     
     return {
         "total_students": len(students),
@@ -4392,9 +5169,17 @@ async def get_financial_report_students(
     page: int = 1,
     page_size: int = 50,
     search: Optional[str] = None,
+    year: Optional[int] = None,
+    fee_year: Optional[int] = None,
     current_user: dict = Depends(get_current_user)
 ):
     """Dedicated lightweight endpoint for the Financial Report tab.
+
+    YEAR FILTER (optional):
+      - `year`     : only count PAYMENTS whose academic_year == year.
+      - `fee_year` : only count STUDENT_FEES whose academic_year == fee_year
+                     (defaults to `year` when omitted).
+    Applied INSIDE MongoDB so each toggle returns a SMALLER payload.
 
     Returns summary totals for ALL students plus paginated per-student rows.
     Uses aggregation for totals to prevent memory overload.
@@ -4452,11 +5237,23 @@ async def get_financial_report_students(
     # current page. To avoid memory overload / 502 errors we fetch only the
     # lightweight fields (no receipt images) and use batched $in queries.
     active_filter = {**chain_filter, "status": {"$nin": ["graduated", "left"]}}
-    active_count = await db.students.count_documents(active_filter)
+    # NOTE: `active_count` is computed AFTER the per-student loop below, because
+    # a student marked "left" in the admissions collection still has
+    # status="active" on their `students` record. Counting them here would
+    # inflate the "Total Students" card. We instead count only the students the
+    # loop actually includes (i.e. excluding admissions-based left-school ones).
+    active_count = 0
+
 
     # Count graduated and left (for display only)
     graduated_count = await db.students.count_documents({**chain_filter, "status": "graduated"})
     left_count = await db.students.count_documents({**chain_filter, "status": "left"})
+
+    # LEFT SCHOOL students are stored in the `admissions` collection (status
+    # "left"), NOT necessarily on the `students` record. Build the set of
+    # identifiers for those students so we can exclude their unpaid balances
+    # from the outstanding/debt totals across ALL chains (LALE, DLP, DUP, IHEZA).
+    left_school_ids = await get_left_school_identifiers(chain_filter)
 
     # Fetch ALL active students (lightweight fields only) in batches of 200.
     # This is what lets the analytics cover every student without loading
@@ -4486,19 +5283,38 @@ async def get_financial_report_students(
             if ident and ident not in all_ids:
                 all_ids.append(ident)
 
+    # YEAR FILTER (applied at the DATABASE level so each toggle returns a
+    # SMALLER payload — one request per toggle, no client-side merging).
+    #   - payments are filtered by `year` (money received for that year)
+    #   - student_fees are filtered by `fee_year` (fees assigned for that year)
+    # Legacy rows without an academic_year field fall back to created_at.
+    _payment_year_filter = _year_filter(year)
+    _fee_year_filter = _year_filter(fee_year if fee_year is not None else year)
+
     # Batched fee records for ALL active students (no receipt images).
-    # A student can have MULTIPLE fee records (e.g. tuition + uniform +
-    # admission), so we SUM the amounts per student instead of keeping only
-    # the last record. We also iterate the cursor in batches so no records are
-    # silently dropped by a hard .to_list() cap.
-    all_fee_totals = {}
+    # A student can have MULTIPLE DISTINCT fee records (e.g. tuition + uniform +
+    # admission), so we SUM the amounts per student. HOWEVER, some students
+    # (notably in the LALE chain) have DUPLICATE fee records for the SAME fee
+    # (same fee_type + fee_year) created milliseconds apart by a double-import.
+    # Blindly summing those doubled the "Total Fees" in the Financial Report
+    # (e.g. HUMEYD SAIDANI showed 3,695,000 instead of 1,845,000) while Fees
+    # Management — which keeps only the LAST record — showed the correct value.
+    # To stay consistent with Fees Management we DEDUPLICATE: for each
+    # (student_id, fee_type, fee_year) group we keep only the MOST RECENTLY
+    # UPDATED record, then sum across the distinct groups.
+    _fee_groups = {}  # (sid, fee_type, fee_year) -> (sort_key, amount)
     if all_ids:
         for i in range(0, len(all_ids), 200):
             _chunk = all_ids[i:i + 200]
+            _fee_q = {"student_id": {"$in": _chunk}}
+            if _fee_year_filter:
+                _fee_q = {"$and": [_fee_q, _fee_year_filter]}
             try:
                 _cursor = db.student_fees.find(
-                    {"student_id": {"$in": _chunk}},
-                    {"_id": 0, "student_id": 1, "amount": 1}
+                    _fee_q,
+                    {"_id": 0, "student_id": 1, "amount": 1,
+                     "fee_type": 1, "fee_year": 1,
+                     "updated_at": 1, "created_at": 1}
                 )
                 while True:
                     _fees = await _cursor.to_list(200)
@@ -4506,22 +5322,36 @@ async def get_financial_report_students(
                         break
                     for f in _fees:
                         sid = f.get("student_id")
-                        if sid:
-                            all_fee_totals[sid] = all_fee_totals.get(sid, 0) + (f.get("amount") or 0)
+                        if not sid:
+                            continue
+                        gkey = (sid, f.get("fee_type"), f.get("fee_year"))
+                        # Prefer the most recently updated record; fall back to
+                        # created_at for legacy rows without updated_at.
+                        sort_key = str(f.get("updated_at") or f.get("created_at") or "")
+                        prev = _fee_groups.get(gkey)
+                        if prev is None or sort_key >= prev[0]:
+                            _fee_groups[gkey] = (sort_key, f.get("amount") or 0)
                     if len(_fees) < 200:
                         break
             except Exception:
                 pass
+    all_fee_totals = {}
+    for (sid, _ft, _fy), (_sk, _amt) in _fee_groups.items():
+        all_fee_totals[sid] = all_fee_totals.get(sid, 0) + _amt
 
     # Batched payments for ALL active students (only amount needed).
     # Iterate the cursor in batches so no payments are dropped by a hard cap.
+    # Apply the YEAR filter so the summary totals match the selected year.
     all_paid_totals = {}
     if all_ids:
         for i in range(0, len(all_ids), 200):
             _chunk = all_ids[i:i + 200]
+            _pay_q = {"student_id": {"$in": _chunk}}
+            if _payment_year_filter:
+                _pay_q = {"$and": [_pay_q, _payment_year_filter]}
             try:
                 _cursor = db.payments.find(
-                    {"student_id": {"$in": _chunk}},
+                    _pay_q,
                     {"_id": 0, "student_id": 1, "amount": 1}
                 )
                 while True:
@@ -4556,6 +5386,18 @@ async def get_financial_report_students(
     # Aggregate per-student totals across ALL active students.
     total_expected = 0
     total_collected = 0
+    # Collectible debt = sum of POSITIVE per-student balances only.
+    # Overpayments (a student who paid MORE than their fee) must NOT reduce
+    # the amount other students still owe. Previously the summary used
+    # `total_expected - total_collected`, which let overpayments leak in as a
+    # credit and made the "Outstanding" card disagree with the real debt
+    # (e.g. LALE showed 5,154,500 instead of the actual 3,209,000 owed).
+    total_outstanding_debt = 0
+    # Overpaid = sum of the ABSOLUTE value of negative per-student balances
+    # (students who paid more than their fee). Shown separately as a green
+    # "+" balance; it does NOT increase Expected Revenue (which is based on
+    # the school fees) and does NOT reduce the collectible debt.
+    total_overpaid = 0
     paid_count = 0
     partial_count = 0
     unpaid_count = 0
@@ -4566,7 +5408,19 @@ async def get_financial_report_students(
         if not student_id:
             continue
 
+        # EXCLUDE LEFT SCHOOL students from the outstanding/debt totals.
+        # A student marked "left" in the Admission page is stored in the
+        # `admissions` collection, but their `students` record may still say
+        # "active". Such students must NOT count as outstanding debt.
+        if is_left_school_student(student, left_school_ids):
+            continue
+
+        # Count this student as ACTIVE (excludes admissions-based left-school
+        # students, which the DB-level active_filter cannot catch).
+        active_count += 1
+
         # Resolve total fee across all possible identifiers. all_fee_totals
+
         # already holds the SUM of every fee record for the student.
         total_fee = (all_fee_totals.get(student_id)
                      or all_fee_totals.get(adm_no)
@@ -4581,7 +5435,11 @@ async def get_financial_report_students(
             paid_amount = all_paid_totals.get(actual_mongo_id, 0)
 
         # Total fee: student_fees first, then fee-structure fallback.
-        if total_fee == 0:
+        # IMPORTANT: skip the fallback when a year filter is active. Fee
+        # structures are generic per-chain templates with no academic_year, so
+        # using them while a year is selected would show the same "expected"
+        # amount for every year and make the year filter look like a no-op.
+        if total_fee == 0 and not _fee_year_filter:
             s_chain = student.get("chain")
             s_class = student.get("class_name")
             applicable = (all_fs_cache.get(f"{s_chain}:{s_class}", [])
@@ -4602,6 +5460,13 @@ async def get_financial_report_students(
 
         total_expected += total_fee
         total_collected += paid_amount
+        # Split the per-student balance into collectible debt (positive) and
+        # overpayment (negative). Overpayments are tracked separately so they
+        # never reduce the debt other students still owe.
+        if outstanding > 0:
+            total_outstanding_debt += outstanding
+        elif outstanding < 0:
+            total_overpaid += -outstanding
         if fee_status == "paid":
             paid_count += 1
         elif fee_status == "partial":
@@ -4609,9 +5474,11 @@ async def get_financial_report_students(
         elif fee_status == "unpaid":
             unpaid_count += 1
 
-    outstanding_balance = total_expected - total_collected
-    if outstanding_balance < 0:
-        outstanding_balance = 0
+    # Outstanding = collectible debt only (sum of positive balances). This
+    # matches the real money still owed and no longer lets overpayments leak
+    # in as a credit (which previously made LALE show 5,154,500 instead of
+    # the actual 3,209,000 owed).
+    outstanding_balance = total_outstanding_debt
     collection_rate = round((total_collected / total_expected * 100), 2) if total_expected > 0 else 0
 
     # ========== PAGINATED STUDENT LIST ==========
@@ -4628,6 +5495,7 @@ async def get_financial_report_students(
                 "total_expected": total_expected,
                 "total_collected": total_collected,
                 "outstanding_balance": outstanding_balance,
+                "total_overpaid": total_overpaid,
                 "collection_rate": collection_rate,
                 "paid_count": paid_count,
                 "partial_count": partial_count,
@@ -4650,34 +5518,84 @@ async def get_financial_report_students(
                 student_ids.append(ident)
 
     page_student_filter = {"student_id": {"$in": student_ids}}
-    lookup_limit = min(300, len(student_ids) * 3)
 
-    # Batched fee records
+    # NOTE: Do NOT cap these lookups with a small fixed limit. A single student
+    # can have MANY payments (e.g. several installments), so a limit like
+    # `len(student_ids) * 3` silently truncated the payments of students that
+    # appear later in the page. That undercounted their paid total and made the
+    # Financial Report show "Partial" even when the student had actually paid in
+    # full (e.g. Maliha Saleh Hassan, DLP/STU0443/2024). We iterate the cursor
+    # in batches so every record is counted without loading everything at once.
+
+    # Batched fee records (iterate in batches, no hard cap).
+    # Apply the FEE YEAR filter here too so the per-student "Total Fee" column
+    # matches the selected year (and the summary). Without this the rows kept
+    # showing the all-years fee total even when a year was selected.
+    _page_fee_q = page_student_filter
+    if _fee_year_filter:
+        _page_fee_q = {"$and": [page_student_filter, _fee_year_filter]}
+    fee_records = []
     try:
-        fee_records = await db.student_fees.find(page_student_filter, {"_id": 0}).to_list(lookup_limit)
+        _cursor = db.student_fees.find(_page_fee_q, {"_id": 0})
+        while True:
+            _batch = await _cursor.to_list(200)
+            if not _batch:
+                break
+            fee_records.extend(_batch)
+            if len(_batch) < 200:
+                break
     except Exception:
         fee_records = []
-    fee_map = {f["student_id"]: f for f in fee_records}
+    # Sum DISTINCT fee records per student (tuition + uniform + admission, etc.)
+    # while DEDUPLICATING duplicate records for the SAME fee (same fee_type +
+    # fee_year) — keeping only the most recently updated one. This matches the
+    # summary loop above and Fees Management, so the table's "Total Fee" /
+    # "Outstanding" columns agree with the summary card and don't double-count
+    # the LALE duplicate fee records (e.g. HUMEYD SAIDANI 3,695,000 -> 1,845,000).
+    _page_fee_groups = {}  # (sid, fee_type, fee_year) -> (sort_key, amount)
+    for f in fee_records:
+        sid = f.get("student_id")
+        if not sid:
+            continue
+        gkey = (sid, f.get("fee_type"), f.get("fee_year"))
+        sort_key = str(f.get("updated_at") or f.get("created_at") or "")
+        prev = _page_fee_groups.get(gkey)
+        if prev is None or sort_key >= prev[0]:
+            _page_fee_groups[gkey] = (sort_key, f.get("amount") or 0)
+    fee_totals_page = {}
+    for (sid, _ft, _fy), (_sk, _amt) in _page_fee_groups.items():
+        fee_totals_page[sid] = fee_totals_page.get(sid, 0) + _amt
 
-    # Batched payments (only amount + fee_type needed, no receipt_image)
-    try:
-        payments = await db.payments.find(
-            page_student_filter,
-            {"_id": 0, "student_id": 1, "amount": 1, "fee_type": 1}
-        ).to_list(lookup_limit)
-    except Exception:
-        payments = []
+    # Batched payments (only amount + fee_type needed, no receipt_image).
+    # Iterate in batches so no payment is dropped by a hard cap.
+    # Apply the YEAR filter here too so the per-student rows match the summary.
+    _page_payment_q = page_student_filter
+    if _payment_year_filter:
+        _page_payment_q = {"$and": [page_student_filter, _payment_year_filter]}
     paid_totals = {}
     fee_type_from_payment = {}
-    for p in payments:
-        sid = p.get("student_id")
-        paid_totals[sid] = paid_totals.get(sid, 0) + p.get("amount", 0)
-        if p.get("fee_type") and sid not in fee_type_from_payment:
-            fee_type_from_payment[sid] = p.get("fee_type")
+    try:
+        _cursor = db.payments.find(
+            _page_payment_q,
+            {"_id": 0, "student_id": 1, "amount": 1, "fee_type": 1}
+        )
+        while True:
+            _batch = await _cursor.to_list(200)
+            if not _batch:
+                break
+            for p in _batch:
+                sid = p.get("student_id")
+                paid_totals[sid] = paid_totals.get(sid, 0) + (p.get("amount") or 0)
+                if p.get("fee_type") and sid not in fee_type_from_payment:
+                    fee_type_from_payment[sid] = p.get("fee_type")
+            if len(_batch) < 200:
+                break
+    except Exception:
+        pass
 
     # Batched special fees (for fee_type fallback)
     try:
-        special_fees = await db.special_fees.find(page_student_filter, {"_id": 0, "student_id": 1, "fee_type": 1}).to_list(lookup_limit)
+        special_fees = await db.special_fees.find(page_student_filter, {"_id": 0, "student_id": 1, "fee_type": 1}).to_list(1000)
     except Exception:
         special_fees = []
     special_fee_map = {}
@@ -4694,7 +5612,7 @@ async def get_financial_report_students(
             all_fee_structures = await db.fee_structures.find({
                 "chain": {"$in": list(chains_on_page)},
                 "status": "active"
-            }, {"_id": 0}).to_list(lookup_limit)
+            }, {"_id": 0}).to_list(500)
             for fs in all_fee_structures:
                 key = f"{fs.get('chain')}:{fs.get('class_name') or ''}"
                 if key not in fee_structure_cache:
@@ -4715,12 +5633,23 @@ async def get_financial_report_students(
         if not student_id:
             continue
 
-        # Determine the student's admission status (graduated / left / active)
+        # Determine the student's admission status (graduated / left / active).
+        # A student marked "left" in the Admission page lives in the
+        # `admissions` collection, so also treat them as LEFT SCHOOL here even
+        # if their `students` record still says "active".
         student_status = (student.get("status") or "active").lower()
+        if is_left_school_student(student, left_school_ids):
+            student_status = "left"
         is_inactive = student_status in ("graduated", "left")
 
-        # Resolve fee record across all possible identifiers
-        fee_record = fee_map.get(student_id) or fee_map.get(adm_no) or fee_map.get(actual_mongo_id) or {}
+        # Resolve total fee across all possible identifiers. `fee_totals_page`
+        # holds the SUM of every fee record for the student (tuition + uniform
+        # + admission), matching the summary loop so the table's Outstanding
+        # column agrees with the summary's Outstanding card.
+        total_fee = (fee_totals_page.get(student_id)
+                     or fee_totals_page.get(adm_no)
+                     or fee_totals_page.get(actual_mongo_id)
+                     or 0)
 
         # Resolve paid total across all possible identifiers
         paid_amount = paid_totals.get(student_id, 0)
@@ -4729,9 +5658,10 @@ async def get_financial_report_students(
         if not paid_amount and actual_mongo_id:
             paid_amount = paid_totals.get(actual_mongo_id, 0)
 
-        # Total fee: student_fees first, then fee-structure fallback
-        total_fee = fee_record.get("amount", 0)
-        if total_fee == 0:
+        # Total fee: student_fees first, then fee-structure fallback.
+        # Skip the fallback when a year filter is active (fee structures have
+        # no academic_year, so they would make every year look identical).
+        if total_fee == 0 and not _fee_year_filter:
             s_chain = student.get("chain")
             s_class = student.get("class_name")
             applicable = fee_structure_cache.get(f"{s_chain}:{s_class}", []) or fee_structure_cache.get(f"{s_chain}:", [])
@@ -4748,8 +5678,27 @@ async def get_financial_report_students(
         else:
             fee_status = "unpaid"
 
+        # LEFT SCHOOL / GRADUATED students must NEVER read as Partial/Unpaid
+        # debt. Their unpaid balance is not collectible, so force the row status
+        # to their admission status and zero the outstanding balance. Without
+        # this, a left-school student (whose `students` record still says
+        # "active") would appear under the "Partial" filter and look like debt.
+        if is_inactive:
+            fee_status = student_status  # "left" or "graduated"
+            outstanding = 0
+
+        # Split the per-student balance into collectible debt (positive) and
+        # overpayment (negative). The table's "Outstanding" column must show
+        # the collectible debt only (clamped to 0), so an overpaid student
+        # reads 0 owed instead of a negative number. The overpayment is
+        # surfaced separately via the `overpaid` field (shown green with a
+        # "+" sign) and never reduces the summary's Outstanding total.
+        overpaid_amount = -outstanding if outstanding < 0 else 0
+        display_outstanding = outstanding if outstanding > 0 else 0
+
         # Count for this page only (for display, not for totals)
         if not is_inactive:
+
             if fee_status == "paid":
                 page_paid_count += 1
             elif fee_status == "partial":
@@ -4768,8 +5717,12 @@ async def get_financial_report_students(
             "total_fees": total_fee,
             "total_paid": paid_amount,
             "paid": paid_amount,
-            "balance": outstanding,
-            "outstanding": outstanding,
+            # Outstanding shows collectible debt only (clamped to 0). An
+            # overpaid student reads 0 owed; the overpayment is surfaced
+            # separately via `overpaid` (green "+" in the UI).
+            "balance": display_outstanding,
+            "outstanding": display_outstanding,
+            "overpaid": overpaid_amount,
             "status": fee_status,
             "student_status": student_status,
             "fee_type": fee_type
@@ -4783,6 +5736,7 @@ async def get_financial_report_students(
             "total_expected": total_expected,
             "total_collected": total_collected,
             "outstanding_balance": outstanding_balance,
+            "total_overpaid": total_overpaid,
             "collection_rate": collection_rate,
             "paid_count": paid_count,
             "partial_count": partial_count,
@@ -4965,7 +5919,7 @@ async def get_full_student_report_card(
         "student_id": student_id,
         "term": term
     }, {"_id": 0}).to_list(50)
-    
+
     # Get ALL subjects for enrichment (not just the student's chain)
     # This is needed because grades might reference subjects from different chains (e.g., IHEZA)
     all_subjects = await db.subjects.find({}, {"_id": 0}).to_list(200)
@@ -4984,6 +5938,36 @@ async def get_full_student_report_card(
             "subject_name": subject.get("name", "Unknown"),
             "subject_code": subject.get("code", "")
         })
+
+    # De-duplicate grades by SUBJECT NAME. A student should only have ONE grade
+    # per subject per term, but the system can contain multiple subject records
+    # with the same name (e.g. several "Kiswahili" rows with different ids), and
+    # historical duplicate grade rows (created before the record_grade upsert
+    # fix) can cause a subject to appear 2-3 times on the report card. Dedupe by
+    # the normalized subject name so each subject shows exactly once, keeping the
+    # most recently recorded entry.
+    # IMPORTANT: This same dedupe MUST be applied when computing every student's
+    # average for the class-position ranking below. Otherwise students who have
+    # duplicate grade rows get their totals inflated (the duplicate is summed
+    # twice), which pushes genuinely higher-scoring students down the ranking
+    # (e.g. a top scorer wrongly shown as 5th). The target student's displayed
+    # average is deduped, so the ranking must use the identical grade set.
+    def _dedupe_grades(grade_list):
+        if not grade_list:
+            return []
+        def _grade_sort_key(g):
+            return str(g.get("recorded_at") or g.get("updated_at") or "")
+        deduped = {}
+        for g in grade_list:
+            name = (g.get("subject_name") or "").strip().lower()
+            key = name if name and name != "unknown" else (g.get("subject_id") or g.get("id"))
+            existing = deduped.get(key)
+            if existing is None or _grade_sort_key(g) >= _grade_sort_key(existing):
+                deduped[key] = g
+        return list(deduped.values())
+
+    enriched_grades = _dedupe_grades(enriched_grades)
+    grades = enriched_grades
 
     
     # Calculate totals
@@ -5007,18 +5991,43 @@ async def get_full_student_report_card(
         "academic_year": academic_year
     }, {"_id": 0})
     
-    # Get class position (by average)
-    class_students = await db.students.find({"class_name": student.get("class_name")}, {"_id": 0}).to_list(100)
-    
+    # Get class position (by average).
+    #
+    # IMPORTANT: The ranking pool must be scoped to the SAME chain as the
+    # student. Class names are not guaranteed to be unique across chains
+    # (e.g. two chains could both have a "Grade 1A"), so filtering by
+    # class_name alone could mix students from other chains into the ranking
+    # and push a genuinely higher-scoring student down (e.g. to 5th).
+    class_query = {"class_name": student.get("class_name")}
+    if student.get("chain"):
+        class_query["chain"] = student.get("chain")
+    class_students = await db.students.find(class_query, {"_id": 0}).to_list(200)
+
+    # Build a subject map for the classmates' grades so we can dedupe them by
+    # subject NAME exactly like the target student's grades above. Without this
+    # dedupe, a classmate with duplicate grade rows would have their total
+    # inflated (the duplicate summed twice), which is the root cause of a
+    # higher-scoring student being wrongly ranked lower (e.g. 5th).
     class_averages = []
     for s in class_students:
         s_grades = await db.grades.find({"student_id": s.get("id"), "term": term}, {"_id": 0}).to_list(50)
+        # Enrich with subject names so _dedupe_grades can key on subject name.
+        s_enriched = []
+        for g in s_grades:
+            subject = subject_map.get(g.get("subject_id"), {})
+            s_enriched.append({
+                **g,
+                "subject_name": subject.get("name", "Unknown"),
+            })
+        s_grades = _dedupe_grades(s_enriched)
         s_total = sum(g.get("score", 0) for g in s_grades)
         s_avg = s_total / len(s_grades) if s_grades else 0
         class_averages.append({"id": s.get("id"), "avg": s_avg})
-    
-    # Sort and find position
-    class_averages.sort(key=lambda x: x["avg"], reverse=True)
+
+    # Sort by average descending. Use a stable secondary key (student id) so
+    # ties are deterministic and a student's position never flips between
+    # requests due to unstable ordering.
+    class_averages.sort(key=lambda x: (-x["avg"], str(x["id"])))
     position = next((i + 1 for i, x in enumerate(class_averages) if x["id"] == student_id), None)
     
     return {
@@ -5200,16 +6209,34 @@ async def get_academic_report(student_id: Optional[str] = None, term: Optional[s
     }
 
 @api_router.get("/reports/fees")
-async def get_fees_report(chain: Optional[str] = None, current_user: dict = Depends(get_current_user)):
+async def get_fees_report(
+    chain: Optional[str] = None,
+    year: Optional[int] = None,
+    fee_year: Optional[int] = None,
+    current_user: dict = Depends(get_current_user)
+):
+    """Fees report grouped by status.
+
+    Optional `year` / `fee_year` (2026–2035) restricts the aggregation to a
+    single academic year, matching the Financial Report year filter.
+    """
     match_stage = {}
     chain_filter = get_chain_filter(current_user) if current_user else {}
-    
+
     # Allow IHEZA users (directors/coordinators) to filter by specific chain
     if chain and current_user and current_user.get('role') in ['director', 'coordinator']:
         match_stage['chain'] = chain
     elif chain_filter:
         match_stage.update(chain_filter)
-    
+
+    # Year filter: prefer the explicit academic_year field, falling back to a
+    # created_at range for legacy rows that predate the field.
+    selected_year = year or fee_year
+    if selected_year:
+        year_cond = _year_filter(selected_year)
+        if year_cond:
+            match_stage = {"$and": [match_stage, year_cond]} if match_stage else year_cond
+
     pipeline = []
     if match_stage:
         pipeline.append({"$match": match_stage})
@@ -6152,33 +7179,48 @@ async def get_student_my_report_cards(current_user: dict = Depends(get_current_u
     return enriched_cards
 
 @api_router.get("/student-portal/my-fees")
-async def get_student_my_fees(current_user: dict = Depends(get_current_user)):
-    """Get fee status for current student"""
+async def get_student_my_fees(
+    year: Optional[int] = None,
+    fee_year: Optional[int] = None,
+    current_user: dict = Depends(get_current_user)
+):
+    """Get fee status for current student.
+
+    Optional `year` / `fee_year` (2026–2035) restricts the fee record and
+    payments to a single academic year, matching the Financial Report filter.
+    """
     if not current_user:
         raise HTTPException(status_code=401, detail="Not authenticated")
-    
+
     student_id = current_user.get("sub")
-    
+    selected_year = year or fee_year
+
     # Get student
     student = await db.students.find_one({"id": student_id}, {"_id": 0, "password_hash": 0})
     if not student:
         raise HTTPException(status_code=404, detail="Student not found")
-    
+
     chain = student.get("chain")
     class_name = student.get("class_name")
-    
-    # Get student's fee record (edited by secretary)
-    student_fee = await db.student_fees.find_one({"student_id": student_id}, {"_id": 0})
-    
+
+    # Get student's fee record (edited by secretary), scoped to the year if set
+    fee_query = {"student_id": student_id}
+    if selected_year:
+        fee_query = {"$and": [fee_query, _year_filter(selected_year)]}
+    student_fee = await db.student_fees.find_one(fee_query, {"_id": 0})
+
     # Get applicable fee structures (for display)
     fee_structures = await db.fee_structures.find({
         "chain": chain,
         "status": "active",
         "$or": [{"class_name": class_name}, {"class_name": None}, {"class_name": ""}]
     }, {"_id": 0}).to_list(50)
-    
-    # Get payments for this student
-    payments = await db.payments.find({"student_id": student_id}, {"_id": 0}).sort("created_at", -1).to_list(100)
+
+    # Get payments for this student, scoped to the year if set
+    payment_query = {"student_id": student_id}
+    if selected_year:
+        payment_query = {"$and": [payment_query, _year_filter(selected_year)]}
+    payments = await db.payments.find(payment_query, {"_id": 0}).sort("created_at", -1).to_list(100)
     
     # Calculate totals - use student_fees if available (edited by secretary), otherwise calculate from structures
     if student_fee and student_fee.get("amount"):
@@ -6278,18 +7320,43 @@ async def get_student_announcements(current_user: dict = Depends(get_current_use
 # ============ EXPENSES ============
 
 @api_router.get("/expenses")
-async def get_expenses(chain: Optional[str] = None, current_user: dict = Depends(get_current_user)):
-    """Get all expenses for the user's chain"""
+async def get_expenses(
+    chain: Optional[str] = None,
+    year: Optional[int] = None,
+    current_user: dict = Depends(get_current_user)
+):
+    """Get all expenses for the user's chain.
+
+    Optional `year` (2026–2035) restricts the list to a single academic year,
+    matching the Financial Report year filter. Expenses are matched on their
+    `expense_date` (falling back to `created_at` for legacy rows).
+    """
     if not current_user:
         raise HTTPException(status_code=401, detail="Not authenticated")
-    
+
     chain_filter = get_chain_filter(current_user)
     query = {**chain_filter}
-    
+
     # Allow IHEZA users (directors/coordinators) to filter by specific chain
     if chain and current_user.get('role') in ['director', 'coordinator']:
         query['chain'] = chain
-    
+
+    # Year filter: expenses store their date in `expense_date` (ISO string),
+    # with `created_at` as a fallback for older records.
+    if year:
+        try:
+            y = int(year)
+            start = f"{y}-01-01"
+            end = f"{y + 1}-01-01"
+            year_cond = {"$or": [
+                {"expense_date": {"$gte": start, "$lt": end}},
+                {"expense_date": {"$exists": False},
+                 "created_at": {"$gte": start, "$lt": end}},
+            ]}
+            query = {"$and": [query, year_cond]} if query else year_cond
+        except (TypeError, ValueError):
+            pass
+
     expenses = await db.expenses.find(query, {"_id": 0}).sort("created_at", -1).to_list(500)
     return [serialize_doc(e) for e in expenses]
 
@@ -6375,6 +7442,11 @@ async def delete_expense(expense_id: str, current_user: dict = Depends(get_curre
     
     return {"success": True, "message": "Expense deleted successfully"}
 
+
+# ============ UNIFORM INVENTORY ============
+# The Uniform Report persistence endpoints live in routes/uniform_inventory.py
+# and are registered via app.include_router(uniform_inventory_router, prefix="/api")
+# near the bottom of this file.
 
 # ============ SYNC & HEALTH ============
 
@@ -8048,6 +9120,7 @@ async def get_admissions(
             "admission_date": s.get('admission_date') or '',
             "passport_photo": s.get('passport_photo') or '',
             "status": s.get('status') or 'approved',
+            "left_reason": s.get('left_reason') or '',
             "chain": s.get('chain') or '',
             "class_name": s.get('class_name') or '',
             "admission_no": admission_no,
@@ -8120,9 +9193,17 @@ async def create_admission(payload: Dict, current_user: dict = Depends(get_curre
     
     # Build admission_no from chain + student_number + year if not provided
     admission_no = payload.get("admission_no") or ''
+    # The admission form's year selection (admission_year) is the authoritative
+    # intake year. Persist it so the Director's "New Admission" filter can use
+    # it directly (the auto-generated admission_no year is not reliable).
+    admission_year = payload.get("admission_year") or ''
+    if not admission_year:
+        # Fall back to the year embedded in a provided admission_no, else current year
+        import re as _re
+        _m = _re.search(r'/(\d{4})$', admission_no or '')
+        admission_year = _m.group(1) if _m else str(datetime.now().year)
     if not admission_no:
         student_number = payload.get("student_number") or ''
-        admission_year = payload.get("admission_year") or str(datetime.now().year)
         if chain and student_number:
             admission_no = f"{chain}/STU{str(student_number).zfill(4)}/{admission_year}"
     
@@ -8141,6 +9222,7 @@ async def create_admission(payload: Dict, current_user: dict = Depends(get_curre
         "first_name": first_name,
         "last_name": last_name,
         "admission_no": admission_no,
+        "admission_year": admission_year,
         "chain": chain,
         "class_name": payload.get("class_name"),
         "parent_name": payload.get("parent_name"),
@@ -8175,6 +9257,7 @@ async def create_admission(payload: Dict, current_user: dict = Depends(get_curre
         "admission_date": payload.get("admission_date"),
         "passport_photo": payload.get("passport_photo"),
         "status": payload.get("status", "pending"),
+        "left_reason": payload.get("left_reason") or "",
         "created_by": current_user.get("id"),
         "created_by_name": current_user.get("name") or f"{current_user.get('first_name', '')} {current_user.get('last_name', '')}".strip(),
         "created_at": datetime.now(timezone.utc),
@@ -8201,6 +9284,7 @@ async def create_admission(payload: Dict, current_user: dict = Depends(get_curre
                     "class_name": payload.get("class_name"),
                     "admission_date": payload.get("admission_date") or datetime.now(timezone.utc).strftime('%Y-%m-%d'),
                     "status": "active",
+                    "left_reason": payload.get("left_reason") or "",
                     "chain": chain,
                     "parent_name": payload.get("parent_name"),
                     "parent_phone": payload.get("parent_phone"),
@@ -8279,6 +9363,8 @@ async def update_admission(admission_id: str, payload: Dict, current_user: dict 
             student_updates["passport_photo"] = passport_photo
         if payload.get("status") is not None:
             student_updates["status"] = payload.get("status")
+        if payload.get("left_reason") is not None:
+            student_updates["left_reason"] = payload.get("left_reason") or ""
         if payload.get("password"):
             student_updates["password_hash"] = hash_password(payload.get("password"))
         
@@ -8353,6 +9439,9 @@ async def delete_admission(admission_id: str, current_user: dict = Depends(get_c
 # Include routers
 app.include_router(api_router)
 app.include_router(users_router, prefix="/api")
+app.include_router(scheme_drafts_router, prefix="/api")
+app.include_router(uniform_inventory_router, prefix="/api")
+
 
 
 

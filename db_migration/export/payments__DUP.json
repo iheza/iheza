@@ -1,0 +1,4275 @@
+[
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa91"
+    },
+    "id": "900f963d-d33f-40b5-a5e4-93dab5f1f7ab",
+    "student_id": "36c74797-2a3a-4aee-9de7-2742f2b40f49",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 800000,
+    "payment_method": "bank",
+    "reference_no": "PAY-DUP-STU0015-2025",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.274767+00:00",
+    "admission_fee_details": "",
+    "fee_type": "",
+    "uniform_fee_details": "",
+    "updated_at": "2026-08-19T08:25:49.178071+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaa7"
+    },
+    "id": "5f5f6070-e5f7-4119-b4be-be5d98bcf9b7",
+    "student_id": "b3d772f2-b3b3-4ada-b318-7b6e2c9f09d0",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 700000,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0026-2019",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.287546+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aab2"
+    },
+    "id": "2a718ceb-a50f-4ad2-8245-44e7c804fc06",
+    "student_id": "3330d034-5a24-41a5-a00c-3a5a9de98428",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 500000,
+    "payment_method": "bank",
+    "reference_no": "PAY-DUP-STU0033-2022",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.294167+00:00",
+    "admission_fee_details": "",
+    "fee_type": "",
+    "uniform_fee_details": "",
+    "updated_at": "2026-04-08T09:59:11.121906+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aabe"
+    },
+    "id": "ba7a86e1-f838-4efb-8d14-a2fb5ba40243",
+    "student_id": "e004473b-0222-47bb-9e99-fca02e64c261",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 800000,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0041-2019",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.299523+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aace"
+    },
+    "id": "691e0cea-b069-4ccf-97de-60131bbae74e",
+    "student_id": "9766e3de-2952-432d-ad85-60dff5dfa9b3",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 700000,
+    "payment_method": "bank",
+    "reference_no": "PAY-DUP-STU0035-2019",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.307722+00:00",
+    "admission_fee_details": "",
+    "fee_type": "",
+    "uniform_fee_details": "",
+    "updated_at": "2026-08-01T07:13:39.056252+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aad5"
+    },
+    "id": "993c54f1-a39e-4ae0-9453-23978e2869a6",
+    "student_id": "5135fc75-610d-4ce4-a51c-1a08eb31f002",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 987500,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0048-2023",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.311187+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aade"
+    },
+    "id": "863c0fa8-61e2-45b3-92dd-09e8c8e79189",
+    "student_id": "3da9a244-38d7-419e-8ae0-8b8543ecc538",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 500000,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0034-2019",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.316191+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aae6"
+    },
+    "id": "c34c2f14-1b97-45c6-8109-99a4e5fc5dff",
+    "student_id": "ee29c2f4-913c-4ea2-9ff4-d730af8142fc",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 700000,
+    "payment_method": "bank",
+    "reference_no": "PAY-DUP-STU0091-2015",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.319923+00:00",
+    "admission_fee_details": "",
+    "fee_type": "",
+    "uniform_fee_details": "",
+    "updated_at": "2026-03-31T07:20:48.580671+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaf4"
+    },
+    "id": "72e0b908-4465-4d40-b2de-0fbf5f5afda6",
+    "student_id": "721cc2ef-2d11-4312-a19f-c896dfd2e313",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 900000,
+    "payment_method": "bank",
+    "reference_no": "PAY-DUP-STU0024-2020",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.327819+00:00",
+    "admission_fee_details": "",
+    "fee_type": "",
+    "uniform_fee_details": "",
+    "updated_at": "2026-03-31T07:35:09.294084+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aafb"
+    },
+    "id": "9461f0de-89d2-4344-a3b2-bc4ef758d54c",
+    "student_id": "bc80e1e5-55e3-4bf7-882d-5dbfc89bbfa2",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 245000,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0077-2025",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.331685+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687ab03"
+    },
+    "id": "56724f9c-4a68-468d-96ac-48c575b92b6e",
+    "student_id": "0f94e953-6308-4c33-80e5-93b072de951d",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 600000,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0094-2017",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.336712+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687ab05"
+    },
+    "id": "db407dad-591d-4d01-bd3f-6bf9f1f98249",
+    "student_id": "23b71262-91e7-4e62-b75b-74313a205f77",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 500000,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0003-2019",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.337695+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687ab09"
+    },
+    "id": "292f2e72-c415-4cd2-be2b-1336a0ac08c8",
+    "student_id": "4605a388-8938-44c2-aed4-03c3df5e2881",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 650000,
+    "payment_method": "bank",
+    "reference_no": "PAY-DUP-STU0032-2025",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.339899+00:00",
+    "admission_fee_details": "",
+    "fee_type": "",
+    "uniform_fee_details": "",
+    "updated_at": "2026-04-21T08:24:37.999178+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa8b"
+    },
+    "id": "6e1b0b44-3b86-4d42-8d77-7a584599f3b0",
+    "student_id": "0e626a1d-eedb-4134-b3c4-9d55bf7bc75a",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 15000,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0038-2024",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.270474+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaac"
+    },
+    "id": "408d379f-daed-452f-a4eb-c520fe2687da",
+    "student_id": "05bbee69-eea5-485c-9a36-1da6a1eff86e",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 788000,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0143-2017",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.290672+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aac2"
+    },
+    "id": "55d60a7a-d4d1-4e34-9540-d5d5d8f676c5",
+    "student_id": "bd2ca508-4919-4337-8bf9-0f72d57fac49",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 660000,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0008-2020",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.301374+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aadc"
+    },
+    "id": "7391951a-0a13-4c2b-9f4c-667b0507f3f7",
+    "student_id": "e4fa5f27-e90d-430d-80f4-816adf055b3b",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 1975000,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0022-2023",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.314817+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aae4"
+    },
+    "id": "c4fe5c30-9fe6-4ecb-b9cd-1a93d02851aa",
+    "student_id": "501a1297-4c4b-4e27-a093-050d770d98fb",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 500000,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0065-2022",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.318647+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaec"
+    },
+    "id": "6a64d4a3-71eb-4d0b-969d-fe09a649089e",
+    "student_id": "6a22d4ec-13ab-4725-a768-ad4e375634d2",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 1975000,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0040-2019",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.322987+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaf2"
+    },
+    "id": "4af2b880-39c2-4820-93db-b7d21f767b06",
+    "student_id": "2d51cef4-2f0d-4c06-a1a2-cc374bfe1d4c",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 987500,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0104-2023",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.326581+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687ab00"
+    },
+    "id": "38f5d5fa-2773-4f7e-822f-c9b5183aa121",
+    "student_id": "36f1696b-8222-42c4-8af2-0044077289f6",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 800000,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0016-2020",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.334858+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa86"
+    },
+    "id": "e7207097-7b3b-4d37-83fa-be3bae9b8770",
+    "student_id": "d5834e1a-947d-4c9e-9200-8bc43abc149e",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 500000,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0099-2023",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.244216+00:00",
+    "admission_fee_details": "",
+    "fee_type": "",
+    "uniform_fee_details": "",
+    "updated_at": "2026-03-31T07:14:52.125118+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa89"
+    },
+    "id": "17ca7bd1-875d-4e3a-a565-dc1eb210faea",
+    "student_id": "7357ab1d-ff0c-4c02-8713-c858bedd29c5",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 787500,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0020-2024",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.269648+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa94"
+    },
+    "id": "0308c7d7-551e-4fe6-adf4-3a5d722cb7e9",
+    "student_id": "8008d50a-95a0-4cf5-bdcb-af061ecd7da4",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 250000,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0046-2020",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.276574+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa96"
+    },
+    "id": "a2f296eb-14b6-49f6-ba66-c67136333bfa",
+    "student_id": "b0be7b1e-a864-477f-a359-22032f442a1d",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 788000,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0025-2019",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.278022+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaaf"
+    },
+    "id": "2e21bf3c-f98e-4152-8f21-574ac5b65291",
+    "student_id": "cc406ed6-adf7-4440-bbbc-cb9c886e32dc",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 660000,
+    "payment_method": "bank",
+    "reference_no": "PAY-DUP-STU0137-2026",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.292527+00:00",
+    "admission_fee_details": "",
+    "fee_type": "",
+    "uniform_fee_details": "",
+    "updated_at": "2026-03-31T07:01:31.550003+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aab7"
+    },
+    "id": "d6271677-4224-4e9c-b56e-f1d0643dd1cb",
+    "student_id": "268b66c4-0e51-4f2f-995c-c293ae54526f",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 875000,
+    "payment_method": "bank",
+    "reference_no": "PAY-DUP-STU0049-2020",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.296335+00:00",
+    "admission_fee_details": "",
+    "fee_type": "",
+    "uniform_fee_details": "",
+    "updated_at": "2026-04-09T12:20:13.276809+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aabb"
+    },
+    "id": "f1c20b4c-c325-4ae7-905b-9c18e72970d0",
+    "student_id": "45973005-d63e-4975-8f64-d2e545484be2",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 787500,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0002-2024",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.298116+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aad1"
+    },
+    "id": "fb86942f-9274-453a-ac82-07036aefb90d",
+    "student_id": "05ed9329-4313-4d1b-b52b-b2f5b129f045",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 500000,
+    "payment_method": "bank",
+    "reference_no": "PAY-DUP-STU0055-2022",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.309266+00:00",
+    "admission_fee_details": "",
+    "fee_type": "half_day",
+    "uniform_fee_details": "",
+    "updated_at": "2026-08-10T10:43:07.354129+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aad3"
+    },
+    "id": "215b0d43-2a72-4492-8690-4dd31b073957",
+    "student_id": "82c86989-52dd-4598-8f41-ed8469592a60",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 630000,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0097-2023",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.310241+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aae2"
+    },
+    "id": "80de3f44-f47c-4b14-84f2-5520cd36c91f",
+    "student_id": "c94f2ef7-44d6-425c-9b5a-d8bd1049892a",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 987500,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0057-2024",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.317873+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaf6"
+    },
+    "id": "820faf81-d9f7-4f25-a0a2-75b3f47e1b11",
+    "student_id": "64dc403b-1a5d-42b6-85b5-2bea2f377c2d",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 987500,
+    "payment_method": "bank",
+    "reference_no": "PAY-DUP-STU0039-2024",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.328785+00:00",
+    "admission_fee_details": "",
+    "fee_type": "full_day",
+    "uniform_fee_details": "",
+    "updated_at": "2026-03-31T07:32:56.537295+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaf9"
+    },
+    "id": "db2560b1-b1df-423c-a459-d6afc72a607b",
+    "student_id": "281e5bd5-8983-47e0-bf30-8f3e417cacd1",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 720000,
+    "payment_method": "bank",
+    "reference_no": "PAY-DUP-STU0005-2023",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.330442+00:00",
+    "admission_fee_details": "",
+    "fee_type": "",
+    "uniform_fee_details": "",
+    "updated_at": "2026-08-31T06:28:19.275067+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aafe"
+    },
+    "id": "59e5a1ef-9a70-4e53-a755-056cbd1577cc",
+    "student_id": "79934e90-7cca-4553-8a34-17a6739c685b",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 900000,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0087-2017",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.333659+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa8e"
+    },
+    "id": "2cf89da9-d46e-460e-bceb-179d16956705",
+    "student_id": "8b386562-071c-4d12-a2d5-3abdcb6a766b",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 987500,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0011-2025",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.272595+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa9b"
+    },
+    "id": "7b55b3e7-480e-44aa-a343-ec1966b37504",
+    "student_id": "8a3fd390-2b8c-418e-9976-241674a8c82d",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 1000000,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0009-2020",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.281199+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aa9e"
+    },
+    "id": "00e7e624-8a01-4a1f-bfe5-3f50e52dbde7",
+    "student_id": "42710f0c-f600-474a-acc7-cdec424840d7",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 855000,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0098-2023",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.282945+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaa5"
+    },
+    "id": "2e154619-5d39-4c51-b241-087e828e87ae",
+    "student_id": "247939a2-9f5c-4111-aeba-80bb78915355",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 1575000,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0018-2020",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.286500+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aacc"
+    },
+    "id": "d78a2c12-74c6-4069-97fc-3c8c2fdda1d9",
+    "student_id": "6be7b124-3f1d-4f56-9c8f-24ea629c3989",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 987500,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0107-2023",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.306909+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aae0"
+    },
+    "id": "e9e159bf-d1d6-4a1a-ba38-40a1de7b3f02",
+    "student_id": "167e4862-2ab0-461c-84dc-39e886242021",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 250000,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0042-2023",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.317097+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aae8"
+    },
+    "id": "de0349ef-627d-4fd0-8d45-f5c5780cf6a3",
+    "student_id": "249317a6-36c6-4946-b578-140625a28f3f",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 900000,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0013-2019",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.320987+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaea"
+    },
+    "id": "cf98258f-e9e2-4cc9-9de1-d9d71d1577f8",
+    "student_id": "df035179-36a6-4140-a6bf-3d5b6bf71db2",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 500000,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0027-2019",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.322006+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687aaee"
+    },
+    "id": "ae87b9d8-2bff-4b29-99db-c063ea422841",
+    "student_id": "842407ff-8ad8-4a9c-a871-824182bbfebf",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 500000,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0070-2020",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.324017+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69c4e4f2d72d6577b687ab07"
+    },
+    "id": "c2980898-7874-4c42-95ea-72e30ed9c9db",
+    "student_id": "5b3e6640-ae05-4932-9dab-18f31856e42c",
+    "fee_structure_id": "51155272-a25c-46b6-8554-81f5a81efc5a",
+    "amount": 987500,
+    "payment_method": "cash",
+    "reference_no": "PAY-DUP-STU0004-2024",
+    "received_by": "system-import",
+    "chain": "DUP",
+    "notes": "Imported from records",
+    "created_at": "2026-03-26T07:49:06.338693+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69ca278bb6ca7bf60abaa671"
+    },
+    "id": "0adae780-52fa-4e5a-b22d-e2e2f6cc87fe",
+    "student_id": "73dec443-240c-4364-8c32-d8d25106dc07",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 1000000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260330073435-8A39B2",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-30T07:34:35.703198+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69ca2922b6ca7bf60abaa687"
+    },
+    "id": "6627b652-1e87-4b33-9a13-4827b03f500c",
+    "student_id": "0c43510e-4052-4841-bec3-b36e99d94177",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 500000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260330074122-14A57A",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "",
+    "created_at": "2026-03-30T07:41:22.747117+00:00",
+    "updated_at": "2026-06-09T11:19:48.640762+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69ca4bedb6ca7bf60abaa69c"
+    },
+    "id": "29b1a9b1-9935-4a9d-95e5-00c52fd732f4",
+    "student_id": "167e4862-2ab0-461c-84dc-39e886242021",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 250000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260330100949-D14753",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-30T10:09:49.502933+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69ca4c0eb6ca7bf60abaa69d"
+    },
+    "id": "adc34f17-7b79-4b83-b027-6a01ad9ad4f4",
+    "student_id": "8008d50a-95a0-4cf5-bdcb-af061ecd7da4",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 250000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260330101022-5E0E65",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "",
+    "created_at": "2026-03-30T10:10:22.849567+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69ca4c3db6ca7bf60abaa69e"
+    },
+    "id": "0827cec5-437a-4b65-ab89-89bb56ac4e56",
+    "student_id": "82e9b991-521a-424b-8907-7ec3b85c738e",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 500000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260330101109-49FD1D",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-30T10:11:09.221731+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69ca4cbcb6ca7bf60abaa69f"
+    },
+    "id": "117cefd9-0f78-493a-9983-92c3524d6955",
+    "student_id": "cf6f7d6e-8440-4443-9fb8-44ecebc5915b",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 987500.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260330101316-731DD8",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-30T10:13:16.584852+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69ca507bb6ca7bf60abaa6ac"
+    },
+    "id": "3d44d9b1-a6b6-43a0-adad-deae7791312d",
+    "student_id": "4d6dbe92-2458-4e7a-9b69-54585a515222",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 988000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260330102915-23F9A8",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-30T10:29:15.414959+00:00",
+    "updated_at": "2026-03-31T06:51:09.712440+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb6e2cdc03951ad7dca350"
+    },
+    "id": "24f9633e-87f3-4a87-8d5c-7e52d0c83c73",
+    "student_id": "14040897-9a07-42c3-b63a-a60b2a58c8ce",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 985000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260331064812-12AE16",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "985000",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-31T06:48:12.453020+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb6f05dc03951ad7dca351"
+    },
+    "id": "c0292639-b5fc-4a6f-98a5-8b5f7081bb2f",
+    "student_id": "0ab9780e-e046-4134-ba8c-c5a544883428",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 1000000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260331065149-89E302",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-31T06:51:49.963270+00:00",
+    "updated_at": "2026-03-31T06:52:11.806901+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb6f42dc03951ad7dca353"
+    },
+    "id": "bd9687f2-2225-48f8-bce6-e1762d7005fe",
+    "student_id": "8119e4ee-30d6-4a3c-a3ab-54571524afdf",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 1000000.0,
+    "payment_method": "cash",
+    "reference_no": "PAY-20260331065250-6E13A5",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "",
+    "created_at": "2026-03-31T06:52:50.361612+00:00",
+    "receipt_updated_at": "2026-06-22T10:51:26.844253+00:00",
+    "receipt_updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69cb6f83dc03951ad7dca355"
+    },
+    "id": "8f4706d5-945f-484d-95a0-206e52a5130b",
+    "student_id": "dccbec5d-de20-44e0-9291-f73a8546e5d9",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 787500.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260331065355-5D3E29",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-31T06:53:55.128322+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb701fdc03951ad7dca357"
+    },
+    "id": "82d13237-d808-499c-bf3c-42afcc7f0d77",
+    "student_id": "a137a7ce-13bd-4ed9-98c0-0a776f8dfa3d",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 700000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260331065631-CDCDA9",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-31T06:56:31.427689+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb704bdc03951ad7dca358"
+    },
+    "id": "5c9a2e59-7d66-4d47-8e06-0701f673cb01",
+    "student_id": "7cde9123-698c-48bc-8687-8bcfcc9b8d61",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 270000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260331065715-74F90D",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-31T06:57:15.803565+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb7088dc03951ad7dca359"
+    },
+    "id": "948f91db-af6c-415e-bcf9-b5e7a802bc3b",
+    "student_id": "e838f841-c8c6-483e-9218-fcf3d38e9c7c",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 800000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260331065816-D1A245",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-31T06:58:16.025672+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb7107dc03951ad7dca35a"
+    },
+    "id": "c28a7c5a-06df-4798-9979-fed2fa8c2d2e",
+    "student_id": "02d930f9-cf8a-4a60-be15-9887f87d8c2b",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 1000000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260331070023-4B7867",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-31T07:00:23.656908+00:00",
+    "updated_at": "2026-03-31T07:00:34.420607+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb7186dc03951ad7dca35b"
+    },
+    "id": "066230f9-7241-441a-bab9-46fd56495f2e",
+    "student_id": "dca14542-dc74-45a7-97c9-a8d1a012a662",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 487000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260331070230-840C08",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "65000",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-31T07:02:30.819231+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb71a7dc03951ad7dca35d"
+    },
+    "id": "1071d4f9-0844-4493-ace7-bed4fea655c0",
+    "student_id": "dca14542-dc74-45a7-97c9-a8d1a012a662",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 500000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260331070303-7E8063",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-03-31T07:03:03.406426+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb72f4dc03951ad7dca35e"
+    },
+    "id": "acfb1e24-b5c3-4c99-a249-58dafdc5f6b1",
+    "student_id": "000cae95-c04b-4278-9651-833a2905c338",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 787500.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260331070836-59C54E",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-31T07:08:36.129683+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb732adc03951ad7dca35f"
+    },
+    "id": "b31ead22-b3be-4a38-86e7-79ab387f4b68",
+    "student_id": "df035179-36a6-4140-a6bf-3d5b6bf71db2",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 500000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260331070930-ABE07F",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "60000",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-31T07:09:30.917563+00:00",
+    "updated_at": "2026-03-31T07:09:48.527724+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb738edc03951ad7dca360"
+    },
+    "id": "52ec55d0-1705-4862-9d4e-7363a4fab11e",
+    "student_id": "b60f9dd7-c87a-4539-9d55-e1e987bee24d",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 700000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260331071110-43A056",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-31T07:11:10.865003+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb73b9dc03951ad7dca361"
+    },
+    "id": "fe74a888-c251-4078-a8f2-8540c082813f",
+    "student_id": "c9907db3-2d6a-421a-98db-6f0b1be23870",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 400000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260331071153-C97CC0",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-31T07:11:53.262165+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb744edc03951ad7dca363"
+    },
+    "id": "f7dd4461-685e-41ed-b1ce-38c7b3fa2ae6",
+    "student_id": "7e4c5b66-74b7-4bb9-a380-635aa3f88759",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 987500,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260331071422-BBDB08",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "100000",
+    "admission_fee_details": "",
+    "created_at": "2026-03-31T07:14:22.217868+00:00",
+    "updated_at": "2026-07-10T06:08:04.013030+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb763ea47bb941d41f95ed"
+    },
+    "id": "fa88e3d4-0ecb-4cef-b80f-467bd5e62759",
+    "student_id": "0f59c67c-9e4b-45e1-8523-50ef1e130e65",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 987500.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260331072238-0E50E8",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-31T07:22:38.359792+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb76a8d760eb6b5f391805"
+    },
+    "id": "390074ac-5035-47ef-8708-bbc5bb328036",
+    "student_id": "2a9259f1-bb52-4cc3-8789-1ffdeca3284b",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 900000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260331072424-6B88BA",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-31T07:24:24.087538+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb76ecd760eb6b5f391806"
+    },
+    "id": "53fe2a8e-1694-4781-9b63-77137400a52f",
+    "student_id": "f846dc05-ae94-4f01-acd7-f290ae753d2d",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 200000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260331072532-5DDDED",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-31T07:25:32.474513+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb7727d760eb6b5f391807"
+    },
+    "id": "4432b866-08f1-4144-81fe-064e886bd425",
+    "student_id": "972a2926-b83e-46f4-a6ee-085f20d65923",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 400000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260331072631-4FA43B",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-31T07:26:31.444046+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb774bd760eb6b5f391808"
+    },
+    "id": "d25638a6-aa97-4b39-9135-94c83aa0d9fd",
+    "student_id": "9f2e83ef-5408-4207-897e-3c5f6fc00743",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 987500.0,
+    "payment_method": "cash",
+    "reference_no": "PAY-20260331072707-3A2C33",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-31T07:27:07.253973+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb7780d760eb6b5f391809"
+    },
+    "id": "8eb5be07-16f2-49d7-975a-f69bed10a6d9",
+    "student_id": "0e626a1d-eedb-4134-b3c4-9d55bf7bc75a",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 665000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260331072800-A6002D",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-31T07:28:00.984340+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb77b2d760eb6b5f39180b"
+    },
+    "id": "0dcb7a3f-809e-40f6-8a13-e4f76d8e7e63",
+    "student_id": "9d03e17e-2317-47cc-aed0-bab4e333bd74",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 665000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260331072850-C233D1",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-31T07:28:50.278964+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb77d5d760eb6b5f39180c"
+    },
+    "id": "61824d3c-969a-4573-b365-55f103ea525f",
+    "student_id": "9d03e17e-2317-47cc-aed0-bab4e333bd74",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 15000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260331072925-ECCE5F",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-31T07:29:25.017336+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb780cd760eb6b5f39180d"
+    },
+    "id": "b106f3c6-c410-42b5-a1e8-77829c31fbf1",
+    "student_id": "1a7ffd58-f8b7-44d7-9f0f-90fb6028a19f",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 575000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260331073020-9928B8",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "100000",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-31T07:30:20.318522+00:00",
+    "updated_at": "2026-07-09T10:27:59.581983+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb785fd760eb6b5f39180e"
+    },
+    "id": "6a4562a2-429a-4c14-9a82-ea86885f184e",
+    "student_id": "ad0ef92a-5515-4ac4-b709-b2807dc5241e",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 987500.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260331073143-6EC43E",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-31T07:31:43.144356+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb7882d760eb6b5f391811"
+    },
+    "id": "eb1970ff-1aa0-4665-8996-54cddf837e27",
+    "student_id": "5070fc4d-aa9d-4c9c-b277-15cae1b47be3",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 987500.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260331073218-3F9EB1",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "0LD",
+    "created_at": "2026-03-31T07:32:18.953820+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb78d1d760eb6b5f391825"
+    },
+    "id": "57fa8e57-3036-4b00-82c3-56eed8b4be38",
+    "student_id": "47ef53b9-7c37-49de-b7c6-57a326c88306",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 987500.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260331073337-26AFCB",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "OLD",
+    "created_at": "2026-03-31T07:33:37.072864+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cb79b9d760eb6b5f39182b"
+    },
+    "id": "f0d0ea87-9b9b-4473-a2ff-0cecd3910ffb",
+    "student_id": "972a2926-b83e-46f4-a6ee-085f20d65923",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 300000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260331073729-5062E1",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "NO",
+    "admission_fee_details": "NEW",
+    "created_at": "2026-03-31T07:37:29.945560+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69ccac322d34d0ee0bc39fb1"
+    },
+    "id": "f68f3f04-967a-44f2-bea8-2aa29b242c03",
+    "student_id": "c04a7164-38bf-471e-89d1-8d38e1b98df9",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 575000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260401052506-1F0317",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "100000",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-01T05:25:06.594635+00:00",
+    "updated_at": "2026-07-09T10:14:56.233088+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69ccacd82d34d0ee0bc39fb2"
+    },
+    "id": "f60e680a-2bb2-476d-9be2-74ea166b153e",
+    "student_id": "f6502e7d-3834-4b71-829a-6b8bf9b6bb81",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 575000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260401052752-E3C339",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "100000",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-01T05:27:52.127670+00:00",
+    "updated_at": "2026-07-09T10:27:21.655509+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69ccaebd2d34d0ee0bc39fc7"
+    },
+    "id": "e0ebfa63-5c0c-44f5-8372-ef4ba5f22c68",
+    "student_id": "06bf8a21-3fe9-4db8-9a74-d4a69969e76b",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 875000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260401053557-5D4EE0",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "no",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-01T05:35:57.495243+00:00",
+    "updated_at": "2026-04-09T12:22:52.905377+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69ccb30d2d34d0ee0bc39fd5"
+    },
+    "id": "b58765c7-1938-499e-8f1b-e52fae8ff019",
+    "student_id": "65e5e502-0e2a-4989-a3ca-2371aa8f39ac",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 575000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260401055421-698EC0",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "100000",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-01T05:54:21.637056+00:00",
+    "updated_at": "2026-08-03T10:42:09.237598+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69ccb3302d34d0ee0bc39fd7"
+    },
+    "id": "a1d655a0-0262-4e63-828e-3e40b3ba7499",
+    "student_id": "35978084-c446-4809-b788-6b6e850122c6",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 575000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260401055456-E81013",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "100000",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-01T05:54:56.710232+00:00",
+    "updated_at": "2026-08-06T09:40:40.397352+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69ccb3532d34d0ee0bc39fda"
+    },
+    "id": "be38130c-00ce-4e33-9290-59057d7261a2",
+    "student_id": "8f3c34fa-0212-42a2-8af7-6cf77bd34cdf",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 575000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260401055531-A747E0",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "100000",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-01T05:55:31.192694+00:00",
+    "updated_at": "2026-08-06T09:40:10.511127+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69ccb3802d34d0ee0bc39fdb"
+    },
+    "id": "565dc331-af39-4664-936b-3375d0cde6bd",
+    "student_id": "da45a32d-8ba7-4599-ae67-f6fc114ad2f8",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 575000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260401055616-667C8D",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "100000",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-01T05:56:16.129393+00:00",
+    "updated_at": "2026-07-15T06:21:22.320449+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69ccb39f2d34d0ee0bc39fdd"
+    },
+    "id": "44aec0c6-ba27-4e85-ab2b-1689d1bf8195",
+    "student_id": "3ab07f1b-bb71-4248-b2fb-87374d1176e6",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 575000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260401055647-128C47",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "100000",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-01T05:56:47.576716+00:00",
+    "updated_at": "2026-07-15T06:20:14.565455+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69ccb3c92d34d0ee0bc39fde"
+    },
+    "id": "b2b2288a-fca0-48fa-9a1d-e213ec60f1be",
+    "student_id": "ebf7e8ed-2cdd-473c-8547-5426c013628b",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 575000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260401055729-91E679",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "100000",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-01T05:57:29.758256+00:00",
+    "updated_at": "2026-08-06T10:10:48.458240+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69ccb3f52d34d0ee0bc39fdf"
+    },
+    "id": "3850a595-833a-42ad-b187-ec62256c8a91",
+    "student_id": "1bfccad7-77c7-4ce4-845a-226f0aa9322c",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 575000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260401055813-EEDBB4",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "100000",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-01T05:58:13.885793+00:00",
+    "updated_at": "2026-07-15T06:24:27.346120+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69ccb4192d34d0ee0bc39fe1"
+    },
+    "id": "1f8f7463-a152-47b5-b4b4-c0c679a94ede",
+    "student_id": "ff67cb3e-f798-4234-a2a2-231e42659259",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 575000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260401055849-7F7E20",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "100000",
+    "admission_fee_details": "0ld",
+    "created_at": "2026-04-01T05:58:49.940224+00:00",
+    "updated_at": "2026-08-06T09:43:13.853312+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69ccb45b2d34d0ee0bc39fe2"
+    },
+    "id": "20980045-efe4-4b11-a471-4903f336eaa6",
+    "student_id": "66efb712-961a-4aa6-931a-bdcbb1f66393",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 245000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260401055955-B2A0AF",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "100000",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-01T05:59:55.753300+00:00",
+    "updated_at": "2026-08-06T09:45:03.521134+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69ccb47f2d34d0ee0bc39fe3"
+    },
+    "id": "ebd15aa2-59b1-49be-ae93-faba3b3fb375",
+    "student_id": "3445fc11-ea35-4ccd-a5d2-459f35a07c12",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 575000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260401060031-BABECD",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "100000",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-01T06:00:31.975901+00:00",
+    "updated_at": "2026-07-09T10:29:13.720794+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69ccb4b72d34d0ee0bc39fe4"
+    },
+    "id": "325004ef-3fc7-46f0-bcf9-b24d7987075e",
+    "student_id": "f026f69c-ed3d-40b4-add7-cee38ba783c0",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 575000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260401060127-A094E2",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "100000",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-01T06:01:27.939452+00:00",
+    "updated_at": "2026-08-06T09:33:16.732672+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69ccb5292d34d0ee0bc39fe5"
+    },
+    "id": "98e8f9eb-1674-4496-82a9-49eed285325f",
+    "student_id": "5c17727f-1ad8-4908-97cb-9fb3a0973d45",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 575000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260401060321-40E64A",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "100000",
+    "admission_fee_details": "",
+    "created_at": "2026-04-01T06:03:21.162959+00:00",
+    "updated_at": "2026-07-09T10:15:30.778147+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69ccb5512d34d0ee0bc39fe6"
+    },
+    "id": "4d4d8ccf-c534-41ea-ba35-610ffb81a1d5",
+    "student_id": "ed209479-2701-474c-9428-10f94e5183f7",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 575000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260401060401-4E99CF",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "100000",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-01T06:04:01.333204+00:00",
+    "updated_at": "2026-07-09T10:17:03.138252+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cdfe1145b44dc4128bedd0"
+    },
+    "id": "a689942d-5037-4cc2-83d3-89e3798c0893",
+    "student_id": "36c74797-2a3a-4aee-9de7-2742f2b40f49",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 700000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260402052641-692236",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "no",
+    "admission_fee_details": "",
+    "created_at": "2026-04-02T05:26:41.499085+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69cdffff45b44dc4128bedd1"
+    },
+    "id": "48ce4b57-a9a2-44fd-a50a-670b339d0798",
+    "student_id": "842407ff-8ad8-4a9c-a871-824182bbfebf",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 487500.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260402053455-B8875D",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "no",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-02T05:34:55.287730+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69ce002b45b44dc4128bedd2"
+    },
+    "id": "c91f0755-6d4b-4953-9c16-fea33aa6e35c",
+    "student_id": "d5834e1a-947d-4c9e-9200-8bc43abc149e",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 487500,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260402053539-FFD93C",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "no",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-02T05:35:39.145157+00:00",
+    "updated_at": "2026-04-02T05:36:14.967939+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69d60063cdf321b4fcf4d965"
+    },
+    "id": "d4d6ab43-1439-4cd8-be7d-3884a223d1cb",
+    "student_id": "74b67da7-f2d9-484e-993f-97c8f4fda258",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 1975000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260408071443-87ED14",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "no",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-08T07:14:43.824099+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69d600a4cdf321b4fcf4d966"
+    },
+    "id": "59779367-0896-4a44-b900-35a4c82c10ae",
+    "student_id": "e5c0e201-8e7f-44fa-a818-66c2d6e3d5e6",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 300000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260408071548-C46ED2",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "no",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-08T07:15:48.182024+00:00",
+    "receipt_updated_at": "2026-06-22T07:58:08.933798+00:00",
+    "receipt_updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69d60e0bcdf321b4fcf4d967"
+    },
+    "id": "e3c8956c-f5bd-4300-97f5-c4d4336811de",
+    "student_id": "8c0322a9-4280-4a52-8d9a-6a55cc2c5a7d",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 875000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260408081259-DCDD67",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "no",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-08T08:12:59.926510+00:00",
+    "updated_at": "2026-04-09T12:21:17.986431+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69d61078cdf321b4fcf4d969"
+    },
+    "id": "a7f3f60d-8074-4e68-9ae3-82dcdcaef7c4",
+    "student_id": "68ad5d73-241d-494e-bbba-c7db18025ce9",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 720000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260408082320-1A83CF",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "no",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-08T08:23:20.803594+00:00",
+    "updated_at": "2026-08-31T06:29:42.130211+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69d61c34cdf321b4fcf4d978"
+    },
+    "id": "5fc11a04-1d69-4006-82de-ef86b6104490",
+    "student_id": "8b386562-071c-4d12-a2d5-3abdcb6a766b",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 980000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260408091324-935068",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "no",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-08T09:13:24.005062+00:00",
+    "receipt_updated_at": "2026-06-22T08:06:55.543773+00:00",
+    "receipt_updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "69d6272dcdf321b4fcf4d979"
+    },
+    "id": "62bdb853-8e94-4bab-a70c-7a3de10ecd67",
+    "student_id": "4c344554-e6c1-4658-89be-626f3439041d",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 700000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260408100013-4B18AB",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "no",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-08T10:00:13.887216+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69d6810979fd715f34cd12a5"
+    },
+    "id": "049d5a2a-8ad5-475c-8223-064d0b4e2b0e",
+    "student_id": "5ae185fc-30f2-4cdb-9b6c-6028d00edbf5",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 788000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260408162337-4B58F1",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "OLD STUDENT",
+    "created_at": "2026-04-08T16:23:37.279482+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69ddd8d379fd715f34cd1649"
+    },
+    "id": "c3790bf3-2cb3-401d-bc09-15b8c540238b",
+    "student_id": "c9907db3-2d6a-421a-98db-6f0b1be23870",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 500000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260414060403-336BA8",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "no",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-14T06:04:03.784455+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69e721b9429fe649a460e5f0"
+    },
+    "id": "79bb6fee-d19d-4e04-81dc-0dcc2414cd36",
+    "student_id": "a1dd87f0-2184-4507-9265-e0de9aa00e6d",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 1000000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260421070529-D2F69E",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "no",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-21T07:05:29.040910+00:00",
+    "updated_at": "2026-04-21T07:05:38.544210+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69e72f8b429fe649a460e5f2"
+    },
+    "id": "efda8acc-b8ec-4652-948b-6f5fab6a4104",
+    "student_id": "4605a388-8938-44c2-aed4-03c3df5e2881",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 650000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260421080427-DB29E0",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "65000",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-21T08:04:27.728462+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69ef10ee510cff236717c0db"
+    },
+    "id": "a567e3ff-9173-448c-9159-aa158cf823ab",
+    "student_id": "e2319dce-fd8e-4e78-9680-149126f82009",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 990000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260427073158-39AE5C",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "no",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-27T07:31:58.261693+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69f2f8380b7c39f6e0707e32"
+    },
+    "id": "cbf799bc-3bfb-48eb-a7db-020b6d46a12b",
+    "student_id": "e1281d42-7bad-44e5-88c1-f758635a2465",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 320000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260430063536-F8CBA5",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "no",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-30T06:35:36.800813+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69f2f8810b7c39f6e0707e33"
+    },
+    "id": "283d670c-603e-439f-a37a-5bb722aa1d9d",
+    "student_id": "972a2926-b83e-46f4-a6ee-085f20d65923",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 287500.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260430063649-C98FE7",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "no",
+    "admission_fee_details": "old",
+    "created_at": "2026-04-30T06:36:49.629084+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69f99b76b92ca66e4688b092"
+    },
+    "id": "36e35368-a11f-4857-a76b-5c566ae73bef",
+    "student_id": "7cde9123-698c-48bc-8687-8bcfcc9b8d61",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 300000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260505072542-16B1D6",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "no",
+    "admission_fee_details": "old",
+    "created_at": "2026-05-05T07:25:42.020241+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69f99baeb92ca66e4688b093"
+    },
+    "id": "c0d02646-51de-43c6-a506-0767fe22eccc",
+    "student_id": "cc406ed6-adf7-4440-bbbc-cb9c886e32dc",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 287500,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260505072638-4F8881",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "100000",
+    "admission_fee_details": "old",
+    "created_at": "2026-05-05T07:26:38.947853+00:00",
+    "updated_at": "2026-05-05T07:27:02.996167+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "69fc3622cc88937a95f141fd"
+    },
+    "id": "f3900a64-808f-4104-bef8-8e8b023c11bb",
+    "student_id": "e5c0e201-8e7f-44fa-a818-66c2d6e3d5e6",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 670000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260507065010-FE136E",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "no",
+    "admission_fee_details": "old",
+    "created_at": "2026-05-07T06:50:10.839998+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a27cb6beff1a6d042bfee6b"
+    },
+    "id": "e1e4c627-74bb-4ad1-bfdf-fd64bdfc3ccd",
+    "student_id": "2a9259f1-bb52-4cc3-8789-1ffdeca3284b",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 900000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260609081435-651A89",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-09T08:14:35.779951+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a27f609eff1a6d042bfeed4"
+    },
+    "id": "4ee11b08-0655-4c55-b2a7-40fd421f6f8b",
+    "student_id": "36f1696b-8222-42c4-8af2-0044077289f6",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 300000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260609111625-718DF1",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-09T11:16:25.896211+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a27f652eff1a6d042bfeed5"
+    },
+    "id": "5be3ca96-8084-4fb1-b983-d12d595873f8",
+    "student_id": "e004473b-0222-47bb-9e99-fca02e64c261",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 300000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260609111738-5975DC",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-09T11:17:38.491418+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a27f694eff1a6d042bfeed6"
+    },
+    "id": "0c9ee06f-aac9-48c2-8fbf-b4be08846e9e",
+    "student_id": "82e9b991-521a-424b-8907-7ec3b85c738e",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 500000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260609111844-A467B4",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-09T11:18:44.395761+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a27f6b0eff1a6d042bfeed7"
+    },
+    "id": "308aec8a-0276-46c3-b297-5ad66066ed87",
+    "student_id": "0c43510e-4052-4841-bec3-b36e99d94177",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 500000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260609111912-88F39F",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-09T11:19:12.304325+00:00",
+    "receipt_updated_at": "2026-06-15T09:25:09.018618+00:00",
+    "receipt_updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a27f702eff1a6d042bfeed8"
+    },
+    "id": "bca09672-6980-41bf-9d82-be92a4d4bbea",
+    "student_id": "f846dc05-ae94-4f01-acd7-f290ae753d2d",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 200000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260609112034-767B7E",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-09T11:20:34.749485+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a27f734eff1a6d042bfeed9"
+    },
+    "id": "b9871d6a-6ee1-42b0-98e2-595d37beb32b",
+    "student_id": "7cde9123-698c-48bc-8687-8bcfcc9b8d61",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260609112124-D44106",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-09T11:21:24.278814+00:00",
+    "receipt_updated_at": "2026-06-15T09:26:15.500319+00:00",
+    "receipt_updated_by": null
+  },
+  {
+    "_id": {
+      "$oid": "6a27f75beff1a6d042bfeeda"
+    },
+    "id": "be4c5185-8946-4dd4-8c37-27887591f4fe",
+    "student_id": "05ed9329-4313-4d1b-b52b-b2f5b129f045",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 287000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260609112203-BC9CC4",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-09T11:22:03.828223+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a27f7abeff1a6d042bfeedb"
+    },
+    "id": "662b4d99-f266-436c-b9ca-e07a715f6970",
+    "student_id": "3330d034-5a24-41a5-a00c-3a5a9de98428",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 500000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260609112323-160600",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-09T11:23:23.019181+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a27f7d4eff1a6d042bfeedc"
+    },
+    "id": "0e85877c-4f84-43d0-b66c-4ddcb60548e6",
+    "student_id": "8008d50a-95a0-4cf5-bdcb-af061ecd7da4",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 500000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260609112404-3AE649",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-09T11:24:04.913241+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a27f7f3eff1a6d042bfeedd"
+    },
+    "id": "59a4f988-0951-4d40-8738-9f87ecabc570",
+    "student_id": "167e4862-2ab0-461c-84dc-39e886242021",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 500000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260609112435-61A5DE",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-09T11:24:35.948376+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a27f84beff1a6d042bfeede"
+    },
+    "id": "ae43b8f1-7bac-4156-9117-dd2192432276",
+    "student_id": "5135fc75-610d-4ce4-a51c-1a08eb31f002",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 988000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260609112603-3CC59E",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-09T11:26:03.858168+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a27f8b6eff1a6d042bfeedf"
+    },
+    "id": "4072313a-8489-4f58-a235-da9ffdb93f00",
+    "student_id": "bc80e1e5-55e3-4bf7-882d-5dbfc89bbfa2",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 460000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260609112750-503221",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-09T11:27:50.910259+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a27f8cdeff1a6d042bfeee0"
+    },
+    "id": "234e3f63-92fc-4955-85f5-df896b34242f",
+    "student_id": "bc80e1e5-55e3-4bf7-882d-5dbfc89bbfa2",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 300000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260609112813-162868",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-09T11:28:13.442211+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a27f929eff1a6d042bfeee1"
+    },
+    "id": "da9e0498-f160-411c-9de6-d1ffa005e829",
+    "student_id": "e1281d42-7bad-44e5-88c1-f758635a2465",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 400000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260609112945-F592F0",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-09T11:29:45.905570+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a27f93deff1a6d042bfeee2"
+    },
+    "id": "f4908528-cb5c-4591-adc7-a348af065ef8",
+    "student_id": "e1281d42-7bad-44e5-88c1-f758635a2465",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 200000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260609113005-3AEEE7",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-09T11:30:05.845001+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a27f9f6eff1a6d042bfeee3"
+    },
+    "id": "c7f9653f-ffb6-4b82-8986-0ce438b564fb",
+    "student_id": "0e626a1d-eedb-4134-b3c4-9d55bf7bc75a",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 500000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260609113310-344D10",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-09T11:33:10.512055+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a27fa37eff1a6d042bfeee4"
+    },
+    "id": "90c8bc39-3654-4082-ad6f-a7759018ec25",
+    "student_id": "9d03e17e-2317-47cc-aed0-bab4e333bd74",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 500000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260609113415-EB6701",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-09T11:34:15.328015+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a2918f4a80c35e202c6179a"
+    },
+    "id": "0b4b1066-cef2-4e3b-a8e9-890ee2877b29",
+    "student_id": "23b71262-91e7-4e62-b75b-74313a205f77",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 1475000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260610075740-30C488",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-10T07:57:40.620270+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a2fa136a80c35e202c61b8c"
+    },
+    "id": "bd630563-a679-43da-ab1e-1bac7d6eb3f6",
+    "student_id": "8b386562-071c-4d12-a2d5-3abdcb6a766b",
+    "fee_structure_id": null,
+    "fee_type": "full_day",
+    "amount": 7500.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260615065238-47FD30",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-06-15T06:52:38.391154+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a4e2780cfa8a33af24b085b"
+    },
+    "id": "2f11088d-25b7-4110-83c0-c47df4e450f4",
+    "student_id": "5ae185fc-30f2-4cdb-9b6c-6028d00edbf5",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 787000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260708103336-BC5D06",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-08T10:33:36.887707+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a4e28d8cfa8a33af24b085c"
+    },
+    "id": "754c523a-8fe6-436c-9e70-b6b4817f0915",
+    "student_id": "05bbee69-eea5-485c-9a36-1da6a1eff86e",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 787000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260708103920-17FFCD",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-08T10:39:20.266690+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a4f7506d8774680d5d8e10c"
+    },
+    "id": "aa692dc1-9a27-4c06-972d-9ebfd1bedd6f",
+    "student_id": "85349398-0860-4df0-81a2-7fe5205652eb",
+    "fee_structure_id": null,
+    "fee_type": "half_day",
+    "amount": 575000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260709101638-4696F0",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-09T10:16:38.070114+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a4f756e7b4e2772cd5f80ea"
+    },
+    "id": "cb090277-dfc9-4970-b09c-ed5a00940d10",
+    "student_id": "c04a7164-38bf-471e-89d1-8d38e1b98df9",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260709101822-E80AE1",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-09T10:18:22.737999+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a4f758b7b4e2772cd5f80eb"
+    },
+    "id": "743acaef-fdf4-4f6b-9e9d-0507555b5d91",
+    "student_id": "972a2926-b83e-46f4-a6ee-085f20d65923",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 400000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260709101851-2F1CA1",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-09T10:18:51.188760+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a4f76407b4e2772cd5f80ec"
+    },
+    "id": "a7c16424-d8a0-4594-8e19-efd406536a7b",
+    "student_id": "0f59c67c-9e4b-45e1-8523-50ef1e130e65",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 987500.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260709102152-43CA70",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-09T10:21:52.497113+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a4f76e0d8774680d5d8e10d"
+    },
+    "id": "d84077e3-b1ac-475d-a21b-046b20bbaed5",
+    "student_id": "501a1297-4c4b-4e27-a093-050d770d98fb",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 300000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260709102432-4DA39D",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-09T10:24:32.497745+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a4f76f6d8774680d5d8e10e"
+    },
+    "id": "0f1ce02c-a44c-4fe1-ae73-07764eacf4e2",
+    "student_id": "3da9a244-38d7-419e-8ae0-8b8543ecc538",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 600000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260709102454-560533",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-09T10:24:54.572080+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a4f77997b4e2772cd5f80ed"
+    },
+    "id": "03921d79-82a9-4ff7-9958-84a28f1c5c00",
+    "student_id": "f6502e7d-3834-4b71-829a-6b8bf9b6bb81",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260709102737-E3682F",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-09T10:27:37.296939+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a4f77c67b4e2772cd5f80ee"
+    },
+    "id": "15fb89b1-3879-47ac-9a46-ba467b779316",
+    "student_id": "1a7ffd58-f8b7-44d7-9f0f-90fb6028a19f",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260709102822-A156E8",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-09T10:28:22.506073+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a4f77e9d8774680d5d8e10f"
+    },
+    "id": "ed9d58ba-ed41-4992-ac1a-51fa422602c4",
+    "student_id": "3445fc11-ea35-4ccd-a5d2-459f35a07c12",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260709102857-B06F39",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-09T10:28:57.773965+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a4f7819d8774680d5d8e110"
+    },
+    "id": "2792a07e-2141-4a2a-88d7-3aa913db6f4f",
+    "student_id": "85349398-0860-4df0-81a2-7fe5205652eb",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260709102945-F0EC2A",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-09T10:29:45.116943+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a4f783fd8774680d5d8e111"
+    },
+    "id": "813079ea-a4eb-46ea-ad8b-17289249c622",
+    "student_id": "5c17727f-1ad8-4908-97cb-9fb3a0973d45",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260709103023-51E256",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-09T10:30:23.288743+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a4f7941d8774680d5d8e113"
+    },
+    "id": "2333e03d-df4e-4d7d-9d22-94293dac11b1",
+    "student_id": "8c0322a9-4280-4a52-8d9a-6a55cc2c5a7d",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 700000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260709103441-2D6401",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-09T10:34:41.205846+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a4f79ed7b4e2772cd5f80f2"
+    },
+    "id": "79298571-16be-4160-8d9e-1852de5c9cda",
+    "student_id": "06bf8a21-3fe9-4db8-9a74-d4a69969e76b",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 700000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260709103733-ADE5E0",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-09T10:37:33.624364+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a4f7a09d8774680d5d8e114"
+    },
+    "id": "0c2f3c4a-b61a-4fc8-ae55-c87bfb9c82c7",
+    "student_id": "268b66c4-0e51-4f2f-995c-c293ae54526f",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 700000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260709103801-6B63CA",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-09T10:38:01.634281+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a509518816e51677bfcef09"
+    },
+    "id": "5da754ac-0494-4cd3-a286-27a323e9e712",
+    "student_id": "7357ab1d-ff0c-4c02-8713-c858bedd29c5",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 787500.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260710064544-90723C",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-10T06:45:44.862695+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a51ed43781284d3296c9f0c"
+    },
+    "id": "27fb6f3e-3ec4-489c-aa83-3a13ec3826f1",
+    "student_id": "e1281d42-7bad-44e5-88c1-f758635a2465",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260711071411-9AC01B",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-11T07:14:11.503064+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a55cb7d781284d3296c9fc0"
+    },
+    "id": "24f9d3f8-6993-40ac-9a3d-e49b4da990b3",
+    "student_id": "7e4c5b66-74b7-4bb9-a380-635aa3f88759",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 987500.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260714053909-C46D7A",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-14T05:39:09.923851+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a55cd28781284d3296c9fc1"
+    },
+    "id": "532f07ce-69df-498f-9daf-e58466de3fe2",
+    "student_id": "45973005-d63e-4975-8f64-d2e545484be2",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 787500.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260714054616-2F6B97",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-14T05:46:16.679115+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a5726b15ede05d98cdd1c7c"
+    },
+    "id": "a751a316-ac1b-4d69-8e8e-4a1fd70f3ccb",
+    "student_id": "3ab07f1b-bb71-4248-b2fb-87374d1176e6",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260715062033-E097C9",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-15T06:20:33.786911+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a5726f45ede05d98cdd1c7d"
+    },
+    "id": "b7f65af7-cd26-41a8-878e-4bb789383eba",
+    "student_id": "da45a32d-8ba7-4599-ae67-f6fc114ad2f8",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260715062140-64E5CD",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-15T06:21:40.423798+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a57273f781284d3296ca1e7"
+    },
+    "id": "5ae40886-3326-4c88-8335-28e9c4c45f8d",
+    "student_id": "b40ed084-fbb7-4919-a6d1-b38f946b7ee3",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 575000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260715062255-4129E4",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-15T06:22:55.901271+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a572759781284d3296ca1e8"
+    },
+    "id": "e7ff7681-fc34-4a55-bbfb-a875bd258aa3",
+    "student_id": "b40ed084-fbb7-4919-a6d1-b38f946b7ee3",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260715062321-AE3724",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-15T06:23:21.934890+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a5727ac781284d3296ca1e9"
+    },
+    "id": "7123f353-e11a-41df-b0bb-911f41df9903",
+    "student_id": "1bfccad7-77c7-4ce4-845a-226f0aa9322c",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260715062444-9BF9AD",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-15T06:24:44.931438+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a574c61781284d3296ca1fe"
+    },
+    "id": "d37a314c-117b-4f25-bcd5-0c78944e4dc5",
+    "student_id": "bc80e1e5-55e3-4bf7-882d-5dbfc89bbfa2",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 160000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260715090121-A4B2A1",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-15T09:01:21.870293+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a62faff85d5f0b9785bc97b"
+    },
+    "id": "32f4961f-0ca6-4856-bda3-9465022f7bab",
+    "student_id": "249317a6-36c6-4946-b578-140625a28f3f",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 1075000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260724054119-10010A",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-24T05:41:19.805828+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a68446f53fe0f74bbd15375"
+    },
+    "id": "f9e5a79b-0492-4be2-b53f-6a97f82beab5",
+    "student_id": "000cae95-c04b-4278-9651-833a2905c338",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 787500.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260728055559-CEF517",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-28T05:55:59.042431+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a687ab453fe0f74bbd15458"
+    },
+    "id": "ff806244-ba37-4c78-8207-f1035416f383",
+    "student_id": "842407ff-8ad8-4a9c-a871-824182bbfebf",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 500000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260728094732-300496",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-28T09:47:32.628010+00:00",
+    "updated_at": "2026-07-28T09:48:03.094347+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a687b2f53fe0f74bbd15459"
+    },
+    "id": "886fcb92-a31a-4683-80fa-6fac253dfa8c",
+    "student_id": "d5834e1a-947d-4c9e-9200-8bc43abc149e",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 500000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260728094935-2827B2",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-28T09:49:35.476818+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a6ae4d88582ff1028ba1861"
+    },
+    "id": "e6303d71-4388-4c5e-8052-504c2af71062",
+    "student_id": "df035179-36a6-4140-a6bf-3d5b6bf71db2",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 475000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260730054456-713C00",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-30T05:44:56.269898+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a6ae9572e11fc240d807b0b"
+    },
+    "id": "db7f71c7-7c0f-41a8-9d3e-2c6b4a53eed8",
+    "student_id": "47ef53b9-7c37-49de-b7c6-57a326c88306",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 987500.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260730060407-083C59",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-30T06:04:07.385654+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a6aeb5b2e11fc240d807b0c"
+    },
+    "id": "897290ce-9d4c-4e16-bd85-cfc56f714b33",
+    "student_id": "df035179-36a6-4140-a6bf-3d5b6bf71db2",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 500000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260730061243-787748",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-30T06:12:43.548071+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a6af2178582ff1028ba18e9"
+    },
+    "id": "71bf9a94-d0c3-499e-b73a-21ee26ce2f12",
+    "student_id": "5070fc4d-aa9d-4c9c-b277-15cae1b47be3",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 550000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260730064127-9AB4B1",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-30T06:41:27.246656+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a6af4078582ff1028ba18ea"
+    },
+    "id": "e830f596-e081-4055-a0b6-69dd452bfe52",
+    "student_id": "64dc403b-1a5d-42b6-85b5-2bea2f377c2d",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 200000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260730064943-F21ADB",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-30T06:49:43.238644+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a6af41f8582ff1028ba18eb"
+    },
+    "id": "e89c2980-34c5-4d80-a978-a9bba6f76a9d",
+    "student_id": "6be7b124-3f1d-4f56-9c8f-24ea629c3989",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 200000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260730065007-908416",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-30T06:50:07.399135+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a6af4958582ff1028ba18ec"
+    },
+    "id": "f62206d5-d13f-4676-8d84-c167dc97f349",
+    "student_id": "5cd252ac-89f4-47e5-b033-22f3d2a658de",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 210000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260730065205-A41D1A",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-30T06:52:05.082473+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a6af4ef979ffea31875e974"
+    },
+    "id": "cba0d0cf-72ab-4c7f-b9b4-b5e4c3cd12f8",
+    "student_id": "5cd252ac-89f4-47e5-b033-22f3d2a658de",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 810000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260730065335-E425F2",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-30T06:53:35.273480+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a6af5458582ff1028ba18ed"
+    },
+    "id": "110786f6-66bf-4d27-a61f-1369b327d83b",
+    "student_id": "5cd252ac-89f4-47e5-b033-22f3d2a658de",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 905000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260730065205-A41D1A",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-30T06:55:01.804616+00:00",
+    "updated_at": "2026-07-30T07:05:20.668570+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a6b286cfdbb615ebffe7a91"
+    },
+    "id": "374f1155-42ab-4ce6-9a0e-fd6a1d1a3f1a",
+    "student_id": "f846dc05-ae94-4f01-acd7-f290ae753d2d",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 900000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260730103316-B4E6C5",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-30T10:33:16.884420+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a6b28b66b59fd9b32afa52b"
+    },
+    "id": "8983eb11-d1a8-4244-a239-ec687ae36cd8",
+    "student_id": "4c344554-e6c1-4658-89be-626f3439041d",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 200000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260730103430-8D3AB2",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-30T10:34:30.178980+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a6b2cc06b59fd9b32afa52e"
+    },
+    "id": "3f6cf90a-bd1a-44ad-9a00-c3c8dde5d9e4",
+    "student_id": "c94f2ef7-44d6-425c-9b5a-d8bd1049892a",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 250000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260730105144-C95717",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-30T10:51:44.219307+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a6b2e956b59fd9b32afa5af"
+    },
+    "id": "10ebd859-b4ac-4a1e-b8c5-21a24b280e96",
+    "student_id": "99682254-487c-4a2f-9ebb-3094dddaedd1",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 987500.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260730105933-552013",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-30T10:59:33.492760+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a6c3971bb274fcbe10de146"
+    },
+    "id": "34275bd3-fdb8-4df9-9527-aca657c06b95",
+    "student_id": "ee29c2f4-913c-4ea2-9ff4-d730af8142fc",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 770000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260731055809-AF53C3",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-31T05:58:09.769880+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a6c3a19bb274fcbe10de147"
+    },
+    "id": "6624ae72-7c23-4585-aa1e-06da359ebd0c",
+    "student_id": "68ad5d73-241d-494e-bbba-c7db18025ce9",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 300000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260731060057-6A10EB",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-31T06:00:57.481728+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a6c4988bb274fcbe10de148"
+    },
+    "id": "509a5538-2d8a-4d17-990a-95774d4ca801",
+    "student_id": "9766e3de-2952-432d-ad85-60dff5dfa9b3",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 500000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260731070648-AF961A",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-31T07:06:48.179948+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a6c729d11ed3b2fe1d474e3"
+    },
+    "id": "a2c18fd9-8434-4395-9965-b48c3d7484da",
+    "student_id": "dca14542-dc74-45a7-97c9-a8d1a012a662",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 250000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260731100205-FFDD32",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-07-31T10:02:05.499165+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a6d9c83a2cc7fb084ff0f39"
+    },
+    "id": "e4b190b0-cc90-4830-b6b7-3d0e8c487f91",
+    "student_id": "9766e3de-2952-432d-ad85-60dff5dfa9b3",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 300000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260801071307-7CF3AD",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-01T07:13:07.199960+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a7055b86fe2f44146ec4b21"
+    },
+    "id": "d4bb77f9-e4e9-4da3-b874-97e0af95be05",
+    "student_id": "9f2e83ef-5408-4207-897e-3c5f6fc00743",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 987500.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260803084752-7D97A4",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-03T08:47:52.904171+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a7070d66fe2f44146ec4ba6"
+    },
+    "id": "5a4a42cf-7ad4-4740-b610-950ebaea4410",
+    "student_id": "65e5e502-0e2a-4989-a3ca-2371aa8f39ac",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260803104334-6F188B",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-03T10:43:34.649637+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a71738c8d97967eba375506"
+    },
+    "id": "ef24320a-78b4-4ae5-bc09-8917064459a9",
+    "student_id": "42710f0c-f600-474a-acc7-cdec424840d7",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 720000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260804050724-7E2E47",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-04T05:07:24.962022+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a71760cde32663ad421bca6"
+    },
+    "id": "64174c5e-7a93-4514-a328-a16316cf2d7b",
+    "student_id": "e2319dce-fd8e-4e78-9680-149126f82009",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 500000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260804051804-8FA915",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-04T05:18:04.570079+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a717facdcbe52f227caf215"
+    },
+    "id": "dada6845-c696-4ff8-92c5-6faf910d0eac",
+    "student_id": "972a2926-b83e-46f4-a6ee-085f20d65923",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 300000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260804055908-94633A",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-04T05:59:08.844484+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a71a467a11b69568c360d00"
+    },
+    "id": "ec234db3-5e23-4722-b3c9-fcc79a0ee3ba",
+    "student_id": "4605a388-8938-44c2-aed4-03c3df5e2881",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 675000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260804083551-24F25C",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-04T08:35:51.461310+00:00",
+    "updated_at": "2026-08-04T08:36:19.298610+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a71ad1d36c47f2671a96b17"
+    },
+    "id": "a496007c-43a5-4218-806a-25e26cd2923b",
+    "student_id": "0ab9780e-e046-4134-ba8c-c5a544883428",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 975000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260804091301-D54E8A",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-04T09:13:01.225544+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a71ad3836c47f2671a96b18"
+    },
+    "id": "6c2a1479-00e3-46f4-85ed-9663c3b7e3c1",
+    "student_id": "8119e4ee-30d6-4a3c-a3ab-54571524afdf",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 975000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260804091328-268B34",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-04T09:13:28.435545+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a71b79436c47f2671a96b1a"
+    },
+    "id": "54665af4-f2d8-4048-b00e-4014d5dd28b9",
+    "student_id": "dccbec5d-de20-44e0-9291-f73a8546e5d9",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 787500.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260804095740-206B07",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-04T09:57:40.693029+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a72cb9c664242b86bfdb964"
+    },
+    "id": "2750ba65-235c-4da5-97b4-c243f1a9ad29",
+    "student_id": "cc406ed6-adf7-4440-bbbc-cb9c886e32dc",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 400000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260805053524-0BF128",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-05T05:35:24.556866+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a72cbe5664242b86bfdb965"
+    },
+    "id": "28f20a06-76c7-4473-aff3-464615ca56d2",
+    "student_id": "b3d772f2-b3b3-4ada-b318-7b6e2c9f09d0",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 355000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260805053637-6FE382",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-05T05:36:37.444976+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a72cc1e664242b86bfdb966"
+    },
+    "id": "ff367476-79c2-4fbe-bd85-a9ee0e005457",
+    "student_id": "02d930f9-cf8a-4a60-be15-9887f87d8c2b",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 900000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260805053734-B01F3E",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-05T05:37:34.292248+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a72cc62664242b86bfdb967"
+    },
+    "id": "1e5b9267-6ee9-4b8f-b9c2-d549f72d7643",
+    "student_id": "721cc2ef-2d11-4312-a19f-c896dfd2e313",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 600000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260805053842-A19395",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-05T05:38:42.574049+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a72cc88664242b86bfdb968"
+    },
+    "id": "c8eea0a5-0668-4865-b1f4-56e2260a0835",
+    "student_id": "c9907db3-2d6a-421a-98db-6f0b1be23870",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 500000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260805053920-FFE3C7",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-05T05:39:20.926000+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a72cd7f664242b86bfdb969"
+    },
+    "id": "1ec6e12f-b559-41a5-9ac9-28e604f05ae5",
+    "student_id": "b60f9dd7-c87a-4539-9d55-e1e987bee24d",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 355000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260805054327-76283B",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-05T05:43:27.426394+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a72e04633eaed380ea30b13"
+    },
+    "id": "b1f007b2-4b88-4684-b0d5-fac00128df04",
+    "student_id": "8008d50a-95a0-4cf5-bdcb-af061ecd7da4",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 500000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260805070334-D35EE4",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-05T07:03:34.646987+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a72e06833eaed380ea30b14"
+    },
+    "id": "36c7c312-c59f-4837-830e-a73d89b22c7b",
+    "student_id": "167e4862-2ab0-461c-84dc-39e886242021",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 500000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260805070408-037987",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-05T07:04:08.350729+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a72eb30d403c2669e5d6b97"
+    },
+    "id": "bbe7c9e3-42b0-4e9b-a95a-589fc89f7dcd",
+    "student_id": "a137a7ce-13bd-4ed9-98c0-0a776f8dfa3d",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 875000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260805075008-FD6E81",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-05T07:50:08.845926+00:00",
+    "updated_at": "2026-08-05T07:50:24.397409+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a741a307c4314e5ba361271"
+    },
+    "id": "e6ca3762-8094-4237-88fc-0432a3a9e4e9",
+    "student_id": "bd2ca508-4919-4337-8bf9-0f72d57fac49",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 440000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806052256-A4EC2F",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T05:22:56.842102+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a741acf7c4314e5ba361272"
+    },
+    "id": "616e7f88-69d2-410f-9aaf-9ce1f686a773",
+    "student_id": "0f94e953-6308-4c33-80e5-93b072de951d",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 495000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806052535-576E44",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T05:25:35.944899+00:00",
+    "updated_at": "2026-08-06T05:26:16.986456+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a741b207c4314e5ba361273"
+    },
+    "id": "d9a049e4-5b13-47b2-9438-b1cd7590532d",
+    "student_id": "82c86989-52dd-4598-8f41-ed8469592a60",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 250000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806052656-A8967A",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T05:26:56.946225+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a7437a60de2932398837336"
+    },
+    "id": "cf17ef30-eb83-49c6-b489-cb99850b6930",
+    "student_id": "2d51cef4-2f0d-4c06-a1a2-cc374bfe1d4c",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 987500.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806072838-AF447C",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T07:28:38.646319+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a7452630de293239883736e"
+    },
+    "id": "57bced3a-91f7-41ac-b017-27238fd059a4",
+    "student_id": "85349398-0860-4df0-81a2-7fe5205652eb",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 245000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806092243-F5B7CA",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T09:22:43.185957+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a74542d0de293239883736f"
+    },
+    "id": "d6b2158f-4842-4eb4-8ff7-ef51d741cb1f",
+    "student_id": "1a7ffd58-f8b7-44d7-9f0f-90fb6028a19f",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 245000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806093021-D558B8",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T09:30:21.961209+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a7454990de2932398837370"
+    },
+    "id": "e62c68d7-87aa-41c8-8ccb-9dbbb67c2702",
+    "student_id": "f6502e7d-3834-4b71-829a-6b8bf9b6bb81",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 245000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806093209-B433CF",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T09:32:09.106921+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a7454bb0de2932398837371"
+    },
+    "id": "21f56ce2-034d-479c-a07f-62a82b417f34",
+    "student_id": "65e5e502-0e2a-4989-a3ca-2371aa8f39ac",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 245000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806093243-D38D3A",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T09:32:43.630143+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a7455000de2932398837372"
+    },
+    "id": "1c22d602-03b6-4636-a270-d6e0238ce4e9",
+    "student_id": "f026f69c-ed3d-40b4-add7-cee38ba783c0",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806093352-8B6697",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T09:33:52.150968+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a7455000de2932398837373"
+    },
+    "id": "151b6dde-b7db-415a-b54e-7766d07b08cb",
+    "student_id": "f026f69c-ed3d-40b4-add7-cee38ba783c0",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 245000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806093352-7D32CE",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T09:33:52.879747+00:00",
+    "updated_at": "2026-08-06T09:34:15.754129+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a7455540de2932398837374"
+    },
+    "id": "00c097b5-a8e0-4267-9d4f-ec37b588e2d9",
+    "student_id": "da45a32d-8ba7-4599-ae67-f6fc114ad2f8",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 245000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806093516-216693",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T09:35:16.500804+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a74556c0de2932398837375"
+    },
+    "id": "41de899d-c2ed-43dd-972c-f207325de609",
+    "student_id": "3ab07f1b-bb71-4248-b2fb-87374d1176e6",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 245000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806093540-835DA3",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T09:35:40.868914+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a7455a00de2932398837376"
+    },
+    "id": "1de14eba-47ab-4983-b7c6-44d15a9dcf85",
+    "student_id": "c04a7164-38bf-471e-89d1-8d38e1b98df9",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 245000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806093632-E85A7F",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T09:36:32.789164+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a7455d20de2932398837377"
+    },
+    "id": "7b20d446-25e3-45a8-991f-ed4efc3593b6",
+    "student_id": "5c17727f-1ad8-4908-97cb-9fb3a0973d45",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 245000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806093722-6ECE4F",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T09:37:22.360959+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a7456000de2932398837378"
+    },
+    "id": "62ace88a-fe9c-4b7b-b280-c5513eda9574",
+    "student_id": "ed209479-2701-474c-9428-10f94e5183f7",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 245000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806093808-342701",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T09:38:08.650299+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a7456120de2932398837379"
+    },
+    "id": "76dda940-d702-41ca-92f3-f2e110308a37",
+    "student_id": "ed209479-2701-474c-9428-10f94e5183f7",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 150000,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806093826-0D2985",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T09:38:26.297118+00:00",
+    "updated_at": "2026-08-06T09:38:42.527272+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a7456aa0de293239883737a"
+    },
+    "id": "33db70b9-45ec-4216-9972-9e2c0c91a9b3",
+    "student_id": "35978084-c446-4809-b788-6b6e850122c6",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806094058-6A43E6",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T09:40:58.192500+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a7456b90de293239883737b"
+    },
+    "id": "61b42c86-7376-453d-84dd-0c46bbb7405d",
+    "student_id": "35978084-c446-4809-b788-6b6e850122c6",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 245000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806094113-023D07",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T09:41:13.016293+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a7456cc0de293239883737c"
+    },
+    "id": "e4a368dd-5a18-407d-ad12-f2f5025a8179",
+    "student_id": "8f3c34fa-0212-42a2-8af7-6cf77bd34cdf",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806094132-DB06FB",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T09:41:32.460399+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a7457030de293239883737d"
+    },
+    "id": "36fd80ca-34b0-474e-bde1-0f5959034483",
+    "student_id": "8f3c34fa-0212-42a2-8af7-6cf77bd34cdf",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 245000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806094227-7EFE6A",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T09:42:27.665523+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a74571c0de293239883737e"
+    },
+    "id": "3b2527ce-f6e0-415e-b7e8-b7828e119a8b",
+    "student_id": "ff67cb3e-f798-4234-a2a2-231e42659259",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 245000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806094252-597CEC",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T09:42:52.769676+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a7457470de293239883737f"
+    },
+    "id": "03139dbd-f463-46b9-9931-9f2c2b51dcea",
+    "student_id": "ff67cb3e-f798-4234-a2a2-231e42659259",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806094335-6143B8",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T09:43:35.271970+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a7457600de2932398837380"
+    },
+    "id": "ab6c8028-79b6-4a75-ae77-9ed213fd9c9d",
+    "student_id": "3445fc11-ea35-4ccd-a5d2-459f35a07c12",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 245000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806094400-D8AD9C",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T09:44:00.721643+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a7457820de2932398837381"
+    },
+    "id": "857c477c-552c-4c5e-8507-8aaecd6b13c5",
+    "student_id": "1bfccad7-77c7-4ce4-845a-226f0aa9322c",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 245000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806094434-60FC97",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T09:44:34.923637+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a7457ac0de2932398837382"
+    },
+    "id": "2adec55b-340b-4a3f-8187-6fa9bb00d16e",
+    "student_id": "66efb712-961a-4aa6-931a-bdcbb1f66393",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 575000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806094516-EADC01",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T09:45:16.381058+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a7457e10de2932398837383"
+    },
+    "id": "c5efafc8-611c-40cf-a3fe-7091331a0f43",
+    "student_id": "b40ed084-fbb7-4919-a6d1-b38f946b7ee3",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 245000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806094609-5D23DF",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T09:46:09.072989+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a745c550de29323988373be"
+    },
+    "id": "c24674df-a172-4eab-86a1-0a068de8813f",
+    "student_id": "4d6dbe92-2458-4e7a-9b69-54585a515222",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 987000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806100509-AC400F",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T10:05:09.739327+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a745dc50de29323988373bf"
+    },
+    "id": "26c5a974-8e62-4944-9699-82f33c401d81",
+    "student_id": "ebf7e8ed-2cdd-473c-8547-5426c013628b",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 245000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806101117-82C517",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T10:11:17.700383+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a745ddc0de29323988373c0"
+    },
+    "id": "edcb083d-b337-46fe-8069-5589a06227e5",
+    "student_id": "ebf7e8ed-2cdd-473c-8547-5426c013628b",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 150000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806101140-AB290C",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T10:11:40.083782+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a745f3e0de29323988373c1"
+    },
+    "id": "91fba91a-d08f-4f6c-8a63-f96b7d90d163",
+    "student_id": "82e9b991-521a-424b-8907-7ec3b85c738e",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 575000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806101734-FE0966",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T10:17:34.441013+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a745f550de29323988373c2"
+    },
+    "id": "19e32e3b-2cc3-4a45-922f-d08decc4752a",
+    "student_id": "0c43510e-4052-4841-bec3-b36e99d94177",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 575000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260806101757-A63E64",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-06T10:17:57.038313+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a7590a0db6ebd129dcbc573"
+    },
+    "id": "2e3e53c8-69e2-4f82-91e3-41af1014eb87",
+    "student_id": "b0be7b1e-a864-477f-a359-22032f442a1d",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 787000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260807080032-3F7C01",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-07T08:00:32.556025+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a796df49ed3244e2b3679d1"
+    },
+    "id": "ae384025-acbe-40b5-bae5-f5555d6b7bca",
+    "student_id": "99682254-487c-4a2f-9ebb-3094dddaedd1",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 987500.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260810062140-C04705",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-10T06:21:40.944469+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a79a95e19ead7dc28d3a4ca"
+    },
+    "id": "9e9247ec-e234-4c5b-8fde-a5d39fadf873",
+    "student_id": "05ed9329-4313-4d1b-b52b-b2f5b129f045",
+    "fee_structure_id": null,
+    "fee_type": "",
+    "amount": 500000.0,
+    "payment_method": "bank",
+    "reference_no": "PAY-20260810103510-4D427C",
+    "received_by": "918e4178-c495-406b-a93e-e94bed01e3a3",
+    "chain": "DUP",
+    "metadata": null,
+    "notes": "",
+    "uniform_fee_details": "",
+    "admission_fee_details": "",
+    "created_at": "2026-08-10T10:35:10.523978+00:00"
+  }
+]

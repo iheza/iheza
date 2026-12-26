@@ -1,0 +1,59 @@
+[
+  {
+    "_id": {
+      "$oid": "6a2567694d4fb798bd43a6d7"
+    },
+    "id": "5de40346-d39e-4cf6-972b-6d3b4a3cefa4",
+    "description": "water",
+    "amount": 500000.0,
+    "category": "other",
+    "payment_method": "cash",
+    "vendor": "",
+    "receipt_number": "",
+    "notes": "",
+    "expense_date": "2026-06-07",
+    "chain": "IHEZA",
+    "created_by": "",
+    "created_by_name": "Unknown",
+    "created_at": "2026-06-07T12:43:21.578764+00:00",
+    "updated_at": "2026-06-07T12:43:21.578767+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a895c9ce8207aed122e090e"
+    },
+    "id": "28996dbc-a5c2-40ca-9159-73bbd5ee6745",
+    "description": "DOMATES PATATES SOGAN VB",
+    "amount": 299900.0,
+    "category": "food",
+    "payment_method": "cash",
+    "vendor": "",
+    "receipt_number": "",
+    "notes": "",
+    "expense_date": "2026-08-12",
+    "chain": "OLGUN",
+    "created_by": "",
+    "created_by_name": "Unknown",
+    "created_at": "2026-08-22T08:23:56.367503+00:00",
+    "updated_at": "2026-08-22T08:23:56.367506+00:00"
+  },
+  {
+    "_id": {
+      "$oid": "6a895cfee8207aed122e090f"
+    },
+    "id": "4d251267-095c-4b53-a115-d6bd477a94d4",
+    "description": "Z ABN 635",
+    "amount": 80000.0,
+    "category": "transport",
+    "payment_method": "cash",
+    "vendor": "",
+    "receipt_number": "",
+    "notes": "",
+    "expense_date": "2026-08-12",
+    "chain": "OLGUN",
+    "created_by": "",
+    "created_by_name": "Unknown",
+    "created_at": "2026-08-22T08:25:34.896452+00:00",
+    "updated_at": "2026-08-22T08:25:34.896454+00:00"
+  }
+]
